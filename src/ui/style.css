@@ -76,11 +76,15 @@ dialog::backdrop { background: rgba(10, 12, 28, 0.66); }
 #end-detail { color: var(--mist); margin: 0 0 12px; }
 /* the end sheet leaves the final position in view (P4 critique pass 2): bottom of the phone
    screen, over the side column on desktop, with a light backdrop */
-#end { margin: auto auto calc(12px + env(safe-area-inset-bottom)); }
+#end { margin: auto auto calc(12px + env(safe-area-inset-bottom)); overflow: visible; /* P7: the clipped sheet shadow drew a square edge */ }
 #end::backdrop { background: rgba(10, 12, 28, 0.3); }
+/* P7 screenshot defect: on the phone the controls bar showed round the sheet's lower corners. */
+body:has(#end[open]) .controls { visibility: hidden; }
 @media (min-width: 900px) {
   #end { margin: auto 20px auto auto; max-width: 400px; }
   #end .row { justify-content: flex-start; }
+  /* P7 screenshot defect: the side column showed, clipped, above and below the dialog. */
+  body:has(#end[open]) #side { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
