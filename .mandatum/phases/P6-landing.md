@@ -23,7 +23,7 @@ and line 3 in full.
    beat's state equals `applyMove` of the previous beat's state and the beat's move, with
    the move in `legalMoves` (beat 2, a lamp step with no move, is the station
    `lampAt(prev, 0)`); (b) each beat's station equals `lampAt` of the state it shows; (c)
-   beats 2 and 3 have different stations, and beat 3's moved piece changes cell (so task
+   beats 1 and 3 have different stations (D-014: beats 2 and 3 share one by the rules), and beat 3's moved piece changes cell (so task
    4's check can fail both ways); (d) beat 4's capture is the one `applyMove` reports and
    beat 5's position has a legal move that takes the Spire; (e) every digit and number
    word in the copy is mapped to an engine constant (`DEFAULT_RULES`, `LEVELS.length`) or
@@ -44,9 +44,9 @@ and line 3 in full.
    beat's, its live lamp position modulo 8 equals the beat's station, and
    `shadowAlpha(round(live lamp position) mod 8)` matches `shadowMap` (0 mismatches).
 4. Reduced motion (line 11, landing half): with `prefers-reduced-motion: reduce`,
-   scrolling between beats 2 and 3 changes the board in one frame with no intermediate
+   scrolling from beat 1 to beat 3 changes the board in one frame with no intermediate
    values.
-   Acceptance: Playwright samples every frame while scrolling from beat 2 to 3 the lamp
+   Acceptance: Playwright samples every frame while scrolling from beat 1 to 3 the lamp
    position (mod 8), the moving piece's screen position, the parallax offset and the
    canvas element's transform: under reduced motion each takes at most two distinct
    values; the same run without reduced motion observes intermediate values of the lamp
