@@ -1,6 +1,6 @@
 # P2: Identity and design plan
 
-State: gated(OWNER, RIGHTS), sheet S-004
+State: done (2026-11-30); owner answers on sheet S-004, D-009
 Serves charter end-state line(s): Scope "an original name", "a mark and a visual identity"; Quality bar; stop rule "Name"; gate OWNER at P2
 Preconditions (phases or facts that must hold first): P0 done (rules), P1 done (pipeline and its limits: albedo plus roughness materials, 2D canvas)
 
@@ -33,9 +33,9 @@ move, in enough detail that P4 and P6 can build from it without new visual decis
 
 ## Exit criteria
 
-- [ ] The chosen name passes the collision check (journal entries p2-name-search, p2-review-fixes; games and register indexes clear for both finalists; direct register query before P8).
-- [ ] The owner approves the name, the mark and the design plan (OWNER, recorded in the gate ledger in the owner's words).
-- [ ] Fonts have a RIGHTS answer before they are bundled.
+- [x] The chosen name passes the collision check (journal entries p2-name-search, p2-review-fixes; games and register indexes clear for both finalists; direct register query before P8).
+- [x] The owner approves the name, the mark and the design plan (OWNER, recorded in the gate ledger in the owner's words). Approved 2026-11-30 (G-005): Duskline; mark with the halo fixed (done: radial light gradient, captures recaptured); plan with a build-time push now in docs/design.md.
+- [x] Fonts have a RIGHTS answer before they are bundled. G-006 yes; THIRD_PARTY.md, public/licenses/, src/ui/fonts.css.
 
 ## Prohibitions
 

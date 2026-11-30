@@ -1,20 +1,46 @@
-# Design plan (proposal for the owner, P2)
+# Design plan (approved by the owner, P2)
 
-Status: proposal. Nothing here is final until the owner approves the name, the mark and
-this plan. Proofs: `docs/design/plan.html` (local page) and `docs/design/captures/`.
+Status: approved by the owner on 2026-11-30 (sheet S-004, gate G-005, D-009), with the
+build-time push in "Owner's push" below, which overrides anything older in this file. The
+look-and-feel verdict stays with the owner. Proofs: `docs/design/plan.html` (local page) and `docs/design/captures/`.
 
 ## Name
 
-**Duskline** (recommended): the line where the light ends and the shadow begins, which is
+**Duskline** (chosen by the owner): the line where the light ends and the shadow begins, which is
 where every capture happens. Repository and path: `duskline`.
 
-Alternate: **Lampfall**. Clear as a game title and as a mark on every search made, but
+Alternate, not taken: **Lampfall**. Clear as a game title and as a mark on every search made, but
 "Lamp Fall" is the widely used honorific of Cheikh Ibrahima Fall (1855 to 1930), founder
 of the Baye Fall Mouride community in Senegal, and the title of a Cheikh Lô album in his
 honour. A game with that name carries a religious figure's epithet.
 
 Search record: journal `2026-11-30-p2-name-search`. Neither name has been checked in a
 trademark register directly; web searches of register indexes found nothing for either.
+
+## Owner's push (binding for P4 and P6)
+
+The owner's words (S-004, A3): "push it further at build time: a tactile table surface (a
+real wood or felt grain under the board, not a flat blue), deeper soft shadows and specular
+highlights on the pieces, a lamp with a real warm glow, and a more playful, characterful
+mark, closer to the warmth of my Hivzz project, without copying it."
+
+1. **Table surface.** The board sits on a baked surface with visible grain, lit by the
+   same key light, out to the page edges. Two candidates, both proved in P4 by captures
+   at 390 and 1440 and put to the owner: (a) limed ash, a grey-blond open-grain wood,
+   pale and cool, far from walnut, honey and espresso; (b) charcoal wool felt with a
+   visible fibre nap. The tracer gains procedural albedo (grain and fibre noise) for this;
+   no image textures from outside.
+2. **Pieces.** Deeper, softer contact shadows (more samples, a wider soft falloff) and
+   cast shadows with a penumbra; a visible specular highlight from the key light on every
+   piece (porcelain a soft sheen, ink glaze a sharp glint).
+3. **Lamp.** A warm additive glow drawn at runtime: a bright core, a halo that is light
+   rather than tint (as in the mark, never persimmon at low alpha over dark, which reads
+   brown), and a warm pool of light on the tiles and pieces nearest the lamp that moves
+   with it.
+4. **Mark.** The approved mark (halo fixed, A2) stays the mark. A more playful,
+   characterful redraw is offered beside it with the look-and-feel verdict; the owner
+   chooses. Warmth comes from rounder forms, light and motion, never from Hivzz's bee,
+   leaves, hexagons or palette.
 
 ## Who and what for
 
@@ -41,7 +67,7 @@ here".
 | Dusk side pieces | ink glaze, glossy (0.026 0.027 0.062; 0.20) |
 | Tiles | honed limestone, two close tones (0.67 0.61 0.52 and 0.585 0.535 0.46; 0.62) |
 | Frame | ink lacquer (0.020 0.021 0.042; 0.24) |
-| Table | night, not rendered (page ground with a soft radial lift) |
+| Table | a textured surface with real grain, baked (see "Owner's push") |
 | Lamp | persimmon orb with a bone-white core, on the rim at its station |
 | Shadows | deep indigo, darkest at the piece, fading along their length |
 
@@ -79,7 +105,7 @@ from each Hivzz text and ivory colour.
 Phone (390 x 844), reading order top to bottom:
 
 ```
-[ mark  lampfall            menu ]   top bar, 56 px
+[ mark  duskline            menu ]   top bar, 56 px
 [ Dusk: name, pieces left, mono  ]   opponent strip
 [                                ]
 [        board, full width       ]   lamp orbits the rim
@@ -108,7 +134,7 @@ during motion.
 ## Landing page storyboard (scroll-told)
 
 1. Night. The board sits in the dark; only the lamp's orb glows on the rim. Title
-   "lampfall" and one line: "The lamp moves. Your shadow takes." Play button.
+   "duskline" and one line: "The lamp moves. Your shadow takes." Play button.
 2. Scrolling moves the lamp one station; shadows swing. Copy: the lamp moves every round.
 3. A piece moves; copy: tall pieces cast long shadows and move slowly.
 4. The lamp steps, Light moves, and a Dusk Stone standing in Light's shadow sinks with

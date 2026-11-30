@@ -267,7 +267,11 @@ P3 can start as soon as P0 closes, in parallel with P1 and P2.
 
 ## Amendments
 
-(none since approval)
+**A-1 (2026-11-30, accepted by the owner on sheet S-003, answer b; see D-007).** P0's
+stop-rule proxy for the skill gradient is met by one extra ply of search (depth 3 against
+depth 2: 95.5%) in place of the doubled-node bar, which stays recorded as missed (16000
+against 8000 nodes: 62.75%). Final rules at the 8000-node base as in D-007. The line-6
+ladder bar for the AI levels in P3 is unchanged.
 
 Revised before approval on 2026-11-30 to the owner's answers, at the owner's condition:
 size M; one ruleset (the moving lamp) chosen now, no three prototypes; premium 2.5D

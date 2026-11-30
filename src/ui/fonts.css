@@ -1,0 +1,23 @@
+/* Self-hosted fonts, Latin subset only (G-006, approved 2026-11-30). SIL OFL 1.1:
+   licences ship at /licenses/ and are listed in THIRD_PARTY.md. */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/fredoka/files/fredoka-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/fredoka/files/fredoka-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Martian Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff2') format('woff2');
+}

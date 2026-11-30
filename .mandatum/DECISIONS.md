@@ -76,3 +76,12 @@ take the same id.
 - **Consequences:** No RIGHTS request for Blender (never asked, not needed). `npm run bake` regenerates the set.
 - **Gate and authority:** none.
 - **Links:** runs/p1-test-spire.png; tools/bake/; phases/P1-art-pipeline-spike.md task 1.
+
+## D-009: Identity: Duskline, mark with halo fixed, design plan approved with a build-time push (owner answer to S-004) (2026-11-30)
+
+- **Context:** Sheet S-004. Owner's words: "A1. The name is Duskline. A2. Approve the mark, but fix the lamp's halo so it no longer reads brown over the ink tile. A3. Approve the design plan, and push it further at build time: a tactile table surface (a real wood or felt grain under the board, not a flat blue), deeper soft shadows and specular highlights on the pieces, a lamp with a real warm glow, and a more playful, characterful mark, closer to the warmth of my Hivzz project, without copying it." Fonts G-006 yes.
+- **Decision:** The name is Duskline (repository and path `duskline`). The mark stays as approved with the halo redrawn (A2, done in P2). The A3 push is carried into the plan as binding build requirements for P4 and P6: (1) a textured table surface under the board, baked with procedural grain, replacing "Table: night, not rendered"; (2) deeper soft contact and cast shadows and visible specular highlights on pieces; (3) the lamp drawn with a warm additive glow that lights the board near it; (4) a more characterful redraw of the mark, offered beside the approved one for the owner's look-and-feel verdict, since the mark is the owner's decision and A2 already approved one.
+- **Why (alternatives rejected):** Replacing the approved mark outright with a new drawing would decide for the owner something they kept. Wood: walnut, espresso and honey tones are banned (Hivzz), so a wood surface must be a different species and tone; this choice is proved by captures in P4 and put to the owner with the verdict, not settled here.
+- **Consequences:** P2 closes once the halo fix and fonts are done. P4 and P6 build to the amended plan; the table surface and the mark variant come to the owner with the look-and-feel verdict (P7, or earlier as captures).
+- **Gate and authority:** owner, OWNER gate G-005 and RIGHTS gate G-006, sheet S-004.
+- **Links:** .mandatum/sheets/S-004-name-mark-plan.md; docs/design.md; docs/design/mark.svg.
