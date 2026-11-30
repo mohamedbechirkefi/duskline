@@ -60,3 +60,7 @@ self-play flags literally, since zsh does not split variables.
 ## H-009 (archived 2026-11-30)
 
 2026-11-30: S-006 answered and recorded (G-007, G-008 closed; preview PID 24058 stopped); swap rule not built: it cannot fix a second-player edge (D-015, incident), S-007 to the owner; P5 done with line 9's person run NOT verified (owner); P7 active: round 1 passes on a30919a, CSS fixes since, so round 2 owed after the site refuter review; G-009 (drop unused art from the build) pending; docs/screenshots hold uncommitted round-1 retakes, to be replaced by round 2 Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts`: exit 0, last line "CONTRAST PASS (and every UI colour at least 24 from Hivzz text colours)".
+
+## H-010 (archived 2026-11-30)
+
+2026-11-30: P7 gated on the owner's line-15 verdict (S-008, G-010) after round 2 on f4c92cf: Lighthouse 100/100/100 x6, 234/240 kB, frames 8.3/9.8 ms, full e2e incl. new p7 test PASS, 46 screenshots retaken and journaled, site refuter 15 findings (12 fixed, 1 open minor, G-009, S-008). P3 still waits on S-007. Nothing unblocked: P8 needs P7. Previews on 4179/4180 ran under harness time limits (4179 stopped; 4180 stops itself) Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts && node tools/quality/landing-graph.ts`: exit 0, last line "LANDING-GRAPH PASS: no search module in the landing graph".
