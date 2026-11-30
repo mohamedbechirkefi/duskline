@@ -1,13 +1,13 @@
 # 2026-11-30-p2-name-search
 
 - **Date:** 2026-11-30
-- **Commit:** 52d3213 (uncommitted changes: yes)
+- **Commit:** 16d5bdc (uncommitted changes: yes)
 
 # p2-name-search
 
 - **Date:** 2026-11-30
 - **Phase:** P2
-- **Commit:** 52d3213
+- **Commit:** 16d5bdc
 - **Question or hypothesis:** Which short, original names for the moving-lamp game are not used by a published board or video game and not a registered mark in games (charter stop rule "Name")?
 - **Expected result:** Most real English words are taken by some game; a coined compound is likelier to be clear.
 

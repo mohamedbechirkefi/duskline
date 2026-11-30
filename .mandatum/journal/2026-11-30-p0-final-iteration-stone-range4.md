@@ -1,13 +1,13 @@
 # 2026-11-30-p0-final-iteration-stone-range4
 
 - **Date:** 2026-11-30
-- **Commit:** cf747e5 (uncommitted changes: yes)
+- **Commit:** f13d091 (uncommitted changes: yes)
 
 # p0-final-iteration-stone-range4
 
 - **Date:** 2026-11-30
 - **Phase:** P0
-- **Commit:** cf747e5 (D-006 committed before any run; engine default untouched, change passed by flag `--range 4,2,1`)
+- **Commit:** f13d091 (D-006 committed before any run; engine default untouched, change passed by flag `--range 4,2,1`)
 - **Question or hypothesis:** Under the owner's S-002 (a), does Stone range 4 (one change, fixed in D-006 before running) bring the 4000-node median length to 80 or under while balance, draws and the doubled-budget gradient still pass, on every one of four pre-registered runs?
 - **Expected result:** Median falls from 86-88 to under 80 through more mobile short pieces; balance and draws hold; gradient near 65%.
 

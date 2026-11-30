@@ -1,13 +1,13 @@
 # 2026-11-30-p4-screenshots-critique
 
 - **Date:** 2026-11-30
-- **Commit:** 287d698 (uncommitted changes: yes)
+- **Commit:** 0ae8fbc (uncommitted changes: yes)
 
 # 2026-11-30-p4-screenshots-critique
 
 - **Date:** 2026-11-30
 - **Phase:** P4 (task 10, charter line 13 game part; task 3 shadow acceptance on the real page)
-- **Commit:** 287d698 (uncommitted changes: yes: mark swap, lamp rim, end sheet, tools/e2e/screens.ts, tools/e2e/frames.ts)
+- **Commit:** 0ae8fbc (uncommitted changes: yes: mark swap, lamp rim, end sheet, tools/e2e/screens.ts, tools/e2e/frames.ts)
 - **Question or hypothesis:** Do the built game page's screens hold up at 390x844 and 1440x900 under two critique passes, and do runtime shadows on /play/ match the engine at all 8 stations?
 - **Expected result:** Some layout defects at the phone width; shadows 0 mismatches (the renderer uses the engine's exact station directions). A surprise would be any shadow mismatch.
 

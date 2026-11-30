@@ -1,13 +1,13 @@
 # 2026-11-30-p3-lamp-start-candidates
 
 - **Date:** 2026-11-30
-- **Commit:** 3b3a6df (uncommitted changes: yes)
+- **Commit:** 4d2b922 (uncommitted changes: yes)
 
 # 2026-11-30-p3-lamp-start-candidates
 
 - **Date:** 2026-11-30
 - **Phase:** P3 (line 8, balance), owner's answer to S-005 A1 (a)
-- **Commit:** 287d698 fixed the candidates, bars and seeds before any run (D-011)
+- **Commit:** 0ae8fbc fixed the candidates, bars and seeds before any run (D-011)
 - **Question or hypothesis:** Does starting the lamp at E (Light's first round under SE) or SE (first round under S), so that Light's first shadows fall toward Dusk, lift Light's share of decisive Beacon games into 42 to 58% with the other line-8 bars held?
 - **Expected result:** A rise of a few points over W's 41.16%. A surprise: either candidate below W.
 

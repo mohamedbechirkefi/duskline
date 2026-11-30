@@ -1,7 +1,7 @@
 # 2026-11-30-p3-ladder-balance-speed
 
 - **Date:** 2026-11-30
-- **Commit:** 861f8dc (uncommitted changes: yes)
+- **Commit:** daffea0 (uncommitted changes: yes)
 
 - **Phase:** P3
 - **Question or hypothesis:** With the levels fixed in D-010 before any formal run, do the ladder (line 6), the top-level balance (line 8) and the top level's speed (line 6) meet the charter bars?

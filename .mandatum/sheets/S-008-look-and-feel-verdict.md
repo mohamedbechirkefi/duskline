@@ -7,7 +7,7 @@ still open and is separate from this sheet.
 
 ## What is ready
 
-All screenshots below are from the final build (commit f4c92cf), at 390 px (phone) and
+All screenshots below are from the final build (commit 081d517), at 390 px (phone) and
 1440 px (desktop) wide, in `docs/screenshots/`:
 
 - Landing page, six beats: `landing-1-night` to `landing-6-play`

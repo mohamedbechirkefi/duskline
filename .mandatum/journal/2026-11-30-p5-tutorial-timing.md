@@ -1,13 +1,13 @@
 # 2026-11-30-p5-tutorial-timing
 
 - **Date:** 2026-11-30
-- **Commit:** 222cef4 (uncommitted changes: yes)
+- **Commit:** eb34d95 (uncommitted changes: yes)
 
 # 2026-11-30-p5-tutorial-timing
 
 - **Date:** 2026-11-30
 - **Phase:** P5 (tasks 1 and 2; charter line 9 scripted timing)
-- **Commit:** 222cef4 (uncommitted changes: yes: the script and its tests, committed together right after)
+- **Commit:** eb34d95 (uncommitted changes: yes: the script and its tests, committed together right after)
 - **Question or hypothesis:** Can five steps (lamp, move, capture, shadows add up, check) be written so that the engine confirms each one exactly, and does the scripted run fit 120 s by the charter's formula?
 - **Expected result:** About 60 to 80 s. Over 100 s would be a surprise.
 

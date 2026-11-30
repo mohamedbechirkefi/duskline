@@ -1,4 +1,4 @@
-build commit b015f26
+build commit d55965e
 PASS  line 10 keyboard game: 120 moves by keyboard, ended: "Dusk wins", focus visible throughout: true
 PASS  line 10 touch game: 120 moves by touch, ended: "A draw"
 PASS  line 7 long tasks (phone profile, Beacon): 6 searches, worst long task in a search window 0.0 ms, search round trips 618, 618, 626, 616, 607, 615 ms

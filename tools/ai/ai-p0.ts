@@ -1,4 +1,4 @@
-// Frozen copy of the P0 search (commit c6338ad), for the P3 no-regression match only.
+// Frozen copy of the P0 search (commit b89f642), for the P3 no-regression match only.
 // Alpha-beta search with a fixed node budget and seeded noise (charter: shipped level
 // budget). Pure: no imports outside src/engine/.
 import {

@@ -1,7 +1,7 @@
 # 2026-11-30-p3-engine-correctness
 
 - **Date:** 2026-11-30
-- **Commit:** c4dee25 (uncommitted changes: yes)
+- **Commit:** ac519ca (uncommitted changes: yes)
 
 - **Phase:** P3
 - **Question or hypothesis:** Does the fast engine agree with hand counts (perft), with an independently written implementation of docs/rules.md over 2,000 random games, and with its own invariants over 10,000 random games (charter 4a to 4c)?

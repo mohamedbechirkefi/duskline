@@ -1,7 +1,7 @@
 # 2026-11-30-p4-art-push-and-client-first-pass
 
 - **Date:** 2026-11-30
-- **Commit:** c6338ad (uncommitted changes: yes)
+- **Commit:** b89f642 (uncommitted changes: yes)
 
 - **Phase:** P4
 - **Question or hypothesis:** Can the owner's push (D-009: grained table, deeper shadows and specular, warm lamp glow, characterful mark) be met inside the existing tracer and compositor, within the byte budget, and does a first client pass meet lines 3, 10 and 11 (game half)?

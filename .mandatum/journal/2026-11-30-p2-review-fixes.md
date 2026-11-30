@@ -1,13 +1,13 @@
 # 2026-11-30-p2-review-fixes
 
 - **Date:** 2026-11-30
-- **Commit:** 52d3213 (uncommitted changes: yes)
+- **Commit:** 16d5bdc (uncommitted changes: yes)
 
 # p2-review-fixes
 
 - **Date:** 2026-11-30
 - **Phase:** P2
-- **Commit:** 52d3213 plus uncommitted P2 work
+- **Commit:** 16d5bdc plus uncommitted P2 work
 - **Question or hypothesis:** Does the P2 proposal survive a fresh-context adversarial review against the charter, the rules and the Hivzz identity?
 - **Expected result:** Some defects; the reviewer had not seen my reasoning.
 

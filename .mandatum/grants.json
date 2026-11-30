@@ -1,3 +1,34 @@
 {
-  "grants": []
+  "grants": [
+    {
+      "id": "S-001",
+      "gate": "PUBLIC",
+      "match": "gh repo create mohamedbechirkefi/duskline --public",
+      "mode": "prefix",
+      "expires": "2026-12-07",
+      "uses": 1,
+      "note": "owner approved G-012, 2026-11-30",
+      "granted": "2026-11-30"
+    },
+    {
+      "id": "S-002",
+      "gate": "PUBLIC",
+      "match": "gh api -X POST repos/mohamedbechirkefi/duskline/pages -f build_type=workflow",
+      "mode": "exact",
+      "expires": "2026-12-07",
+      "uses": 1,
+      "note": "owner approved G-013, 2026-11-30",
+      "granted": "2026-11-30"
+    },
+    {
+      "id": "S-003",
+      "gate": "PUBLIC",
+      "match": "git push origin main:main",
+      "mode": "exact",
+      "expires": "2026-12-07",
+      "uses": 3,
+      "note": "owner approved G-014, 2026-11-30",
+      "granted": "2026-11-30"
+    }
+  ]
 }

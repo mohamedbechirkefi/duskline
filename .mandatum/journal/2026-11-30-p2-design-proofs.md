@@ -1,13 +1,13 @@
 # 2026-11-30-p2-design-proofs
 
 - **Date:** 2026-11-30
-- **Commit:** 52d3213 (uncommitted changes: yes)
+- **Commit:** 16d5bdc (uncommitted changes: yes)
 
 # p2-design-proofs
 
 - **Date:** 2026-11-30
 - **Phase:** P2
-- **Commit:** 52d3213 plus uncommitted P2 work
+- **Commit:** 16d5bdc plus uncommitted P2 work
 - **Question or hypothesis:** Does the proposed identity (night table, limestone board, bone and ink pieces, one persimmon lamp) read as warm and tactile, distinct from Hivzz at a glance, and legible at phone and desktop widths?
 - **Expected result:** A night palette risks reading cold; the lamp's warmth has to carry the quality bar's "warm, tactile".
 

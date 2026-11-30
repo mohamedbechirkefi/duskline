@@ -1,13 +1,13 @@
 # 2026-11-30-p0-final-round-mode-proxies
 
 - **Date:** 2026-11-30
-- **Commit:** 1961ab3 (uncommitted changes: yes)
+- **Commit:** 7d17a67 (uncommitted changes: yes)
 
 # p0-final-round-mode-proxies
 
 - **Date:** 2026-11-30
 - **Phase:** P0
-- **Commit:** 1961ab3 plus uncommitted defaults change (`lampStep: 'round'`, `lampStart: 6`, D-005)
+- **Commit:** 7d17a67 plus uncommitted defaults change (`lampStep: 'round'`, `lampStart: 6`, D-005)
 - **Question or hypothesis:** With the owner's cadence (one step per round, start W) as the engine default, do the balance and doubled-budget gradient proxies pass on 200 games each at one base budget? Round mode had balance at 8000 nodes and depth 3, but its doubled-node gradient had never been measured.
 - **Expected result:** Balance passes at 8000 (as in iteration 2). Gradient 16000 vs 8000 near the 64.75% seen in per-move mode; a result under 65% would be a fail, not a surprise.
 

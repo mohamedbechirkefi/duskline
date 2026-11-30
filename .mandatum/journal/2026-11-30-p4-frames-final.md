@@ -1,13 +1,13 @@
 # 2026-11-30-p4-frames-final
 
 - **Date:** 2026-11-30
-- **Commit:** 3b3a6df (uncommitted changes: yes)
+- **Commit:** 4d2b922 (uncommitted changes: yes)
 
 # 2026-11-30-p4-frames-final
 
 - **Date:** 2026-11-30
 - **Phase:** P4 (task 3 acceptance; charter lines 7 and 12c)
-- **Commit:** 3b3a6df
+- **Commit:** 4d2b922
 - **Question or hypothesis:** On the final page (/play/, final art and motion), does the phone profile hold 12c, and does the main thread stay free of long tasks while Beacon searches (line 7)?
 - **Expected result:** Pass, near the P1 spike's 8.3 ms median. A surprise: a p95 above 20 ms.
 

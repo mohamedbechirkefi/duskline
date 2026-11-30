@@ -56,7 +56,7 @@ story where scrolling moves the lamp.
 | G-005 | OWNER | Record your A1 to A3 answers as the approved name, mark and plan | yes, until P8 | A1 to A3 |
 | G-006 | RIGHTS | Bundle Fredoka 500/600 and Martian Mono 400 (both SIL OFL 1.1, from npm `@fontsource/*` 5.3.0, self-hosted, Latin subset), each in `THIRD_PARTY.md` | yes, until P8 | a. yes / b. no, propose others |
 | G-003 | OWNER | Charter amendment A-1: record your S-003 (b) answer under Amendments (text in D-007) | yes | a. yes / b. no, the decision log is enough |
-| G-004 | DESTRUCTIVE | Restore `runs/p1-frame-times.json` and `runs/p1-shadows/` from commit 52d3213. A re-measure this session wrote over the P1 evidence. Originals are intact in git; the working copies are excluded from commits until then | yes | a. yes / b. no |
+| G-004 | DESTRUCTIVE | Restore `runs/p1-frame-times.json` and `runs/p1-shadows/` from commit 16d5bdc. A re-measure this session wrote over the P1 evidence. Originals are intact in git; the working copies are excluded from commits until then | yes | a. yes / b. no |
 
 ## Part C: Defaults taken
 

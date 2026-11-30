@@ -8,7 +8,7 @@ is marked and comes first.
 ## What happened
 
 As you asked (S-005 A1 a), I fixed two lamp starts in writing before any run (D-011,
-commit 287d698) and ran 400 Beacon games for each. Neither passes, so the lamp still
+commit 0ae8fbc) and ran 400 Beacon games for each. Neither passes, so the lamp still
 starts at W and nothing was adopted.
 
 | Lamp start | Light's share of decisive games (bar 42 to 58%) | 95% interval | Draws (at most 15%) | Median plies (20 to 80) |

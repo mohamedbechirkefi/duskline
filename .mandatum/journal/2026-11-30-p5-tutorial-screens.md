@@ -1,13 +1,13 @@
 # 2026-11-30-p5-tutorial-screens
 
 - **Date:** 2026-11-30
-- **Commit:** 1601ba6 (uncommitted changes: yes)
+- **Commit:** 8bc73e7 (uncommitted changes: yes)
 
 # 2026-11-30-p5-tutorial-screens
 
 - **Date:** 2026-11-30
 - **Phase:** P5 (tasks 3 to 5; charter lines 9, 10, 13)
-- **Commit:** 1601ba6 (uncommitted changes: yes: tutorial UI, rules sheet test, screens)
+- **Commit:** 8bc73e7 (uncommitted changes: yes: tutorial UI, rules sheet test, screens)
 - **Question or hypothesis:** Does the tutorial UI run the script exactly (text, targets from the engine, refused wrong move, no Skip on the check, input count equal to the script's), and what do the screens show at 390x844 and 1440x900?
 - **Expected result:** The e2e test passes after fixes; some card layout defects. A surprise: any target shown that the engine does not allow.
 

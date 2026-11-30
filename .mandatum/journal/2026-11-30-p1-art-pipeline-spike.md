@@ -1,13 +1,13 @@
 # 2026-11-30-p1-art-pipeline-spike
 
 - **Date:** 2026-11-30
-- **Commit:** 66f6bb1 (uncommitted changes: yes)
+- **Commit:** c1b21f9 (uncommitted changes: yes)
 
 # p1-art-pipeline-spike
 
 - **Date:** 2026-11-30
 - **Phase:** P1
-- **Commit:** 66f6bb1 plus uncommitted P1 work (tools/bake, spike/, tools/spike/measure.ts)
+- **Commit:** c1b21f9 plus uncommitted P1 work (tools/bake, spike/, tools/spike/measure.ts)
 - **Question or hypothesis:** Can an in-project path tracer bake the table and pieces with real lighting, and can a 2D canvas composite them with a runtime lamp shadow at all 8 stations within line 12c on the phone profile and within 12b's transfer budget?
 - **Expected result:** Written before the first measurement run in `runs/p1-expectation.txt`: shadows match the engine with zero mismatches; median frame interval at most 20 ms and p95 at most 33 ms; the 2x set about 0.93 MB, no off-origin requests.
 

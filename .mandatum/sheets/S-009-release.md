@@ -12,7 +12,7 @@ There is no remote, no repository on GitHub and no push.
   the header and the controls went from 254 to 101 px in `game-opening-390` and from 365
   to 133 px in `game-midgame-390`. Both headers use the crisp mark. The site build leaves
   out `art/` and `art-p2/` (G-009): 420 KB instead of 2.6 MB.
-- Measured once more on that build (b015f26), as you asked: Lighthouse 100/100/100 on
+- Measured once more on that build (d55965e), as you asked: Lighthouse 100/100/100 on
   five runs and 93/100/100 on the first landing run, so every run meets the bars. Landing
   233,245 B, game 239,763 B. Frames 8.3 / 9.8 ms. Full e2e PASS. All 46 screenshots
   retaken (`docs/screenshots/`). Look at `game-opening-390.png` and

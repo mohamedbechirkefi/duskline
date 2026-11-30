@@ -1,4 +1,4 @@
-build commit f4c92cf, 2026-11-30T21:23:09Z
+build commit 081d517, 2026-11-30T21:23:09Z
 mid-game seed 13, 22 plies; end game seed 14, 72 plies
 docs/screenshots/landing-1-night-390.png
 docs/screenshots/landing-2-lamp-390.png
