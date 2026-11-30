@@ -1,6 +1,6 @@
 # P3: Engine and AI to release quality
 
-State: active
+State: blocked(owner decision S-005: balance, line 8)
 Serves charter end-state line(s): 4 (a to d), 5, 6, 8
 Preconditions (phases or facts that must hold first): P0 done (rules final, D-007; charter A-1)
 
@@ -48,14 +48,14 @@ numbers in the journal.
 
 ## Exit criteria
 
-- [ ] 4a: perft at six or more positions, shallow counts checked by hand (test passes)
-- [ ] 4b: 2,000-game cross-check against the independent implementation (test passes)
-- [ ] 4c: 10,000-game invariants (test passes)
-- [ ] 4d: every AI move at every level legal (test passes)
-- [ ] 5: engine import boundary test passes
-- [ ] 6: both ladder pairs at least 65% and 150 decisive; top level p95 at most 2.0 s desktop, 5.0 s phone profile
-- [ ] 8: 400-game balance within all three bounds, distinct games reported
-- [ ] Journal entries for every run, including failed ones; `npm test` passes from a clean checkout
+- [x] 4a: perft at six or more positions, shallow counts checked by hand (test passes)
+- [x] 4b: 2,000-game cross-check against the independent implementation (test passes)
+- [x] 4c: 10,000-game invariants (test passes)
+- [x] 4d: every AI move at every level legal (test passes)
+- [x] 5: engine import boundary test passes
+- [x] 6: both ladder pairs at least 65% and 150 decisive; top level p95 at most 2.0 s desktop, 5.0 s phone profile
+- [ ] 8: 400-game balance within all three bounds, distinct games reported. s323: draws 1.0% and median 55 pass; Light 41.16% misses 42%; S-005
+- [x] Journal entries for every run, including failed ones (p3-engine-correctness, p3-ladder-balance-speed); `npm test` passes
 
 ## Prohibitions
 

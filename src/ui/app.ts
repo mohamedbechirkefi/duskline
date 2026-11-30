@@ -341,7 +341,11 @@ $('sound-btn').addEventListener('click', () => {
 function layout() {
   const r = stage.getBoundingClientRect();
   // desktop: the table runs under the side column, the board centres in the space left of it
-  view.layout(r.width, r.height, 0, 0, innerWidth >= 900 ? 300 : 0);
+  const wide = innerWidth >= 900;
+  // phone: the table runs behind the player strips; the board centres between them
+  const top = wide ? 0 : $('strip-top').getBoundingClientRect().height;
+  const bottom = wide ? 0 : $('strip-bottom').getBoundingClientRect().height;
+  view.layout(r.width, r.height, top, bottom, wide ? 300 : 0);
 }
 
 // ---------- test hooks (Playwright) ----------

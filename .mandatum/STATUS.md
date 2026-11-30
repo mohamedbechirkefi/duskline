@@ -10,8 +10,8 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P0 | Rules spike: exact moving-lamp rules, engine, self-play proxies, originality search | done (2026-11-30) | all five; gradient met by one extra ply (95.5%) as accepted by the owner (S-003 b, D-007); doubled-node bar recorded as missed (62.75%) | phases/P0-rules-spike.md |
 | P1 | 2.5D art pipeline spike: baked lighting, canvas compositor, phone profile | done (2026-11-30) | all five: tracer D-008; bake byte-identical; shadows 0 mismatches at 8 stations; median 8.3 ms, p95 9.8 ms; tests pass | phases/P1-art-pipeline-spike.md |
 | P2 | Identity and design plan | done (2026-11-30) | all three: Duskline chosen; mark approved, halo fixed; plan approved with build-time push (D-009); fonts G-006 yes | phases/P2-identity.md |
-| P3 | Engine and AI to release quality | active | 4a, 4b, 4c, 4d, 5 pass; ladder both pairs pass (98.25%, 90%); balance (s323) running; speed not yet measured | phases/P3-engine-ai.md |
-| P4 | Game client | active (started while P3 runs finish) | none; art push baking, client written but not built or tested | phases/P4-game-client.md |
+| P3 | Engine and AI to release quality | blocked(owner: S-005 balance) | 4a-4d, 5, 6 pass (ladder 98.25%, 90%; Beacon p95 0.58 s desktop, 2.46 s phone); 8: draws 1%, median 55 pass, Light 41.16% misses 42% floor | phases/P3-engine-ai.md |
+| P4 | Game client | active | lines 3 (game page), 7, 10, 11 (game half) pass in tools/e2e/game.ts; 12c, screenshots (13), owner choices (table, mark variant) open | phases/P4-game-client.md |
 | P5 | Tutorial and rules reference | planned | none | |
 | P6 | Landing site | planned | none | |
 | P7 | Quality pass and owner verdict | planned | none | |
@@ -56,8 +56,10 @@ per round (option a), so both players move under the same lamp. Close P0 and go 
 - Q8 / S-004 answered 2026-11-30 (owner's words under G-003 to G-006): name Duskline; mark
   approved with the halo fixed; plan approved with a build-time push (D-009); fonts yes;
   A-1 written by the owner; P1 evidence restored by the owner.
+- Q9 / S-005 (blocking P3 line 8 only): balance at the top level, Light 41.16% against the
+  42% floor. Sheet `.mandatum/sheets/S-005-balance-at-top-level.md`.
 
 ## Handoff
 
-2026-11-30: Paused mid-session while two background jobs run: P3 balance runs/p3-balance-beacon-s323.json (400 Beacon games, D-010 bars) and the final P4 bake into public/art-p4 (ash, p4 pieces; felt board to scratchpad). P2 done (c4dee25). P3: engine correctness committed (c6338ad, journal p3-engine-correctness); new search 81% v P0 (s301); levels Candle/Lantern/Beacon (D-010); ladder s321 Lantern 98.25%, s322 Beacon 90%, both pass, not yet journaled; speed (tools/ai/speed.ts) not run, needs idle CPU. P4 uncommitted: tracer grain/light pool/carved pieces (p4 set only; P1 set byte-identity NOT yet re-verified), mark variant, src/ui (board, app, worker, sound), play/index.html, vite.site.config.ts, tools/e2e/game.ts, tools/bake/webp.ts: written and typechecked, NOT built or run. Next: journal ladder+balance, speed run, close P3, commit; then webp, build:site, e2e. Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts`: exit 0, last line "CONTRAST PASS (and every UI colour at least 24 from Hivzz text colours)".
+2026-11-30: Owner's S-004 answers recorded; P2 done (c4dee25). P3: lines 4a-4d, 5, 6 pass (ladder 98.25% and 90%; Beacon p95 0.58 s desktop Chrome, 2.46 s phone 4x); line 8 misses the first-player floor (Light 41.16% of decisive, s323) with draws and length passing; P3 blocked on owner sheet S-005 (recommended: measure two lamp-start stations fixed in writing). P4 active: tracer push (ash table shipped, felt rendered), WebP board, game client at /play/, e2e tools/e2e/game.ts passes lines 3, 7, 10, 11 (game half) after a full build (npm run build:site first); mark variant offered. P4 next: 12c on final art (adapt tools/spike/measure.ts to /play/), screenshot script and two critique passes for line 13, phone spacing, shadow-depth legibility. Owner choices waiting for the verdict: table ash or felt, mark approved or variant. Node 22: export PATH=~/.nvm/versions/node/v22.21.0/bin:$PATH. Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts`: exit 0, last line "CONTRAST PASS (and every UI colour at least 24 from Hivzz text colours)".
 
