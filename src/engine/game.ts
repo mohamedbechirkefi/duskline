@@ -18,9 +18,9 @@ export const DEFAULT_RULES: Rules = {
   homeRow: [1, 2, 1, 3, 1, 2, 1],
   range: [0, 3, 2, 1],
   combine: 'sum',
-  lampStart: 5,
+  lampStart: 6, // W (P0 iteration 2)
   plyLimit: 120,
-  lampStep: 'turn',
+  lampStep: 'round', // owner, S-001 (a)
 };
 
 // Lamp stations clockwise: N, NE, E, SE, S, SW, W, NW (rules 1).

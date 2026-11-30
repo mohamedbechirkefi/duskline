@@ -1,4 +1,4 @@
-# Rules (working draft, P0)
+# Rules (P0 final; tunables may change in P3)
 
 Working title: Lamp. The final name comes in P2. Values marked *tunable* are set by the
 P0 measurements and listed in section 8.
@@ -8,7 +8,7 @@ P0 measurements and listed in section 8.
 - A square board of 7 by 7 cells (*tunable*). Columns run west to east, rows south to
   north. Light sits on the south edge, Dusk on the north edge.
 - The lamp stands on one of eight stations around the board: N, NE, E, SE, S, SW, W, NW.
-  It starts at SW (*tunable*; see section 8).
+  It starts at W (*tunable*; see section 8) and steps before Light's first move.
 
 ## 2. Pieces
 
@@ -25,11 +25,11 @@ Pillar, Stone.
 
 ## 3. A turn
 
-Light moves first. On your turn:
+Light moves first. A round is Light's turn followed by Dusk's turn. On your turn:
 
-1. **The lamp steps** one station clockwise (N, NE, E, SE, S, SW, W, NW, then N).
-   Open question for the owner (sheet S-001): the lamp may instead step only at the
-   start of each round, before Light moves, so both players move under the same lamp.
+1. **The lamp steps** one station clockwise (N, NE, E, SE, S, SW, W, NW, then N), but
+   only at the start of each round, before Light moves. Dusk then moves under the same
+   lamp, so both players play every station in turn.
 2. **You move** one of your pieces in a straight line in any of the eight directions, up
    to its range, onto an empty cell. It cannot pass through or land on another piece.
    You must move.
@@ -74,6 +74,6 @@ are easy to swallow.
 | army | 4 Stone, 2 Pillar, 1 Spire | draft |
 | range | 4 - height | draft |
 | shadow combination | sum | P0 iteration 0 and 1 (max and sum measured about equal; sum gives more ways to reach the Spire) |
-| lamp cadence | every move (literal seed) or once per round (recommended) | owner, sheet S-001 |
-| lamp start | SW if every move; W if once per round | P0 iterations 1 and 2 |
+| lamp cadence | once per round, before Light moves | owner, sheet S-001 answer (a), 2026-11-30 |
+| lamp start | W | P0 iteration 2 |
 | move limit | 120 plies, height tiebreak | draft |

@@ -1,0 +1,2624 @@
+{
+ "summary": {
+  "games": 200,
+  "seed": 81,
+  "a": 8000,
+  "b": 4000,
+  "noise": 0.3,
+  "rules": {
+   "size": 7,
+   "homeRow": [
+    1,
+    2,
+    1,
+    3,
+    1,
+    2,
+    1
+   ],
+   "range": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "combine": "sum",
+   "lampStart": 6,
+   "plyLimit": 120,
+   "lampStep": "round"
+  },
+  "decisive": 192,
+  "draws": 8,
+  "lightWinShareOfDecisive": 0.4791666666666667,
+  "aScore": 134,
+  "aScoreShare": 0.67,
+  "medianPlies": 70,
+  "minPlies": 29,
+  "maxPlies": 120,
+  "reasons": {
+   "spire": 165,
+   "limit": 35
+  },
+  "distinctOpenings": 199,
+  "wallSeconds": 11.68,
+  "workers": 10
+ },
+ "games": [
+  {
+   "index": 0,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    530,
+    11816,
+    770,
+    12073
+   ],
+   "ms": 659
+  },
+  {
+   "index": 1,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 41,
+   "opening": [
+    1049,
+    11798,
+    21,
+    11300
+   ],
+   "ms": 429
+  },
+  {
+   "index": 2,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 40,
+   "opening": [
+    1044,
+    12073,
+    777,
+    10523
+   ],
+   "ms": 449
+  },
+  {
+   "index": 3,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 78,
+   "opening": [
+    265,
+    10776,
+    8
+   ],
+   "ms": 743
+  },
+  {
+   "index": 4,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 53,
+   "opening": [
+    1034,
+    10782
+   ],
+   "ms": 572
+  },
+  {
+   "index": 5,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 82,
+   "opening": [
+    522,
+    11814,
+    2594,
+    11044
+   ],
+   "ms": 787
+  },
+  {
+   "index": 6,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 43,
+   "opening": [
+    1036,
+    11044,
+    778,
+    12073
+   ],
+   "ms": 467
+  },
+  {
+   "index": 7,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 46,
+   "opening": [
+    8,
+    12071
+   ],
+   "ms": 484
+  },
+  {
+   "index": 8,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 105,
+   "opening": [
+    14,
+    11559
+   ],
+   "ms": 1030
+  },
+  {
+   "index": 9,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1556,
+    11302
+   ],
+   "ms": 1163
+  },
+  {
+   "index": 10,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 64,
+   "opening": [
+    1044,
+    11816,
+    522
+   ],
+   "ms": 660
+  },
+  {
+   "index": 11,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    14,
+    12322
+   ],
+   "ms": 652
+  },
+  {
+   "index": 12,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 89,
+   "opening": [
+    1044,
+    12065,
+    5154
+   ],
+   "ms": 788
+  },
+  {
+   "index": 13,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 68,
+   "opening": [
+    1034,
+    10780
+   ],
+   "ms": 663
+  },
+  {
+   "index": 14,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    24,
+    11808
+   ],
+   "ms": 1054
+  },
+  {
+   "index": 15,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    8,
+    12322,
+    521,
+    12073
+   ],
+   "ms": 711
+  },
+  {
+   "index": 16,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    264,
+    12315,
+    2064
+   ],
+   "ms": 493
+  },
+  {
+   "index": 17,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1040,
+    11302,
+    4118
+   ],
+   "ms": 1167
+  },
+  {
+   "index": 18,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 115,
+   "opening": [
+    1034,
+    12320,
+    528
+   ],
+   "ms": 870
+  },
+  {
+   "index": 19,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 41,
+   "opening": [
+    528,
+    11559,
+    14,
+    11301
+   ],
+   "ms": 335
+  },
+  {
+   "index": 20,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    530,
+    11302
+   ],
+   "ms": 837
+  },
+  {
+   "index": 21,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 68,
+   "opening": [
+    1036,
+    11043,
+    772,
+    8981
+   ],
+   "ms": 497
+  },
+  {
+   "index": 22,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1042,
+    11044
+   ],
+   "ms": 937
+  },
+  {
+   "index": 23,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 74,
+   "opening": [
+    24,
+    11816
+   ],
+   "ms": 555
+  },
+  {
+   "index": 24,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 74,
+   "opening": [
+    271,
+    11806,
+    528,
+    10788
+   ],
+   "ms": 520
+  },
+  {
+   "index": 25,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1036,
+    11300,
+    779,
+    9244
+   ],
+   "ms": 871
+  },
+  {
+   "index": 26,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    1035,
+    11558,
+    2834,
+    12328
+   ],
+   "ms": 494
+  },
+  {
+   "index": 27,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    1040,
+    11294,
+    777
+   ],
+   "ms": 546
+  },
+  {
+   "index": 28,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 74,
+   "opening": [
+    1291,
+    12071,
+    1040,
+    11296
+   ],
+   "ms": 545
+  },
+  {
+   "index": 29,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 94,
+   "opening": [
+    1036,
+    11559
+   ],
+   "ms": 712
+  },
+  {
+   "index": 30,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 43,
+   "opening": [
+    520,
+    11043,
+    2063,
+    11814
+   ],
+   "ms": 293
+  },
+  {
+   "index": 31,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 56,
+   "opening": [
+    1297,
+    12328
+   ],
+   "ms": 423
+  },
+  {
+   "index": 32,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 41,
+   "opening": [
+    1291,
+    12328,
+    1549
+   ],
+   "ms": 297
+  },
+  {
+   "index": 33,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 38,
+   "opening": [
+    1291,
+    11287,
+    271
+   ],
+   "ms": 268
+  },
+  {
+   "index": 34,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1297,
+    12322,
+    264,
+    8717
+   ],
+   "ms": 829
+  },
+  {
+   "index": 35,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 70,
+   "opening": [
+    24,
+    11043
+   ],
+   "ms": 546
+  },
+  {
+   "index": 36,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    16,
+    10773,
+    4120,
+    11287
+   ],
+   "ms": 541
+  },
+  {
+   "index": 37,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 66,
+   "opening": [
+    779,
+    11044
+   ],
+   "ms": 497
+  },
+  {
+   "index": 38,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 52,
+   "opening": [
+    1549,
+    11045,
+    14,
+    12071
+   ],
+   "ms": 359
+  },
+  {
+   "index": 39,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    7,
+    12072
+   ],
+   "ms": 839
+  },
+  {
+   "index": 40,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 52,
+   "opening": [
+    521,
+    12320,
+    1036
+   ],
+   "ms": 346
+  },
+  {
+   "index": 41,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 50,
+   "opening": [
+    778,
+    11816
+   ],
+   "ms": 365
+  },
+  {
+   "index": 42,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    1042,
+    11043,
+    522
+   ],
+   "ms": 536
+  },
+  {
+   "index": 43,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1549,
+    11557
+   ],
+   "ms": 952
+  },
+  {
+   "index": 44,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    21,
+    12315
+   ],
+   "ms": 848
+  },
+  {
+   "index": 45,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 56,
+   "opening": [
+    1042,
+    12329,
+    264,
+    10776
+   ],
+   "ms": 385
+  },
+  {
+   "index": 46,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 45,
+   "opening": [
+    526,
+    12320
+   ],
+   "ms": 323
+  },
+  {
+   "index": 47,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 77,
+   "opening": [
+    263,
+    11292,
+    1035,
+    7184
+   ],
+   "ms": 583
+  },
+  {
+   "index": 48,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 67,
+   "opening": [
+    779,
+    12071
+   ],
+   "ms": 491
+  },
+  {
+   "index": 49,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 58,
+   "opening": [
+    1049,
+    11816,
+    6426
+   ],
+   "ms": 415
+  },
+  {
+   "index": 50,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 94,
+   "opening": [
+    16,
+    11044,
+    4119,
+    11290
+   ],
+   "ms": 608
+  },
+  {
+   "index": 51,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1042,
+    11814
+   ],
+   "ms": 849
+  },
+  {
+   "index": 52,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 50,
+   "opening": [
+    8,
+    11816
+   ],
+   "ms": 375
+  },
+  {
+   "index": 53,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 54,
+   "opening": [
+    264,
+    11808,
+    1297
+   ],
+   "ms": 422
+  },
+  {
+   "index": 54,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 43,
+   "opening": [
+    1548,
+    11044,
+    777
+   ],
+   "ms": 278
+  },
+  {
+   "index": 55,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 36,
+   "opening": [
+    265,
+    11044
+   ],
+   "ms": 282
+  },
+  {
+   "index": 56,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1046,
+    12073,
+    5646,
+    11815
+   ],
+   "ms": 854
+  },
+  {
+   "index": 57,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 72,
+   "opening": [
+    530,
+    12320,
+    4618,
+    10773
+   ],
+   "ms": 514
+  },
+  {
+   "index": 58,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 105,
+   "opening": [
+    538,
+    12072
+   ],
+   "ms": 793
+  },
+  {
+   "index": 59,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 38,
+   "opening": [
+    1044,
+    11558,
+    1548,
+    12315
+   ],
+   "ms": 266
+  },
+  {
+   "index": 60,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 39,
+   "opening": [
+    1046,
+    11039,
+    1292
+   ],
+   "ms": 271
+  },
+  {
+   "index": 61,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 72,
+   "opening": [
+    1034,
+    11808
+   ],
+   "ms": 556
+  },
+  {
+   "index": 62,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 43,
+   "opening": [
+    1560,
+    11798
+   ],
+   "ms": 363
+  },
+  {
+   "index": 63,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1299,
+    10788,
+    522,
+    9246
+   ],
+   "ms": 840
+  },
+  {
+   "index": 64,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 77,
+   "opening": [
+    1560,
+    12328,
+    535
+   ],
+   "ms": 521
+  },
+  {
+   "index": 65,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1044,
+    11798
+   ],
+   "ms": 850
+  },
+  {
+   "index": 66,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    271,
+    12320,
+    1040
+   ],
+   "ms": 562
+  },
+  {
+   "index": 67,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 52,
+   "opening": [
+    521,
+    11043,
+    2315
+   ],
+   "ms": 398
+  },
+  {
+   "index": 68,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 68,
+   "opening": [
+    1044,
+    11043,
+    8
+   ],
+   "ms": 494
+  },
+  {
+   "index": 69,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 66,
+   "opening": [
+    535,
+    11302,
+    1049
+   ],
+   "ms": 512
+  },
+  {
+   "index": 70,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 61,
+   "opening": [
+    1036,
+    11044
+   ],
+   "ms": 408
+  },
+  {
+   "index": 71,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    1556,
+    11292,
+    265,
+    12063
+   ],
+   "ms": 403
+  },
+  {
+   "index": 72,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 58,
+   "opening": [
+    777,
+    11559
+   ],
+   "ms": 459
+  },
+  {
+   "index": 73,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    14,
+    11814,
+    1548,
+    9754
+   ],
+   "ms": 909
+  },
+  {
+   "index": 74,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    8,
+    10787,
+    2070
+   ],
+   "ms": 819
+  },
+  {
+   "index": 75,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 36,
+   "opening": [
+    24,
+    11302,
+    1034,
+    10788
+   ],
+   "ms": 248
+  },
+  {
+   "index": 76,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    535,
+    12320
+   ],
+   "ms": 858
+  },
+  {
+   "index": 77,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 38,
+   "opening": [
+    1049,
+    11045,
+    520
+   ],
+   "ms": 269
+  },
+  {
+   "index": 78,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 61,
+   "opening": [
+    777,
+    11300
+   ],
+   "ms": 483
+  },
+  {
+   "index": 79,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    1299,
+    11808
+   ],
+   "ms": 405
+  },
+  {
+   "index": 80,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 41,
+   "opening": [
+    8,
+    12312,
+    1044,
+    6156
+   ],
+   "ms": 263
+  },
+  {
+   "index": 81,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    1299,
+    10776
+   ],
+   "ms": 403
+  },
+  {
+   "index": 82,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 61,
+   "opening": [
+    1044,
+    10776
+   ],
+   "ms": 453
+  },
+  {
+   "index": 83,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 56,
+   "opening": [
+    16,
+    11294
+   ],
+   "ms": 431
+  },
+  {
+   "index": 84,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    265,
+    11558,
+    1036
+   ],
+   "ms": 558
+  },
+  {
+   "index": 85,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    273,
+    12065,
+    4361
+   ],
+   "ms": 405
+  },
+  {
+   "index": 86,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    1554,
+    11808,
+    1040,
+    11300
+   ],
+   "ms": 524
+  },
+  {
+   "index": 87,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1040,
+    12329
+   ],
+   "ms": 887
+  },
+  {
+   "index": 88,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 58,
+   "opening": [
+    1292,
+    11814
+   ],
+   "ms": 441
+  },
+  {
+   "index": 89,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 34,
+   "opening": [
+    264,
+    12320,
+    1554
+   ],
+   "ms": 218
+  },
+  {
+   "index": 90,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    1036,
+    12329,
+    16
+   ],
+   "ms": 478
+  },
+  {
+   "index": 91,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 40,
+   "opening": [
+    1046,
+    11816
+   ],
+   "ms": 306
+  },
+  {
+   "index": 92,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 91,
+   "opening": [
+    1560,
+    11808,
+    6166
+   ],
+   "ms": 673
+  },
+  {
+   "index": 93,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 88,
+   "opening": [
+    1549,
+    12320,
+    265,
+    8240
+   ],
+   "ms": 635
+  },
+  {
+   "index": 94,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 69,
+   "opening": [
+    21,
+    11814
+   ],
+   "ms": 464
+  },
+  {
+   "index": 95,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1035,
+    11300
+   ],
+   "ms": 834
+  },
+  {
+   "index": 96,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1560,
+    11558,
+    538
+   ],
+   "ms": 834
+  },
+  {
+   "index": 97,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 91,
+   "opening": [
+    1292,
+    10788,
+    520,
+    9245
+   ],
+   "ms": 659
+  },
+  {
+   "index": 98,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 106,
+   "opening": [
+    263,
+    12315,
+    538
+   ],
+   "ms": 730
+  },
+  {
+   "index": 99,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 62,
+   "opening": [
+    1042,
+    11296
+   ],
+   "ms": 449
+  },
+  {
+   "index": 100,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 52,
+   "opening": [
+    273,
+    12329
+   ],
+   "ms": 371
+  },
+  {
+   "index": 101,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 54,
+   "opening": [
+    778,
+    10782
+   ],
+   "ms": 368
+  },
+  {
+   "index": 102,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 41,
+   "opening": [
+    1040,
+    11300
+   ],
+   "ms": 283
+  },
+  {
+   "index": 103,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 52,
+   "opening": [
+    1556,
+    12071,
+    779
+   ],
+   "ms": 424
+  },
+  {
+   "index": 104,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    1049,
+    10787
+   ],
+   "ms": 567
+  },
+  {
+   "index": 105,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 68,
+   "opening": [
+    1292,
+    11801,
+    16,
+    10773
+   ],
+   "ms": 509
+  },
+  {
+   "index": 106,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    778,
+    11037,
+    1292
+   ],
+   "ms": 846
+  },
+  {
+   "index": 107,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 100,
+   "opening": [
+    528,
+    11287
+   ],
+   "ms": 741
+  },
+  {
+   "index": 108,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 31,
+   "opening": [
+    21,
+    11039,
+    5404,
+    11296
+   ],
+   "ms": 204
+  },
+  {
+   "index": 109,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 80,
+   "opening": [
+    538,
+    10773
+   ],
+   "ms": 591
+  },
+  {
+   "index": 110,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 100,
+   "opening": [
+    24,
+    12065,
+    521,
+    11037
+   ],
+   "ms": 625
+  },
+  {
+   "index": 111,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 116,
+   "opening": [
+    1049,
+    12329,
+    538,
+    10529
+   ],
+   "ms": 785
+  },
+  {
+   "index": 112,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 62,
+   "opening": [
+    522,
+    11815,
+    1293,
+    12078
+   ],
+   "ms": 450
+  },
+  {
+   "index": 113,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 40,
+   "opening": [
+    1299,
+    11043
+   ],
+   "ms": 322
+  },
+  {
+   "index": 114,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 54,
+   "opening": [
+    520,
+    12073,
+    1042
+   ],
+   "ms": 375
+  },
+  {
+   "index": 115,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 111,
+   "opening": [
+    520,
+    12329
+   ],
+   "ms": 759
+  },
+  {
+   "index": 116,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 87,
+   "opening": [
+    1554,
+    11816,
+    520
+   ],
+   "ms": 621
+  },
+  {
+   "index": 117,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1044,
+    11037
+   ],
+   "ms": 973
+  },
+  {
+   "index": 118,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    530,
+    11559,
+    1292,
+    11039
+   ],
+   "ms": 859
+  },
+  {
+   "index": 119,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1035,
+    10773,
+    16
+   ],
+   "ms": 875
+  },
+  {
+   "index": 120,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 66,
+   "opening": [
+    264,
+    11044,
+    2058,
+    10795
+   ],
+   "ms": 459
+  },
+  {
+   "index": 121,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    1299,
+    11816,
+    4890,
+    10274
+   ],
+   "ms": 540
+  },
+  {
+   "index": 122,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 92,
+   "opening": [
+    263,
+    12063,
+    1036
+   ],
+   "ms": 594
+  },
+  {
+   "index": 123,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 52,
+   "opening": [
+    1036,
+    11296
+   ],
+   "ms": 429
+  },
+  {
+   "index": 124,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 102,
+   "opening": [
+    538,
+    11808
+   ],
+   "ms": 779
+  },
+  {
+   "index": 125,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 68,
+   "opening": [
+    1036,
+    11798
+   ],
+   "ms": 495
+  },
+  {
+   "index": 126,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 50,
+   "opening": [
+    24,
+    10773,
+    1297,
+    12073
+   ],
+   "ms": 325
+  },
+  {
+   "index": 127,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 38,
+   "opening": [
+    1042,
+    11810
+   ],
+   "ms": 301
+  },
+  {
+   "index": 128,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 71,
+   "opening": [
+    273,
+    12312
+   ],
+   "ms": 600
+  },
+  {
+   "index": 129,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 41,
+   "opening": [
+    8,
+    10773,
+    528
+   ],
+   "ms": 289
+  },
+  {
+   "index": 130,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 41,
+   "opening": [
+    1036,
+    11810,
+    521,
+    11045
+   ],
+   "ms": 255
+  },
+  {
+   "index": 131,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 64,
+   "opening": [
+    538,
+    11558
+   ],
+   "ms": 442
+  },
+  {
+   "index": 132,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 47,
+   "opening": [
+    779,
+    11301,
+    2833
+   ],
+   "ms": 317
+  },
+  {
+   "index": 133,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 40,
+   "opening": [
+    1291,
+    11815
+   ],
+   "ms": 305
+  },
+  {
+   "index": 134,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 97,
+   "opening": [
+    778,
+    11287
+   ],
+   "ms": 622
+  },
+  {
+   "index": 135,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 44,
+   "opening": [
+    1040,
+    12328,
+    4111
+   ],
+   "ms": 283
+  },
+  {
+   "index": 136,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 105,
+   "opening": [
+    16,
+    11292
+   ],
+   "ms": 744
+  },
+  {
+   "index": 137,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 61,
+   "opening": [
+    777,
+    10787
+   ],
+   "ms": 526
+  },
+  {
+   "index": 138,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 61,
+   "opening": [
+    521,
+    11037,
+    2325,
+    10782
+   ],
+   "ms": 520
+  },
+  {
+   "index": 139,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 94,
+   "opening": [
+    1044,
+    11798,
+    5158
+   ],
+   "ms": 606
+  },
+  {
+   "index": 140,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    530,
+    12320,
+    1297,
+    12071
+   ],
+   "ms": 711
+  },
+  {
+   "index": 141,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 86,
+   "opening": [
+    265,
+    11294
+   ],
+   "ms": 612
+  },
+  {
+   "index": 142,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 74,
+   "opening": [
+    530,
+    11045,
+    4628,
+    9501
+   ],
+   "ms": 541
+  },
+  {
+   "index": 143,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 84,
+   "opening": [
+    7,
+    12071,
+    1034
+   ],
+   "ms": 644
+  },
+  {
+   "index": 144,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 69,
+   "opening": [
+    263,
+    11806
+   ],
+   "ms": 492
+  },
+  {
+   "index": 145,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 100,
+   "opening": [
+    7,
+    11302
+   ],
+   "ms": 648
+  },
+  {
+   "index": 146,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    1297,
+    11290,
+    520
+   ],
+   "ms": 357
+  },
+  {
+   "index": 147,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1036,
+    12072
+   ],
+   "ms": 976
+  },
+  {
+   "index": 148,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    1554,
+    12312
+   ],
+   "ms": 617
+  },
+  {
+   "index": 149,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 112,
+   "opening": [
+    7,
+    12073
+   ],
+   "ms": 785
+  },
+  {
+   "index": 150,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 59,
+   "opening": [
+    1044,
+    11039
+   ],
+   "ms": 406
+  },
+  {
+   "index": 151,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 82,
+   "opening": [
+    1549,
+    11814,
+    263,
+    9760
+   ],
+   "ms": 562
+  },
+  {
+   "index": 152,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 69,
+   "opening": [
+    1291,
+    11301
+   ],
+   "ms": 480
+  },
+  {
+   "index": 153,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 69,
+   "opening": [
+    535,
+    11300,
+    1036
+   ],
+   "ms": 541
+  },
+  {
+   "index": 154,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 29,
+   "opening": [
+    1049,
+    10780
+   ],
+   "ms": 202
+  },
+  {
+   "index": 155,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 42,
+   "opening": [
+    7,
+    10776,
+    777
+   ],
+   "ms": 318
+  },
+  {
+   "index": 156,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 103,
+   "opening": [
+    1036,
+    11039,
+    3083,
+    10773
+   ],
+   "ms": 765
+  },
+  {
+   "index": 157,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    265,
+    11806,
+    1563,
+    7718
+   ],
+   "ms": 774
+  },
+  {
+   "index": 158,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 67,
+   "opening": [
+    1556,
+    11814
+   ],
+   "ms": 530
+  },
+  {
+   "index": 159,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    535,
+    11290,
+    5925,
+    10787
+   ],
+   "ms": 765
+  },
+  {
+   "index": 160,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 54,
+   "opening": [
+    1292,
+    11815,
+    1040
+   ],
+   "ms": 331
+  },
+  {
+   "index": 161,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 66,
+   "opening": [
+    522,
+    12322,
+    1297
+   ],
+   "ms": 446
+  },
+  {
+   "index": 162,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    530,
+    11302
+   ],
+   "ms": 859
+  },
+  {
+   "index": 163,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 59,
+   "opening": [
+    265,
+    11043,
+    513,
+    10782
+   ],
+   "ms": 472
+  },
+  {
+   "index": 164,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 39,
+   "opening": [
+    21,
+    11557,
+    779
+   ],
+   "ms": 252
+  },
+  {
+   "index": 165,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    528,
+    11559
+   ],
+   "ms": 791
+  },
+  {
+   "index": 166,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 88,
+   "opening": [
+    1297,
+    11043
+   ],
+   "ms": 613
+  },
+  {
+   "index": 167,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 61,
+   "opening": [
+    263,
+    10787,
+    1548
+   ],
+   "ms": 381
+  },
+  {
+   "index": 168,
+   "aIsLight": true,
+   "winner": 0,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1040,
+    11558,
+    521,
+    11044
+   ],
+   "ms": 791
+  },
+  {
+   "index": 169,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 36,
+   "opening": [
+    528,
+    11557,
+    1036,
+    10787
+   ],
+   "ms": 239
+  },
+  {
+   "index": 170,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    21,
+    10787,
+    778
+   ],
+   "ms": 732
+  },
+  {
+   "index": 171,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 36,
+   "opening": [
+    1034,
+    11301,
+    7,
+    9501
+   ],
+   "ms": 245
+  },
+  {
+   "index": 172,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 105,
+   "opening": [
+    1034,
+    10776,
+    1284,
+    11287
+   ],
+   "ms": 711
+  },
+  {
+   "index": 173,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 94,
+   "opening": [
+    1548,
+    10776
+   ],
+   "ms": 680
+  },
+  {
+   "index": 174,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    1291,
+    11292
+   ],
+   "ms": 504
+  },
+  {
+   "index": 175,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 48,
+   "opening": [
+    778,
+    11808,
+    1556
+   ],
+   "ms": 330
+  },
+  {
+   "index": 176,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 40,
+   "opening": [
+    1293,
+    11043,
+    1560
+   ],
+   "ms": 235
+  },
+  {
+   "index": 177,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 54,
+   "opening": [
+    528,
+    10788
+   ],
+   "ms": 326
+  },
+  {
+   "index": 178,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1563,
+    10787
+   ],
+   "ms": 726
+  },
+  {
+   "index": 179,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 73,
+   "opening": [
+    1560,
+    11814
+   ],
+   "ms": 517
+  },
+  {
+   "index": 180,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    1297,
+    11810,
+    778
+   ],
+   "ms": 734
+  },
+  {
+   "index": 181,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 80,
+   "opening": [
+    265,
+    11290,
+    1299
+   ],
+   "ms": 529
+  },
+  {
+   "index": 182,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 109,
+   "opening": [
+    8,
+    11301
+   ],
+   "ms": 701
+  },
+  {
+   "index": 183,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 118,
+   "opening": [
+    1556,
+    11292,
+    1040
+   ],
+   "ms": 708
+  },
+  {
+   "index": 184,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "limit",
+   "plies": 120,
+   "opening": [
+    7,
+    11559
+   ],
+   "ms": 704
+  },
+  {
+   "index": 185,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 102,
+   "opening": [
+    522,
+    10788,
+    2569
+   ],
+   "ms": 638
+  },
+  {
+   "index": 186,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 84,
+   "opening": [
+    1548,
+    12320,
+    24,
+    12063
+   ],
+   "ms": 484
+  },
+  {
+   "index": 187,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 40,
+   "opening": [
+    779,
+    11045
+   ],
+   "ms": 238
+  },
+  {
+   "index": 188,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 53,
+   "opening": [
+    14,
+    10780
+   ],
+   "ms": 314
+  },
+  {
+   "index": 189,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 95,
+   "opening": [
+    1560,
+    12322,
+    528
+   ],
+   "ms": 591
+  },
+  {
+   "index": 190,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 82,
+   "opening": [
+    271,
+    11292
+   ],
+   "ms": 560
+  },
+  {
+   "index": 191,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 29,
+   "opening": [
+    521,
+    10788,
+    779,
+    11290
+   ],
+   "ms": 153
+  },
+  {
+   "index": 192,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 75,
+   "opening": [
+    526,
+    11044,
+    1560,
+    11290
+   ],
+   "ms": 417
+  },
+  {
+   "index": 193,
+   "aIsLight": false,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 52,
+   "opening": [
+    535,
+    12320,
+    1036,
+    12063
+   ],
+   "ms": 291
+  },
+  {
+   "index": 194,
+   "aIsLight": true,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 67,
+   "opening": [
+    273,
+    10788,
+    513,
+    11814
+   ],
+   "ms": 371
+  },
+  {
+   "index": 195,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 59,
+   "opening": [
+    1046,
+    11039,
+    1297,
+    10787
+   ],
+   "ms": 332
+  },
+  {
+   "index": 196,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 34,
+   "opening": [
+    1042,
+    12328,
+    4644,
+    10273
+   ],
+   "ms": 184
+  },
+  {
+   "index": 197,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 57,
+   "opening": [
+    1292,
+    11294,
+    271,
+    7694
+   ],
+   "ms": 324
+  },
+  {
+   "index": 198,
+   "aIsLight": true,
+   "winner": -1,
+   "reason": "spire",
+   "plies": 40,
+   "opening": [
+    1554,
+    11808
+   ],
+   "ms": 220
+  },
+  {
+   "index": 199,
+   "aIsLight": false,
+   "winner": 1,
+   "reason": "spire",
+   "plies": 61,
+   "opening": [
+    1292,
+    12072,
+    265
+   ],
+   "ms": 347
+  }
+ ]
+}

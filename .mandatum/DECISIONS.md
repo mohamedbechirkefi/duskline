@@ -39,3 +39,12 @@ take the same id.
 - **Consequences:** P0 cannot close until S-001 is answered. Three tuning iterations are used; if the owner picks per-move, the next change (a swap rule) goes to the owner with the numbers, per the charter stop rule. P1 is unblocked (piece shapes are the same in both modes).
 - **Gate and authority:** owner (seed interpretation), sheet S-001.
 - **Links:** journal 2026-11-30-p0-proxies-iteration-0, 2026-11-30-p0-proxies-iterations-1-2; docs/rules.md section 8; .mandatum/sheets/S-001-lamp-cadence.md.
+
+## D-005: Lamp cadence: one step per round, start W (owner answer to S-001) (2026-11-30)
+
+- **Context:** D-004 left the cadence to the owner. Owner's words: "My answer to S-001: the lamp steps once per round (option a), so both players move under the same lamp. Close P0 and go on."
+- **Decision:** Engine defaults `lampStep: 'round'`, `lampStart: 6` (W). The per-move mode stays in the engine as an option, not the default. Supersedes D-004's engine default; D-004's other tunables (sum, 7x7, army, 120-ply height tiebreak) stand.
+- **Why (alternatives rejected):** Per-move (b) locks each side to one parity of station and fell below the 42% floor at depth 3; the owner chose (a).
+- **Consequences:** docs/rules.md sections 1, 3 and 8 updated; "turn" in the seed reads as a round. P0 can close once the doubled-budget gradient is measured in round mode (only depth 3 vs 2 had been measured there).
+- **Gate and authority:** owner, sheet S-001, answer (a).
+- **Links:** .mandatum/sheets/S-001-lamp-cadence.md; D-004; tests/engine.test.ts "lamp cadence"; docs/rules.md.

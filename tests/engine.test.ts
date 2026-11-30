@@ -54,6 +54,28 @@ describe('rules 4: shadow length and height', () => {
   });
 });
 
+describe('rules 1, 3 and 8: lamp cadence (owner, S-001 a)', () => {
+  it('defaults to one step per round, starting at W', () => {
+    expect(DEFAULT_RULES.lampStep).toBe('round');
+    expect(DEFAULT_RULES.lampStart).toBe(6);
+  });
+  it('steps before Light moves, and Dusk moves under the same lamp', () => {
+    const s = newGame(DEFAULT_RULES);
+    const seen: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      applyMove(s, legalMoves(s)[0]);
+      seen.push(s.lamp);
+    }
+    expect(seen).toEqual([7, 7, 0, 0, 1, 1]); // NW, NW, N, N, NE, NE
+  });
+  it('per-move mode still steps every turn', () => {
+    const s = newGame({ ...DEFAULT_RULES, lampStep: 'turn', lampStart: 5 });
+    applyMove(s, legalMoves(s)[0]);
+    applyMove(s, legalMoves(s)[0]);
+    expect(s.lamp).toBe(7);
+  });
+});
+
 describe('rules 3 and 5: a turn', () => {
   it('the lamp steps before shadows are cast, and only fully shadowed enemies fall', () => {
     const s = empty(7); // lamp at NW; Light's turn steps it to N, shadows point S
