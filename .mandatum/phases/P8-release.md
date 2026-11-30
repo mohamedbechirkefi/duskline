@@ -56,8 +56,8 @@ pass the line-3 test and a one-move smoke test.
 
 ## Exit criteria
 
-- [ ] Line 1: public repository with LICENSE (exact line), README (rules, run, test, build), THIRD_PARTY.md (checked by reading the remote)
-- [ ] Line 2: landing and /play/ live, built by Actions from `main`; line-3 and smoke tests PASS against the live URLs
+- [x] Line 1: public repository with LICENSE (exact line), README (rules, run, test, build), THIRD_PARTY.md (checked by reading the remote) (2026-12-01: visibility public; remote LICENSE reads "Copyright (c) 2026 Mohamed Bechir Kefi"; README.md and THIRD_PARTY.md present; remote head a33d70d = local)
+- [x] Line 2: landing and /play/ live, built by Actions from `main`; line-3 and smoke tests PASS against the live URLs (2026-12-01: run 46535457950 build and deploy success on a33d70d; landing and play/ return 200; live e2e smoke, storage and line 3 PASS, "E2E PASS", exit 0)
 - [x] Line 4: `npm test` passes from a clean clone with Node 22 (clone of d803e06, Node 22.21.0: 62 passed, exit 0)
 - [x] Every README claim has a CLAIMS.md row (C-001 to C-011; mandatum trace: 14 numbers traced)
 
