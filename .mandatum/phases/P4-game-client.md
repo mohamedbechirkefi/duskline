@@ -1,6 +1,6 @@
 # P4: Game client
 
-State: planned
+State: done (2026-11-30)
 Serves charter end-state line(s): 3 (game half, tested here, closed in P7), 6 (modes), 7, 10, 11 (game half), 12c, 13 (game screenshots); D-009 push items 1 to 3
 Preconditions (phases or facts that must hold first): P1 done (pipeline), P2 done (Duskline, plan approved with push, fonts), P3 done (engine, levels)
 

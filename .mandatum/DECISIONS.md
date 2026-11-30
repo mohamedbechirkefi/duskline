@@ -112,3 +112,12 @@ take the same id.
 - **Consequences:** play/index.html header switches to the main mark; favicon link points at favicon.svg; docs/design.md records both roles.
 - **Gate and authority:** owner (choices kept under G-005).
 - **Links:** docs/design/mark.svg; docs/design/mark-variant.svg; docs/design/captures/mark-variant-compare.png.
+
+## D-013: S-005 lamp-start candidates both fail; lampStart stays W; back to the owner (S-006) (2026-11-30)
+
+- **Context:** D-011 fixed candidates E and SE before any run. Results (journal p3-lamp-start-candidates): E 39.10% (s331), SE 38.04% (s332), against the 42% floor; draws and median length pass in both.
+- **Decision:** Neither is adopted. `DEFAULT_RULES.lampStart` stays W (6). P3 line 8 stays open. The numbers go to the owner on sheet S-006, as the owner instructed ("If neither passes, come back to me").
+- **Why (alternatives rejected):** A third station or a rerun was ruled out in D-011 before the runs; both would be tuning on seen results.
+- **Consequences:** P3 blocked on S-006. P6 can start: its beats take the lamp start from `DEFAULT_RULES`, which is unchanged, and a swap rule would not change any landing beat's position.
+- **Gate and authority:** owner, S-005 A1 (a).
+- **Links:** runs/p3-balance-beacon-lampE-s331.json; runs/p3-balance-beacon-lampSE-s332.json; .mandatum/sheets/S-006-balance-after-lamp-start.md.
