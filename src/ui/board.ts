@@ -118,6 +118,11 @@ export class BoardView {
   cellCenter(cell: number): [number, number] { return this.scr(wx(cell), 0, wz(cell)); }
   get cellSize() { return this.unit; }
 
+  /** Height in CSS px the board and the lamp's rim take when the width sets the size (phone). */
+  static fitHeight(w: number, rightPad = 0, leftPad = 0): number {
+    return ((w - rightPad - leftPad - 8) / (2 * FIT.half)) * (FIT.bottom - FIT.top);
+  }
+
   layout(w: number, h: number, topPad = 0, bottomPad = 0, rightPad = 0, leftPad = 0) {
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.cssW = w; this.cssH = h;
@@ -184,17 +189,55 @@ export class BoardView {
     g.fillStyle = '#141a33';
     g.fillRect(0, 0, this.cssW, this.cssH);
     const b = this.m.boardBox;
-    const x = this.cx + b.x0 * this.unit, y = this.cy - b.y0 * this.unit, w = b.w * this.unit, h = b.h * this.unit;
+    const x = this.cx + b.x0 * this.unit, w = b.w * this.unit, h = b.h * this.unit;
+    let y = this.cy - b.y0 * this.unit;
+    // S-008 A2 (owner): on a tall stage (the phone) the wood continues above and below the
+    // baked table, mirror-tiled from the plain wood bands at its top and bottom edges, so the
+    // board does not sit in empty night. No new image; cached per layout like the rest.
+    const extend = !!this.m.table && this.cssH > h * 1.35;
+    const above = extend ? Math.max(0, y) : 0, below = extend ? Math.max(0, this.cssH - (y + h)) : 0;
     const t = document.createElement('canvas');
-    t.width = Math.ceil(w * this.dpr); t.height = Math.ceil(h * this.dpr);
+    t.width = Math.ceil(w * this.dpr); t.height = Math.ceil((h + above + below) * this.dpr);
     const tg = t.getContext('2d')!;
-    tg.drawImage(this.img.board, 0, 0, t.width, t.height);
+    const ih = Math.ceil(h * this.dpr), top = Math.round(above * this.dpr);
+    tg.drawImage(this.img.board, 0, top, t.width, ih);
+    if (extend) {
+      const src = this.img.board as HTMLImageElement;
+      const sw = src.naturalWidth || src.width as number, sh = src.naturalHeight || src.height as number;
+      const band = Math.round(sh * 0.1); // plain wood: the board frame starts about 14% in
+      const bandPx = (band / sh) * ih;
+      // upward from the table's top edge: flipped, plain, flipped... so every seam is a mirror
+      for (let k = 0, yy = top; yy > 0; k++, yy -= bandPx) {
+        tg.save();
+        if (k % 2 === 0) { tg.translate(0, yy); tg.scale(1, -1); tg.drawImage(src, 0, 0, sw, band, 0, 0, t.width, bandPx); }
+        else tg.drawImage(src, 0, 0, sw, band, 0, yy - bandPx, t.width, bandPx);
+        tg.restore();
+      }
+      for (let k = 0, yy = top + ih; yy < t.height; k++, yy += bandPx) {
+        tg.save();
+        if (k % 2 === 0) { tg.translate(0, yy + bandPx); tg.scale(1, -1); tg.drawImage(src, 0, sh - band, sw, band, 0, 0, t.width, bandPx); }
+        else tg.drawImage(src, 0, sh - band, sw, band, 0, yy, t.width, bandPx);
+        tg.restore();
+      }
+      // light falls off away from the board: the extension darkens with distance from the table
+      const night = (a: number) => `rgba(20,26,51,${a})`;
+      const up = tg.createLinearGradient(0, top, 0, 0);
+      up.addColorStop(0, night(0.15)); up.addColorStop(1, night(0.5));
+      tg.fillStyle = up; tg.fillRect(0, 0, t.width, top);
+      const dn = tg.createLinearGradient(0, top + ih, 0, t.height);
+      dn.addColorStop(0, night(0.15)); dn.addColorStop(1, night(0.5));
+      tg.fillStyle = dn; tg.fillRect(0, top + ih, t.width, t.height - top - ih);
+      y -= above;
+    }
     if (this.m.table) {
-      // feather: the table's edge dissolves into the page
+      // feather: the table's edge dissolves into the page (an ellipse when the wood is extended)
       tg.globalCompositeOperation = 'destination-in';
-      const r = tg.createRadialGradient(t.width / 2, t.height * 0.47, Math.min(t.width, t.height) * 0.3, t.width / 2, t.height * 0.47, Math.max(t.width, t.height) * 0.56);
+      const cyT = top + ih * 0.47, ry = extend ? Math.max(cyT, t.height - cyT) / Math.max(t.width, ih) : 1;
+      tg.save(); tg.translate(t.width / 2, cyT); tg.scale(1, ry);
+      const r = tg.createRadialGradient(0, 0, Math.min(t.width, ih) * 0.3, 0, 0, Math.max(t.width, ih) * (extend ? 1.3 : 0.56));
       r.addColorStop(0, 'rgba(0,0,0,1)'); r.addColorStop(1, 'rgba(0,0,0,0)');
-      tg.fillStyle = r; tg.fillRect(0, 0, t.width, t.height);
+      tg.fillStyle = r; tg.fillRect(-t.width, -t.height / ry, t.width * 2, (t.height * 2) / ry);
+      tg.restore();
       // and every straight edge fades out, so no rectangle shows at any aspect ratio
       for (const [x0, y0, x1, y1] of [[0, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]]) {
         const lg = tg.createLinearGradient(x0 * t.width, y0 * t.height, x1 * t.width, y1 * t.height);
@@ -202,7 +245,7 @@ export class BoardView {
         tg.fillStyle = lg; tg.fillRect(0, 0, t.width, t.height);
       }
     }
-    g.drawImage(t, x, y, w, h);
+    g.drawImage(t, x, y, w, h + above + below);
     return c;
   }
 

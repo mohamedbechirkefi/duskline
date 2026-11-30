@@ -10,11 +10,11 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P0 | Rules spike: exact moving-lamp rules, engine, self-play proxies, originality search | done (2026-11-30) | all five; gradient met by one extra ply (95.5%) as accepted by the owner (S-003 b, D-007); doubled-node bar recorded as missed (62.75%) | phases/P0-rules-spike.md |
 | P1 | 2.5D art pipeline spike: baked lighting, canvas compositor, phone profile | done (2026-11-30) | all five: tracer D-008; bake byte-identical; shadows 0 mismatches at 8 stations; median 8.3 ms, p95 9.8 ms; tests pass | phases/P1-art-pipeline-spike.md |
 | P2 | Identity and design plan | done (2026-11-30) | all three: Duskline chosen; mark approved, halo fixed; plan approved with build-time push (D-009); fonts G-006 yes | phases/P2-identity.md |
-| P3 | Engine and AI to release quality | blocked(owner: S-007 balance) | 4a-4d, 5, 6 pass; 8: draws and median pass; Light share misses at every start tried: W 41.16% (s323), E 39.10% (s331), SE 38.04% (s332); pooled 39.4% (D-013) | phases/P3-engine-ai.md |
+| P3 | Engine and AI to release quality | done (2026-11-30) | 4a-4d, 5, 6 pass; 8: draws and median pass; Light share misses at every start tried: W 41.16% (s323), E 39.10% (s331), SE 38.04% (s332); pooled 39.4% (D-013); owner accepted the miss, S-007 a (D-017) | phases/P3-engine-ai.md |
 | P4 | Game client | done (2026-11-30) | all four: lines 7, 10, 11 (game) pass (tools/e2e/game.ts); 12c median 8.3 ms, p95 9.9 ms, shadows 0 mismatches (runs/p4-frames-final-headed.json); game screenshots and journal; owner chose mark and table (D-012) | phases/P4-game-client.md |
 | P5 | Tutorial and rules reference | done (2026-11-30) | criteria 1-4 pass (scripted 66.6 s; tutorial e2e touch and keyboard; rules sheet; screenshots journaled); 5: no human run, owner recorded an automated check instead (G-007): line 9's two-minute bar NOT verified on a person, open for a newcomer test after release | phases/P5-tutorial.md |
 | P6 | Landing site | done (2026-11-30) | all measurable criteria: beats tests 5 pass; landing e2e (beats, live lamp, shadows 0, links, line 3) and line 11 landing pass; Lighthouse mobile 91/100/100, 100/100/100 ×2; 229 KiB total; screenshots and journal p6-landing. Look and feel goes to P7 | phases/P6-landing.md |
-| P7 | Quality pass and owner verdict | gated(OWNER: line-15 verdict, S-008) | final build f4c92cf: 12a 100/100/100 on all six runs; 12b landing 233,939 B, play 240,360 B; 12c 8.3/9.8 ms, shadows 0; line 3 and full e2e (12 results) pass; line 13: 46 screenshots + journal p7-screenshots; line 14 final; site refuter: 15 findings, 12 fixed, 1 open minor, 1 on G-009, 1 on S-008; line 15 waits on the owner | phases/P7-quality-pass.md |
+| P7 | Quality pass and owner verdict | active (owner verdict yes; fixes and round 3, D-018) | final build f4c92cf: 12a 100/100/100 on all six runs; 12b landing 233,939 B, play 240,360 B; 12c 8.3/9.8 ms, shadows 0; line 3 and full e2e (12 results) pass; line 13: 46 screenshots + journal p7-screenshots; line 14 final; site refuter: 15 findings, 12 fixed, 1 open minor, 1 on G-009, 1 on S-008; line 15 waits on the owner | phases/P7-quality-pass.md |
 | P8 | Release | planned | none | |
 
 States: `planned`, `active`, `gated(<GATE>)`, `blocked(<reason>)`, `done`.
@@ -32,8 +32,9 @@ A phase is `done` only when every exit criterion in its doc holds and was checke
 | G-006 | RIGHTS | Bundle two OFL-1.1 fonts in the product, self-hosted, Latin subset: Fredoka 500/600 (@fontsource/fredoka 5.3.0) and Martian Mono 400 (@fontsource/martian-mono 5.3.0), each listed in THIRD_PARTY.md with its licence; sheet S-004 | approved (2026-11-30) | "G-006: yes, bundle Fredoka and Martian Mono (SIL OFL 1.1), self-hosted and listed in THIRD_PARTY.md." |
 | G-007 | OWNER | P5: the owner's timed tutorial run (charter line 9), sheet S-006 B1 | answered (2026-11-30): no human run; recorded as an automated check; line 9's person bar NOT verified; open for a real newcomer test after release | "B1: I did not run the tutorial myself; I asked my assistant to check it instead. It ran the project's own tutorial tests by touch and by keyboard (both pass: 5 steps, 9 inputs, the wrong check move is refused with the hint) and a full 120-move keyboard game (pass). Record this as an automated check, not a human run: line 9's two-minute bar is NOT verified on a person, and the three puzzle steps (capture, sum, the check) may take a newcomer longer than the scripted 66.6 s. Keep it listed as open for a real newcomer test after release." |
 | G-008 | DESTRUCTIVE | Stop the local vite preview server this session started on 127.0.0.1:4178 (for Lighthouse); left running until you stop it or allow it | done (2026-11-30): `kill 24058` (vite preview -c vite.site.config.ts --port 4178); port free afterwards | "G-008: you may stop the vite preview server you started on 127.0.0.1:4178, by its process id, not by name." |
-| G-009 | DESTRUCTIVE | P7 task 2: add a build step to vite.site.config.ts that deletes dist/site/art and dist/site/art-p2 after each site build (build output only; public/art and public/art-p2 stay untouched), so the 2.2 MB P1/P2 evidence art no page loads is not deployed. Alternative without deletion: move the two folders out of public/ and repoint the tools and journal paths. | pending (2026-11-30) | |
-| G-010 | OWNER | P7: the owner's look-and-feel verdict (charter line 15), with the two open visual points; sheet S-008 | pending (2026-11-30) | |
+| G-009 | DESTRUCTIVE | P7 task 2: add a build step to vite.site.config.ts that deletes dist/site/art and dist/site/art-p2 after each site build (build output only; public/art and public/art-p2 stay untouched), so the 2.2 MB P1/P2 evidence art no page loads is not deployed. Alternative without deletion: move the two folders out of public/ and repoint the tools and journal paths. | approved (2026-11-30) | "G-009: yes, leave the unused art out of the build, then redo the measurements and screenshots once." |
+| G-010 | OWNER | P7: the owner's look-and-feel verdict (charter line 15), with the two open visual points; sheet S-008 | answered (2026-11-30): yes, with both visual points fixed (D-018) | "S-008 A1: yes, the look and feel meets the bar. Ship it." "S-008 A2: I did not choose to keep the two visual points, so fix them: reduce the empty space above and below the board on the phone, and use a header mark that stays readable at 32 px (the crisper mark at small sizes is fine)." Also: "Then go on to P8. Every publishing step stops at its gate for me." |
+| G-011 | OWNER | Charter amendment A-2: record S-007 (a): charter line 8's first-player share is missed and accepted (41.2% at the shipped start W, below the 42% floor; pooled 39.4%, interval about 36.7 to 42.2; draws and median length pass). Text in D-017. | pending (2026-11-30) | |
 
 A gated phase is parked, not the session. Record the owner's answer in their own words.
 
@@ -75,10 +76,10 @@ per round (option a), so both players move under the same lamp. Close P0 and go 
   come back to me." B1 under G-007. "Go on to P7. The look-and-feel verdict and every step
   of publishing stay with me." Not executed: a swap rule cannot raise the first player's
   share when the second player has the edge (D-015, incident 2026-11-30); back to the owner.
-- Q11 / S-007 (blocking P3 line 8 only): balance again, with the S-006 error corrected.
-  Sheet `.mandatum/sheets/S-007-balance-swap-rule-cannot-help.md`.
-- Q12 / S-008 (blocking P7): look-and-feel verdict (line 15), phone empty space, 32 px mark,
-  and G-009. Sheet `.mandatum/sheets/S-008-look-and-feel-verdict.md`.
+- Q11 / S-007 answered 2026-11-30: "S-007 A1: option a. Accept the miss and record it: the
+  first player wins 41.2% at the shipped start W, below the 42% floor (pooled 39.4%). Close
+  P3." Done (D-017); the charter Amendments line is G-011.
+- Q12 / S-008 answered 2026-11-30 (owner's words under G-009 and G-010; D-018).
 
 ## Handoff
 

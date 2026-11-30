@@ -461,8 +461,22 @@ function layout() {
   // desktop: the table runs under the side column, the board centres in the space left of it
   const wide = innerWidth >= 900;
   // phone: the table runs behind the player strips; the board centres between them
-  const top = wide ? 0 : learn ? $('learn').getBoundingClientRect().height + 8 : $('strip-top').getBoundingClientRect().height;
-  const bottom = wide || learn ? 0 : $('strip-bottom').getBoundingClientRect().height;
+  const sTop = $('strip-top'), sBot = $('strip-bottom');
+  sTop.style.transform = sBot.style.transform = '';
+  let top = wide ? 0 : learn ? $('learn').getBoundingClientRect().height + 8 : sTop.getBoundingClientRect().height;
+  let bottom = wide || learn ? 0 : sBot.getBoundingClientRect().height;
+  if (!wide && !learn) {
+    // S-008 A2 (owner): the board is sized by the width, so the height left over went to two
+    // empty bands between the strips and the board. The strips now sit against the board's
+    // fit box (lamp rim included) and the group is centred in the stage.
+    const free = r.height - top - bottom - BoardView.fitHeight(r.width);
+    if (free > 0) {
+      const off = Math.round(free / 2);
+      sTop.style.transform = `translateY(${off}px)`;
+      sBot.style.transform = `translateY(${-(free - off)}px)`;
+      top += off; bottom += free - off;
+    }
+  }
   view.layout(r.width, r.height, top, bottom, wide ? 300 : 0);
 }
 

@@ -148,3 +148,21 @@ take the same id.
 - **Consequences:** e2e test p7 checks that one image/png over 10 kB and the link are handed over. P4's text-only narrowing is superseded.
 - **Gate and authority:** none (it restores charter scope).
 - **Links:** src/ui/app.ts share handler; tools/e2e/game.ts p7Review; journal p7-quality round 2.
+
+## D-017: S-007 A1 (a): balance miss accepted and recorded; P3 closes with line 8 missed (2026-11-30)
+
+- **Context:** Charter line 8 asks the first player to win 42% to 58% of decisive top-level games. Light wins 41.16% at the shipped start W (runs/p3-balance-beacon-s323.json), 39.10% at E (s331), 38.04% at SE (s332); pooled 39.4%, interval about 36.7 to 42.2. Draws and median length pass. A swap rule cannot help a second-player edge (D-015).
+- **Decision:** Owner, S-007: "S-007 A1: option a. Accept the miss and record it: the first player wins 41.2% at the shipped start W, below the 42% floor (pooled 39.4%). Close P3." P3 is done with line 8's first-player share recorded as missed. Rules unchanged (start W).
+- **Why (alternatives rejected):** (b) a pie rule over the start needs a start that favours Light; three tried all favour Dusk, five runs of up to 3 h each for a likely negative. (c) the swap rule: expected fail.
+- **Consequences:** The README and release notes state the miss with its numbers. A charter Amendments line for it is an OWNER write (G-011), as A-1 was. Reversible later by a rules update.
+- **Gate and authority:** owner, S-007 A1 (a).
+- **Links:** .mandatum/sheets/S-007-balance-swap-rule-cannot-help.md; D-013; D-015.
+
+## D-018: S-008: line-15 verdict yes; both visual points fixed (phone spacing, crisp header mark); G-009 approved (2026-11-30)
+
+- **Context:** S-008 put the line-15 verdict, two open visual points and G-009 (unused P1/P2 art in the build) to the owner.
+- **Decision:** Owner: "S-008 A1: yes, the look and feel meets the bar. Ship it." "S-008 A2: I did not choose to keep the two visual points, so fix them: reduce the empty space above and below the board on the phone, and use a header mark that stays readable at 32 px (the crisper mark at small sizes is fine)." "G-009: yes, leave the unused art out of the build, then redo the measurements and screenshots once." So: the site build leaves out art/ and art-p2/; the phone game layout loses most of the empty band above and below the board; the 32 px header uses the crisper mark (the playful mark stays where it is shown large). Then one round of P7 tasks 3 to 5 on the new build.
+- **Why (alternatives rejected):** Owner's choice. The "Ship it" is read as the line-15 verdict for the build with these fixes; it does not cover any publishing step, each of which stays at its own gate.
+- **Consequences:** P7 closes after the re-measure passes. P8 starts; every push, repository creation, Pages setting and visibility change stops at PUBLIC for the owner.
+- **Gate and authority:** owner, S-008 A1, A2; G-009 (DESTRUCTIVE, build output only).
+- **Links:** .mandatum/sheets/S-008-look-and-feel-verdict.md; .mandatum/phases/P7-quality-pass.md.

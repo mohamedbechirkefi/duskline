@@ -1,6 +1,6 @@
 # P3: Engine and AI to release quality
 
-State: blocked(owner decision S-005: balance, line 8)
+State: done (2026-11-30): line 8 first-player share missed and accepted by the owner (S-007 a, D-017)
 Serves charter end-state line(s): 4 (a to d), 5, 6, 8
 Preconditions (phases or facts that must hold first): P0 done (rules final, D-007; charter A-1)
 

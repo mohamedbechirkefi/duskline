@@ -1,6 +1,6 @@
 # P7: Quality pass and owner verdict
 
-State: gated(OWNER: line-15 verdict, S-008)
+State: active (owner: verdict yes, fix two visual points and G-009, re-measure once; D-018)
 Serves charter end-state line(s): 3, 12 (a, b, c), 13, 14, 15
 Preconditions (phases or facts that must hold first): P4 done, P6 done, P5 done (line 9 on a
 person NOT verified, owner G-007). P3 is blocked on line 8 only (S-007). Its outcome changes
