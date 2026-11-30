@@ -13,7 +13,7 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P3 | Engine and AI to release quality | active (S-005 a, D-011: candidate E failed, Light 39.10% s331; candidate SE s332 running) | 4a-4d, 5, 6 pass (ladder 98.25%, 90%; Beacon p95 0.58 s desktop, 2.46 s phone); 8: W 41.16% and E 39.10% miss the 42% floor; SE pending | phases/P3-engine-ai.md |
 | P4 | Game client | active | lines 3, 10, 11 (game half) pass in tools/e2e/game.ts; shadows 0 mismatches on /play/ at 8 stations; game screenshots and two critique passes (journal p4-screenshots-critique); owner's mark and ash table in (D-012). Open: 12c headed on an idle machine (tools/e2e/frames.ts --label final), line 7 longtasks rerun idle | phases/P4-game-client.md |
 | P5 | Tutorial and rules reference | active | tasks 1-5 done: tutorial tests 18 pass, scripted 66.6 s; tutorial e2e touch and keyboard pass; rules sheet test passes; tutorial screenshots journaled. Open: owner's timed run (OWNER, line 9) | phases/P5-tutorial.md |
-| P6 | Landing site | planned | none (doc written, under refuter review) | phases/P6-landing.md |
+| P6 | Landing site | planned | none (doc reviewed and revised a445b3f; starts after the S-005 outcome, which sets the beats' stations) | phases/P6-landing.md |
 | P7 | Quality pass and owner verdict | planned | none | |
 | P8 | Release | planned | none | |
 
