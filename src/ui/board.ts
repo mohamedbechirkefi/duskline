@@ -10,7 +10,11 @@ export interface Marks { selected: number; targets: number[]; focus: number; las
 const SE = Math.sin((50 * Math.PI) / 180), CE = Math.cos((50 * Math.PI) / 180);
 const VIS_H = [0, 0.31, 0.75, 1.25]; // visual heights of the baked P4 pieces (tracer.ts)
 const BOARD_ONLY: Box = { x0: -4.0, y0: 3.05, w: 8.0, h: 6.2 }; // the board within the table image
-const RIM = 4.3; // lamp distance from the centre, in cells
+// Lamp rim, in cells from the centre: outside the board frame (half-width 4.0) at every
+// station, diagonals included; narrower across than along so the phone keeps a large board.
+const RIM_X = 4.45, RIM_Z = 4.7;
+// Screen extents (in units, relative to cy) the layout must fit: lamp core and its first glow.
+const FIT = { half: 4.75, top: -4.2, bottom: 3.75 };
 const SPU = 48; // shadow sprite px per unit
 
 const wx = (cell: number) => (cell % 7) - 3;
@@ -20,8 +24,9 @@ function lampXZ(st: number): [number, number] {
   const a = (st / 8) * Math.PI * 2; // 0 at north, clockwise
   const x = Math.sin(a), z = Math.cos(a);
   const m = Math.max(Math.abs(x), Math.abs(z));
-  const k = 0.55; // 0 = circle, 1 = square
-  return [(x / (m * k + (1 - k))) * RIM, (z / (m * k + (1 - k))) * RIM];
+  const k = 0.9; // 0 = circle, 1 = square: near-square keeps diagonal stations off the board
+  const d = m * k + (1 - k);
+  return [(x / d) * RIM_X, (z / d) * RIM_Z];
 }
 
 interface Anim { from: number; to: number; value: number; p: number; v: number; done: () => void }
@@ -105,11 +110,13 @@ export class BoardView {
     this.cssW = w; this.cssH = h;
     this.canvas.width = Math.round(w * this.dpr); this.canvas.height = Math.round(h * this.dpr);
     this.canvas.style.width = w + 'px'; this.canvas.style.height = h + 'px';
+    // fit the board and the lamp's whole rim (P4 critique pass 1: the lamp was clipped at E on
+    // the phone and ran into the side column on desktop)
     const b = BOARD_ONLY;
     const availH = h - topPad - bottomPad;
-    this.unit = Math.min((w - rightPad - 12) / b.w, availH / (b.h + 0.4));
+    this.unit = Math.min((w - rightPad - 8) / (2 * FIT.half), availH / (FIT.bottom - FIT.top));
     this.cx = (w - rightPad) / 2 - (b.x0 + b.w / 2) * this.unit;
-    this.cy = topPad + availH / 2 + (b.y0 - b.h / 2) * this.unit + 0.1 * this.unit;
+    this.cy = topPad + availH / 2 - ((FIT.top + FIT.bottom) / 2) * this.unit;
     this.table = null; this.shadowLayer = null; this.shadowKey = '';
     this.invalidate();
   }
@@ -208,6 +215,20 @@ export class BoardView {
       g.scale(diag / SPU, 1 / SPU);
       g.drawImage(spr, (0.3 * SPU) / diag - 0.25 * SPU, -spr.height / 2);
     }
+  }
+
+  /** Test hook (12c tool): the shadow layer's alpha (0-255) at each cell centre for a station. */
+  shadowAlpha(st: number): number[] {
+    const layer = document.createElement('canvas');
+    layer.width = this.canvas.width; layer.height = this.canvas.height;
+    this.drawShadows(layer, st);
+    const g = layer.getContext('2d')!;
+    const out: number[] = [];
+    for (let c = 0; c < 49; c++) {
+      const [x, y] = this.scr(wx(c), 0, wz(c));
+      out.push(g.getImageData(Math.round(x * this.dpr), Math.round(y * this.dpr), 1, 1).data[3]);
+    }
+    return out;
   }
 
   private pieceKey(v: number) { return `piece-${Math.abs(v)}-${v > 0 ? 'light' : 'dusk'}`; }

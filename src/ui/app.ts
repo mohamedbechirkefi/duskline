@@ -355,6 +355,7 @@ interface Api {
   cellCenter: (c: number) => [number, number];
   legal: () => number[];
   view: () => BoardView;
+  play: (m: number) => Promise<void>;
 }
 const api: Api = {
   ready: false, lastSearchPosted: 0, lastSearchReply: 0,
@@ -362,6 +363,7 @@ const api: Api = {
   cellCenter: (c) => { const r = canvas.getBoundingClientRect(); const [x, y] = view.cellCenter(c); return [r.left + x, r.top + y]; },
   legal: () => legalMoves(state).slice(),
   view: () => view,
+  play: (m) => play(m),
 };
 (window as unknown as { __duskline: Api }).__duskline = api;
 

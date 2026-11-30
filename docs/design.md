@@ -37,9 +37,10 @@ mark, closer to the warmth of my Hivzz project, without copying it."
    rather than tint (as in the mark, never persimmon at low alpha over dark, which reads
    brown), and a warm pool of light on the tiles and pieces nearest the lamp that moves
    with it.
-4. **Mark.** The approved mark (halo fixed, A2) stays the mark. A more playful,
-   characterful redraw is offered beside it with the look-and-feel verdict; the owner
-   chooses. Warmth comes from rounder forms, light and motion, never from Hivzz's bee,
+4. **Mark.** The owner chose the playful redraw (hanging lantern, the Spire as a game
+   piece, a Stone caught in its shadow) as the main mark, `public/mark.svg`; the crisper
+   approved mark (halo fixed, A2) stays as the favicon and for any use at 16 to 32 px,
+   `public/favicon.svg` (D-012). The table is limed ash (D-012). Warmth comes from rounder forms, light and motion, never from Hivzz's bee,
    leaves, hexagons or palette.
 
 ## Who and what for
