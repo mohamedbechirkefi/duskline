@@ -57,3 +57,4 @@ take the same id.
 - **Consequences:** On pass: rules.md sections 2 and 8 and the engine default change to range 4 for Stone, P0 closes, P1 starts. On fail: engine default stays range 3, P0 stays blocked, options b and c to the owner.
 - **Gate and authority:** owner, sheet S-002, answer (a).
 - **Links:** .mandatum/sheets/S-002-rules-stop-rule.md; D-004; D-005; journal 2026-11-30-p0-final-round-mode-proxies.
+- **Outcome (recorded after the runs):** FAIL. Medians 86 and 88 (bar 80); gradient 64.5% and 66.0% (s93 under 65). Engine default stays range 3. Journal 2026-11-30-p0-final-iteration-stone-range4; options b and c to the owner on sheet S-003.

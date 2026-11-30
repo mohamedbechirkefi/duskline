@@ -28,3 +28,7 @@ first task is choosing the baking tool (Blender is not installed; any third-part
 renderer needs a RIGHTS check). Use Node 22 with
 `export PATH=~/.nvm/versions/node/v22.21.0/bin:$PATH` (the default is v15), and pass
 self-play flags literally, since zsh does not split variables.
+
+## H-003 (archived 2026-11-30)
+
+2026-11-30: 2026-11-30: Owner answered S-001 (a); recorded in ledger and D-005. Engine defaults now lampStep 'round', lampStart 6 (W); rules.md sections 1, 3, 8 updated; 3 cadence tests added (17 total). Final proxies (journal 2026-11-30-p0-final-round-mode-proxies, 11 runs under runs/p0-final-round-w-*): balance passes at 8000 (47.2%, 3.5% draws, median 66) but doubled-budget gradient 62.75% at 8000; 4000 base fails median length (86-88); 2000 fails draws/length. Charter stop rule 'Rules, measured' applies (3 iterations used): P0 NOT closed, sheet S-002 to owner. P1 phase doc written, not started (held by stop rule). Next: on S-002 (a), fix base 4000, one iteration on game length (e.g. plyLimit 100 or Stone range 4), two seeds bal+grad, then verify and close P0; on (b), record acceptance and close P0; then P1 task 1 (in-project path tracer Spire render). Node 22 PATH as before. Check `npx vitest run && npx tsc --noEmit`: exit 0, last line "Duration  1.73s (tests 99%, import 1%)".
