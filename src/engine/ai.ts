@@ -233,10 +233,5 @@ export function chooseMove(s0: State, cfg: AiConfig, rand: () => number): Choice
 /** For tests only: full and incremental position hashes. */
 export const __hash = { hashOf, delta: (s: State, u: Undo) => [delta(s, u, Z1), delta(s, u, Z2)] as const };
 
-/** The shipped levels (charter line 6). Values set in P3; see DECISIONS and journal p3-*. */
-export interface Level { name: string; nodes: number; maxDepth?: number; noise: number }
-export const LEVELS: Level[] = [
-  { name: 'Candle', nodes: 8000, maxDepth: 2, noise: 1.0 },
-  { name: 'Lantern', nodes: 24000, noise: 0.3 },
-  { name: 'Beacon', nodes: 600000, noise: 0.3 },
-]; // D-010
+/** The shipped levels live in levels.ts so pages that only name them do not load the search. */
+export { LEVELS, type Level } from './levels.ts';

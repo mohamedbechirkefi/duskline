@@ -3,7 +3,7 @@
 // beat 2, only the lamp's step). The chain was found by tools/site/find-beats.ts and is
 // checked by tests/beats.test.ts. Every number in the copy is listed in `facts`.
 import { DEFAULT_RULES, applyMove, cloneState, lampAt, makeMove, newGame, type State } from '../engine/game.ts';
-import { LEVELS } from '../engine/ai.ts';
+import { LEVELS } from '../engine/levels.ts';
 
 export interface Beat {
   id: string;

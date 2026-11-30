@@ -4,7 +4,7 @@ import {
   DEFAULT_RULES, STATIONS, applyMove, lampAt, legalMoves, makeMove, moveFrom, moveTo, newGame, result,
   type Side, type State,
 } from '../engine/game.ts';
-import { LEVELS } from '../engine/ai.ts';
+import { LEVELS } from '../engine/levels.ts';
 import { BoardView } from './board.ts';
 import { loadArt } from './art.ts';
 import * as sound from './sound.ts';
