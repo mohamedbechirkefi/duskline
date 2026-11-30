@@ -1,6 +1,6 @@
 # P8: Release
 
-State: active
+State: gated(PUBLIC: G-012 to G-014; S-009)
 Serves charter end-state line(s): 1, 2, 4 (from a clean clone); keeps 3 on the live URLs
 Preconditions (phases or facts that must hold first): P0 to P7 done (P7 on b015f26, owner
 verdict yes, D-018). Every publishing step is the owner's (G-001: "every step of
@@ -58,8 +58,8 @@ pass the line-3 test and a one-move smoke test.
 
 - [ ] Line 1: public repository with LICENSE (exact line), README (rules, run, test, build), THIRD_PARTY.md (checked by reading the remote)
 - [ ] Line 2: landing and /play/ live, built by Actions from `main`; line-3 and smoke tests PASS against the live URLs
-- [ ] Line 4: `npm test` passes from a clean clone with Node 22
-- [ ] Every README claim has a CLAIMS.md row
+- [x] Line 4: `npm test` passes from a clean clone with Node 22 (clone of 585610f, Node 22.21.0: 62 passed, exit 0)
+- [x] Every README claim has a CLAIMS.md row (C-001 to C-011; mandatum trace: 14 numbers traced)
 
 ## Prohibitions
 

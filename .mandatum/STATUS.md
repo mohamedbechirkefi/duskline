@@ -15,7 +15,7 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P5 | Tutorial and rules reference | done (2026-11-30) | criteria 1-4 pass (scripted 66.6 s; tutorial e2e touch and keyboard; rules sheet; screenshots journaled); 5: no human run, owner recorded an automated check instead (G-007): line 9's two-minute bar NOT verified on a person, open for a newcomer test after release | phases/P5-tutorial.md |
 | P6 | Landing site | done (2026-11-30) | all measurable criteria: beats tests 5 pass; landing e2e (beats, live lamp, shadows 0, links, line 3) and line 11 landing pass; Lighthouse mobile 91/100/100, 100/100/100 ×2; 229 KiB total; screenshots and journal p6-landing. Look and feel goes to P7 | phases/P6-landing.md |
 | P7 | Quality pass and owner verdict | done (2026-11-30) | all; line 15 owner yes with both visual points fixed (D-018); round 3 on b015f26: 12a runs 7-9 pass (landing perf 93, 100, 100; rest 100), 12b 233,245 / 239,763 B, 12c 8.3/9.8 ms shadows 0, e2e PASS, 46 screenshots; G-009 applied (dist 420 KB); open minor: desktop keys hint wraps at "U undo" | phases/P7-quality-pass.md |
-| P8 | Release | active | none | phases/P8-release.md |
+| P8 | Release | gated(PUBLIC: G-012 to G-014, S-009) | line 4 from a clean clone: pass (62 tests, exit 0, Node 22.21); README claims C-001 to C-011; lines 1 and 2 wait on the owner | phases/P8-release.md |
 
 States: `planned`, `active`, `gated(<GATE>)`, `blocked(<reason>)`, `done`.
 A phase is `done` only when every exit criterion in its doc holds and was checked.
@@ -35,6 +35,9 @@ A phase is `done` only when every exit criterion in its doc holds and was checke
 | G-009 | DESTRUCTIVE | P7 task 2: add a build step to vite.site.config.ts that deletes dist/site/art and dist/site/art-p2 after each site build (build output only; public/art and public/art-p2 stay untouched), so the 2.2 MB P1/P2 evidence art no page loads is not deployed. Alternative without deletion: move the two folders out of public/ and repoint the tools and journal paths. | approved (2026-11-30) | "G-009: yes, leave the unused art out of the build, then redo the measurements and screenshots once." |
 | G-010 | OWNER | P7: the owner's look-and-feel verdict (charter line 15), with the two open visual points; sheet S-008 | answered (2026-11-30): yes, with both visual points fixed (D-018) | "S-008 A1: yes, the look and feel meets the bar. Ship it." "S-008 A2: I did not choose to keep the two visual points, so fix them: reduce the empty space above and below the board on the phone, and use a header mark that stays readable at 32 px (the crisper mark at small sizes is fine)." Also: "Then go on to P8. Every publishing step stops at its gate for me." |
 | G-011 | OWNER | Charter amendment A-2: record S-007 (a): charter line 8's first-player share is missed and accepted (41.2% at the shipped start W, below the 42% floor; pooled 39.4%, interval about 36.7 to 42.2; draws and median length pass). Text in D-017. | pending (2026-11-30) | |
+| G-012 | PUBLIC | P8: create the public repository: gh repo create mohamedbechirkefi/duskline --public --description "A strategy game of a moving lamp and the shadows it throws." --source . --remote origin (no push); sheet S-009 | pending (2026-11-30) | |
+| G-013 | PUBLIC | P8: switch Pages to GitHub Actions: gh api -X POST repos/mohamedbechirkefi/duskline/pages -f build_type=workflow; sheet S-009 | pending (2026-11-30) | |
+| G-014 | PUBLIC | P8: git push origin main:main (all history, after a passing release check and the S-009 A2 answer); sheet S-009 | pending (2026-11-30) | |
 
 A gated phase is parked, not the session. Record the owner's answer in their own words.
 
@@ -80,6 +83,9 @@ per round (option a), so both players move under the same lamp. Close P0 and go 
   first player wins 41.2% at the shipped start W, below the 42% floor (pooled 39.4%). Close
   P3." Done (D-017); the charter Amendments line is G-011.
 - Q12 / S-008 answered 2026-11-30 (owner's words under G-009 and G-010; D-018).
+- Q13 / S-009 (blocking P8): repository name, what goes public (release check FAILS on
+  your e-mail x6 and a home path in charter line 145), and G-011 to G-014. Sheet
+  `.mandatum/sheets/S-009-release.md`.
 
 ## Handoff
 
