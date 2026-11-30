@@ -273,6 +273,12 @@ depth 2: 95.5%) in place of the doubled-node bar, which stays recorded as missed
 against 8000 nodes: 62.75%). Final rules at the 8000-node base as in D-007. The line-6
 ladder bar for the AI levels in P3 is unchanged.
 
+**A-2 (2026-11-30, accepted by the owner on sheet S-007, answer a; see D-017).** Line 8's
+first-player share is recorded as missed: Light wins 41.2% of decisive top-level games at
+the shipped start W, below the 42% floor (39.4% pooled over starts W, E and SE, interval
+about 36.7 to 42.2). Draws and median length pass. Rules unchanged; a later rules update
+may revisit it.
+
 Revised before approval on 2026-11-30 to the owner's answers, at the owner's condition:
 size M; one ruleset (the moving lamp) chosen now, no three prototypes; premium 2.5D
 rendering, not real-time 3D, so no phone GPU spike; AI levels, tutorial and scroll-story

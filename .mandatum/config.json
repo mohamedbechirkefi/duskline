@@ -58,7 +58,9 @@
       "email": "kefimohamedbechir@gmail.com"
     },
     "max_file_mb": 20,
-    "allow_emails": []
+    "allow_emails": [
+      "kefimohamedbechir@gmail.com"
+    ]
   },
   "prose": {
     "banned": [
