@@ -139,3 +139,12 @@ take the same id.
 - **Consequences:** No change to the rules, engine, tutorial or landing. Incident logged (wrong reasoning in a recommendation the owner acted on).
 - **Gate and authority:** owner, S-006 A1, answer withheld from execution pending S-007.
 - **Links:** .mandatum/sheets/S-006-balance-after-lamp-start.md; .mandatum/sheets/S-007-balance-swap-rule-cannot-help.md; D-013.
+
+## D-016: Share restores the charter's image of the final board (P4 had narrowed it to text) (2026-11-30)
+
+- **Context:** Charter Scope line 123 and the Share row of the assumptions table ask for "a link, and an image of the final board made in the browser". P4 task text (P4-game-client.md:43) built share as text only, with no amendment. The P7 refuter found it (finding 2).
+- **Decision:** Share makes a PNG from the board canvas in the browser and hands it over with the link through the Web Share API (`files`) where the browser allows it. Otherwise it copies the link and downloads `duskline.png`. Closing the share sheet (AbortError) does nothing more. No server, and no position in the URL.
+- **Why (alternatives rejected):** Asking the owner to amend the charter down to text only was rejected: the charter is clear, and the image costs about 20 lines with no new dependency or request.
+- **Consequences:** e2e test p7 checks that one image/png over 10 kB and the link are handed over. P4's text-only narrowing is superseded.
+- **Gate and authority:** none (it restores charter scope).
+- **Links:** src/ui/app.ts share handler; tools/e2e/game.ts p7Review; journal p7-quality round 2.

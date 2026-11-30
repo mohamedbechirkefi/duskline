@@ -1,0 +1,14 @@
+build commit f4c92cf
+PASS  line 10 keyboard game: 120 moves by keyboard, ended: "Dusk wins", focus visible throughout: true
+PASS  line 10 touch game: 120 moves by touch, ended: "A draw"
+PASS  line 7 long tasks (phone profile, Beacon): 6 searches, worst long task in a search window 0.0 ms, search round trips 620, 620, 628, 620, 610, 618 ms
+PASS  line 11 reduced motion (game): 6/6 moves at target on the next frame
+PASS  save and restore; storage keys; no cookies: restored 5 moves: true; keys duskline.game, duskline.settings; cookies 0
+PASS  P5 tutorial by touch: 5 steps, 9 inputs (script 9), wrong check move refused, targets from the engine, 7.3 s by the tutorial timer
+PASS  P5 tutorial by keyboard: 5 steps, 9 inputs (script 9), wrong check move refused, targets from the engine, 7.3 s by the tutorial timer
+PASS  P6 landing: beats, live lamp, shadows, links, storage: 6 beats at 390 and 1440 match the engine; shadows 0 mismatches on the live lamp; Play, Learn to play, How to play open; no cookies, storage keys ok
+PASS  line 11 reduced motion (landing): reduced: 128 frames, lamp 2 values, piece in flight 0 values, parallax 1, transform 1; control (motion on): lamp 73 values, piece 34
+PASS  P7 review: tutorial then new game; share PNG; ?rules focus: tutorial ends on Start, AI moves, game saved; share gives one image/png with the link; rules alone, then new-game sheet focused
+PASS  line 3 no request to another origin: none
+E2E PASS
+exit 0

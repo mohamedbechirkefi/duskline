@@ -56,3 +56,7 @@ self-play flags literally, since zsh does not split variables.
 ## H-008 (archived 2026-11-30)
 
 2026-11-30: S-005 run: E and SE fail, lamp start stays W (D-013), S-006 to owner; P4 done; P5 gated on owner's timed run; P6 done; G-008 preview server left running Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts`: exit 0, last line "CONTRAST PASS (and every UI colour at least 24 from Hivzz text colours)".
+
+## H-009 (archived 2026-11-30)
+
+2026-11-30: S-006 answered and recorded (G-007, G-008 closed; preview PID 24058 stopped); swap rule not built: it cannot fix a second-player edge (D-015, incident), S-007 to the owner; P5 done with line 9's person run NOT verified (owner); P7 active: round 1 passes on a30919a, CSS fixes since, so round 2 owed after the site refuter review; G-009 (drop unused art from the build) pending; docs/screenshots hold uncommitted round-1 retakes, to be replaced by round 2 Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts`: exit 0, last line "CONTRAST PASS (and every UI colour at least 24 from Hivzz text colours)".

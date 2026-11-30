@@ -1,6 +1,6 @@
 # P7: Quality pass and owner verdict
 
-State: active
+State: gated(OWNER: line-15 verdict, S-008)
 Serves charter end-state line(s): 3, 12 (a, b, c), 13, 14, 15
 Preconditions (phases or facts that must hold first): P4 done, P6 done, P5 done (line 9 on a
 person NOT verified, owner G-007). P3 is blocked on line 8 only (S-007). Its outcome changes
@@ -97,13 +97,13 @@ owner has the screenshots and the open defects in front of them for the line-15 
 
 ## Exit criteria
 
-- [ ] 12a: all six Lighthouse runs meet 90/95/95 (runs/p7-lighthouse-*.json)
-- [ ] 12b: critical path at most 300,000 bytes on every run of both pages; play total first load at most 1,500,000 bytes
-- [ ] 12c: frames final-p7 median at most 20 ms, p95 at most 33 ms, 0 shadow mismatches
-- [ ] Line 3 and the full e2e pass on the final build (game.ts output)
-- [ ] Line 13: full screenshot set retaken from the final build, defect journal entry covers every file
-- [ ] Line 14: originality.md final, five games, first of nothing
-- [ ] Refuter findings each fixed or listed open with a reason
+- [x] 12a: all six Lighthouse runs meet 90/95/95 (runs/p7-lighthouse-*.json). Final build f4c92cf: runs 4 to 6, 100/100/100 x6
+- [x] 12b: critical path at most 300,000 bytes on every run of both pages; play total first load at most 1,500,000 bytes. 233,939 B and 240,360 B
+- [x] 12c: frames median at most 20 ms, p95 at most 33 ms, 0 shadow mismatches. runs/p4-frames-p7-final-2.json: 8.3 / 9.8 ms, 0
+- [x] Line 3 and the full e2e pass on the final build (runs/p7-e2e-log-2.txt: E2E PASS)
+- [x] Line 13: full screenshot set retaken from the final build (runs/p7-screens-log-2.txt), journal p7-screenshots covers every file
+- [x] Line 14: originality.md final, five games, first of nothing (claims grep read by hand)
+- [x] Refuter findings each fixed or listed open with a reason (journal p7-quality, round 2 table)
 - [ ] Line 15: the owner's written verdict (expect to loop)
 
 ## Prohibitions

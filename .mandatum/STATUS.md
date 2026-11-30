@@ -14,7 +14,7 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P4 | Game client | done (2026-11-30) | all four: lines 7, 10, 11 (game) pass (tools/e2e/game.ts); 12c median 8.3 ms, p95 9.9 ms, shadows 0 mismatches (runs/p4-frames-final-headed.json); game screenshots and journal; owner chose mark and table (D-012) | phases/P4-game-client.md |
 | P5 | Tutorial and rules reference | done (2026-11-30) | criteria 1-4 pass (scripted 66.6 s; tutorial e2e touch and keyboard; rules sheet; screenshots journaled); 5: no human run, owner recorded an automated check instead (G-007): line 9's two-minute bar NOT verified on a person, open for a newcomer test after release | phases/P5-tutorial.md |
 | P6 | Landing site | done (2026-11-30) | all measurable criteria: beats tests 5 pass; landing e2e (beats, live lamp, shadows 0, links, line 3) and line 11 landing pass; Lighthouse mobile 91/100/100, 100/100/100 ×2; 229 KiB total; screenshots and journal p6-landing. Look and feel goes to P7 | phases/P6-landing.md |
-| P7 | Quality pass and owner verdict | active | round 1 on a30919a: 12a 100/100/100 x6, 12b 234/240 kB, 12c 8.3/9.8 ms, line 3 and full e2e pass (journal p7-quality); task 2 done; originality final; end-sheet overlaps fixed (c9d0408) so round 2 on the final build is owed; site refuter review running; G-009 pending | phases/P7-quality-pass.md |
+| P7 | Quality pass and owner verdict | gated(OWNER: line-15 verdict, S-008) | final build f4c92cf: 12a 100/100/100 on all six runs; 12b landing 233,939 B, play 240,360 B; 12c 8.3/9.8 ms, shadows 0; line 3 and full e2e (12 results) pass; line 13: 46 screenshots + journal p7-screenshots; line 14 final; site refuter: 15 findings, 12 fixed, 1 open minor, 1 on G-009, 1 on S-008; line 15 waits on the owner | phases/P7-quality-pass.md |
 | P8 | Release | planned | none | |
 
 States: `planned`, `active`, `gated(<GATE>)`, `blocked(<reason>)`, `done`.
@@ -33,6 +33,7 @@ A phase is `done` only when every exit criterion in its doc holds and was checke
 | G-007 | OWNER | P5: the owner's timed tutorial run (charter line 9), sheet S-006 B1 | answered (2026-11-30): no human run; recorded as an automated check; line 9's person bar NOT verified; open for a real newcomer test after release | "B1: I did not run the tutorial myself; I asked my assistant to check it instead. It ran the project's own tutorial tests by touch and by keyboard (both pass: 5 steps, 9 inputs, the wrong check move is refused with the hint) and a full 120-move keyboard game (pass). Record this as an automated check, not a human run: line 9's two-minute bar is NOT verified on a person, and the three puzzle steps (capture, sum, the check) may take a newcomer longer than the scripted 66.6 s. Keep it listed as open for a real newcomer test after release." |
 | G-008 | DESTRUCTIVE | Stop the local vite preview server this session started on 127.0.0.1:4178 (for Lighthouse); left running until you stop it or allow it | done (2026-11-30): `kill 24058` (vite preview -c vite.site.config.ts --port 4178); port free afterwards | "G-008: you may stop the vite preview server you started on 127.0.0.1:4178, by its process id, not by name." |
 | G-009 | DESTRUCTIVE | P7 task 2: add a build step to vite.site.config.ts that deletes dist/site/art and dist/site/art-p2 after each site build (build output only; public/art and public/art-p2 stay untouched), so the 2.2 MB P1/P2 evidence art no page loads is not deployed. Alternative without deletion: move the two folders out of public/ and repoint the tools and journal paths. | pending (2026-11-30) | |
+| G-010 | OWNER | P7: the owner's look-and-feel verdict (charter line 15), with the two open visual points; sheet S-008 | pending (2026-11-30) | |
 
 A gated phase is parked, not the session. Record the owner's answer in their own words.
 
@@ -76,8 +77,10 @@ per round (option a), so both players move under the same lamp. Close P0 and go 
   share when the second player has the edge (D-015, incident 2026-11-30); back to the owner.
 - Q11 / S-007 (blocking P3 line 8 only): balance again, with the S-006 error corrected.
   Sheet `.mandatum/sheets/S-007-balance-swap-rule-cannot-help.md`.
+- Q12 / S-008 (blocking P7): look-and-feel verdict (line 15), phone empty space, 32 px mark,
+  and G-009. Sheet `.mandatum/sheets/S-008-look-and-feel-verdict.md`.
 
 ## Handoff
 
-2026-11-30: S-006 answered and recorded (G-007, G-008 closed; preview PID 24058 stopped); swap rule not built: it cannot fix a second-player edge (D-015, incident), S-007 to the owner; P5 done with line 9's person run NOT verified (owner); P7 active: round 1 passes on a30919a, CSS fixes since, so round 2 owed after the site refuter review; G-009 (drop unused art from the build) pending; docs/screenshots hold uncommitted round-1 retakes, to be replaced by round 2 Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts`: exit 0, last line "CONTRAST PASS (and every UI colour at least 24 from Hivzz text colours)".
+2026-11-30: P7 gated on the owner's line-15 verdict (S-008, G-010) after round 2 on f4c92cf: Lighthouse 100/100/100 x6, 234/240 kB, frames 8.3/9.8 ms, full e2e incl. new p7 test PASS, 46 screenshots retaken and journaled, site refuter 15 findings (12 fixed, 1 open minor, G-009, S-008). P3 still waits on S-007. Nothing unblocked: P8 needs P7. Previews on 4179/4180 ran under harness time limits (4179 stopped; 4180 stops itself) Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts && node tools/quality/landing-graph.ts`: exit 0, last line "LANDING-GRAPH PASS: no search module in the landing graph".
 

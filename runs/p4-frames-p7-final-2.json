@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-30T21:19:14.957Z",
+  "page": "/play/ (dist/site), local mode",
+  "profile": {
+    "viewport": "390x844",
+    "deviceScaleFactor": 3,
+    "cpuThrottling": 4,
+    "browser": "Google Chrome (installed), headed: true"
+  },
+  "shadows": {
+    "position": "newGame + 14 random plies, mulberry32(2026)",
+    "darkThresholdAlpha": 40,
+    "results": [
+      {
+        "station": "N",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 113
+      },
+      {
+        "station": "NE",
+        "mismatches": [],
+        "litMaxAlpha": 2,
+        "darkMinAlpha": 110
+      },
+      {
+        "station": "E",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 113
+      },
+      {
+        "station": "SE",
+        "mismatches": [],
+        "litMaxAlpha": 2,
+        "darkMinAlpha": 123
+      },
+      {
+        "station": "S",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 113
+      },
+      {
+        "station": "SW",
+        "mismatches": [],
+        "litMaxAlpha": 2,
+        "darkMinAlpha": 111
+      },
+      {
+        "station": "W",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 127
+      },
+      {
+        "station": "NW",
+        "mismatches": [],
+        "litMaxAlpha": 3,
+        "darkMinAlpha": 121
+      }
+    ],
+    "pass": true
+  },
+  "frames": {
+    "moves": 20,
+    "count": 1696,
+    "medianMs": 8.300000000000182,
+    "p95Ms": 9.800000000000182,
+    "maxMs": 42.3,
+    "drawWorkMedianMs": 0.10000002384185791,
+    "drawWorkP95Ms": 0.6000000238418579
+  },
+  "bars": {
+    "medianMsMax": 20,
+    "p95MsMax": 33
+  },
+  "pass12c": true
+}
