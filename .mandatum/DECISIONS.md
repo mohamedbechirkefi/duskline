@@ -94,3 +94,21 @@ take the same id.
 - **Consequences:** Ladder and balance logs go to runs/p3-*.json; journal p3-ladder-balance.
 - **Gate and authority:** none.
 - **Links:** phases/P3-engine-ai.md tasks 4 to 7; runs/p3-pilot-*.json.
+
+## D-011: Balance tunable: two lamp-start candidates fixed before any run (owner answer to S-005 A1) (2026-11-30)
+
+- **Context:** Sheet S-005: Beacon v Beacon s323 gave Light 41.16% of decisive games against the 42% floor (lamp start W, so Light's first round is played under NW, shadows pointing SE, toward Light's own side). Owner's words: "S-005 A1: option a. Change only where the lamp starts. Fix the two candidate stations in writing before any run, run 400 Beacon games for each, and adopt one only if it passes every bar. If neither passes, come back to me."
+- **Decision:** The only change is `lampStart`. Candidates, fixed now: **C1 = start E (index 2)**, so Light's first round is under SE (shadows NW) and rounds 1 to 3 run SE, S, SW, all casting toward Dusk; **C2 = start SE (index 3)**, first round under S (shadows N), rounds 1 to 3 S, SW, W. Rule used to pick them, also fixed now: Light's first move must be under a station whose shadows fall toward Dusk's side (SE, S or SW), ranked by how many of the first three rounds cast toward Dusk (E: 3, SE: 2, S: 1). Runs: `node tools/selfplay.ts --games 400 --level-a Beacon --level-b Beacon --lamp 2 --seed 331 --out runs/p3-balance-beacon-lampE-s331.json` and the same with `--lamp 3 --seed 332 --out runs/p3-balance-beacon-lampSE-s332.json`; every other setting as s323. Bars as D-010 line 8: Light 42 to 58% of decisive, draws at most 15%, median 20 to 80 plies. A candidate is adopted only if it passes all three; if both pass, the one with Light's share closer to 50% is adopted (tiebreak fixed now). If neither passes, `lampStart` stays W and the numbers go back to the owner. Both runs are reported whatever the outcome; no third station and no rerun.
+- **Why (alternatives rejected):** Start S (first round SW) also casts toward Dusk first but has only one such round of the first three; starts with Light's first shadows pointing south were excluded by the sheet's wording. Swap rule (b) and accepting the miss (c) were declined by the owner.
+- **Consequences:** On adoption: `DEFAULT_RULES.lampStart`, rules.md sections 1 and 8, tests and the UI lamp start change together, and P3 line 8 is re-checked. Two tries raise the chance of a lucky pass; this is stated in the journal.
+- **Gate and authority:** owner, sheet S-005 answer A1 (a).
+- **Links:** .mandatum/sheets/S-005-balance-at-top-level.md; runs/p3-balance-beacon-s323.json; D-010.
+
+## D-012: Mark: playful variant as main mark, approved mark for favicon 16-32 px; table limed ash (owner answers) (2026-11-30)
+
+- **Context:** Part C of S-005 listed the shipped defaults (approved mark in product, limed ash table) with the variant and the felt offered. Owner's words: "Mark: use the playful variant (hanging lantern, the Spire as a game piece, a Stone caught in its shadow) as the main mark, and keep the crisper approved mark for the favicon at 16 to 32 px. Table: limed ash wood."
+- **Decision:** `docs/design/mark-variant.svg` becomes the main mark (header, landing, social image) as `public/mark.svg`; the approved mark with the fixed halo is kept as `public/favicon.svg` and used for every `rel="icon"` and any rendering at 16 to 32 px. The table is limed ash; the felt option is dropped from the build.
+- **Why (alternatives rejected):** Owner's choice. These are choices of assets, not the look-and-feel verdict, which stays with the owner at P7.
+- **Consequences:** play/index.html header switches to the main mark; favicon link points at favicon.svg; docs/design.md records both roles.
+- **Gate and authority:** owner (choices kept under G-005).
+- **Links:** docs/design/mark.svg; docs/design/mark-variant.svg; docs/design/captures/mark-variant-compare.png.
