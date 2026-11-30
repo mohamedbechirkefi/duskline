@@ -121,3 +121,12 @@ take the same id.
 - **Consequences:** P3 blocked on S-006. P6 can start: its beats take the lamp start from `DEFAULT_RULES`, which is unchanged, and a swap rule would not change any landing beat's position.
 - **Gate and authority:** owner, S-005 A1 (a).
 - **Links:** runs/p3-balance-beacon-lampE-s331.json; runs/p3-balance-beacon-lampSE-s332.json; .mandatum/sheets/S-006-balance-after-lamp-start.md.
+
+## D-014: Revise P6: reduced-motion check spans beats 1 to 3 (2026-11-30)
+
+- **Context:** P6 task 1 (written after the refuter review) required beats 2 and 3 to have different stations. By the rules they cannot: beat 2 is the lamp's step, beat 3 is Light's move under that same station (lampStep 'round', S-001).
+- **Decision:** The reduced-motion check (task 4) scrolls from beat 1 to beat 3, across the lamp's step and the piece's move; tests/beats.test.ts (c) asserts beats 1 and 3 differ in station and beat 3's piece changes cell. Decided before any page or reduced-motion test exists.
+- **Why (alternatives rejected):** Inventing a lamp step between beats 2 and 3 would show a sequence the engine never plays (invariant 1).
+- **Consequences:** None beyond the test's scroll range.
+- **Gate and authority:** none.
+- **Links:** .mandatum/phases/P6-landing.md tasks 1 and 4; src/site/beats.ts.
