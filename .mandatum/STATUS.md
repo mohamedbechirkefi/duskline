@@ -9,8 +9,8 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | --- | --- | --- | --- | --- |
 | P0 | Rules spike: exact moving-lamp rules, engine, self-play proxies, originality search | done (2026-11-30) | all five; gradient met by one extra ply (95.5%) as accepted by the owner (S-003 b, D-007); doubled-node bar recorded as missed (62.75%) | phases/P0-rules-spike.md |
 | P1 | 2.5D art pipeline spike: baked lighting, canvas compositor, phone profile | done (2026-11-30) | all five: tracer D-008; bake byte-identical; shadows 0 mismatches at 8 stations; median 8.3 ms, p95 9.8 ms; tests pass | phases/P1-art-pipeline-spike.md |
-| P2 | Identity and design plan | active | none | phases/P2-identity.md |
-| P3 | Engine and AI to release quality | planned (unblocked by P0; after P1/P2) | none | |
+| P2 | Identity and design plan | gated(OWNER, RIGHTS): sheet S-004 | name search done (Duskline recommended, Lampfall alternate); plan, mark, proofs, review fixed; owner approval and font RIGHTS pending | phases/P2-identity.md |
+| P3 | Engine and AI to release quality | planned, unblocked (next) | none | |
 | P4 | Game client | planned | none | |
 | P5 | Tutorial and rules reference | planned | none | |
 | P6 | Landing site | planned | none | |
@@ -27,6 +27,9 @@ A phase is `done` only when every exit criterion in its doc holds and was checke
 | G-001 | OWNER | Approve the charter | approved (2026-11-30) on condition of revision; revised and marked approved the same day | "G-001: I approve the charter on condition that you revise it to exactly these answers first. Record my words, revise it, mark it approved, and start building." Answers: "1. Scope: medium, not large. One ruleset, chosen now, no three prototypes. Render the table in premium 2.5D (baked lighting, real depth, physical motion), not real-time 3D, so there is no phone GPU spike. Keep the AI with difficulty levels, the tutorial and the scroll-story landing site, at the same polish bar. 2. Rules: build on the moving lamp (a light travels around the board one step each turn, pieces cast shadows away from it, enemy pieces left in your shadow are captured). Check it is original before you commit to it, and make it deep enough to replay. 3. Commits: keep kefimohamedbechir@gmail.com, the same as my other public repositories. LICENSE copyright: Mohamed Bechir Kefi. 4. No hexagons, so the game is clearly distinct from Hivzz. 5. Tutorial test: I will run the timed tutorial myself. Record that it is the weaker test." Also: "The name, the mark and the design plan, the look-and-feel verdict, and every step of publishing stay with me." |
 | G-002 | OWNER | Write .mandatum/config.json: add RIGHTS=ask, freeze .mandatum/REQUEST.md, release branch main, release identity name mohamedbechirkefi (email after Q1) | done by the owner (2026-11-30); config checked and matches | "G-002: I applied the config.json settings myself (RIGHTS=ask, .mandatum/REQUEST.md frozen, release branch main, release identity mohamedbechirkefi with kefimohamedbechir@gmail.com)." |
 | G-003 | OWNER | Charter amendment A-1: record S-003 (b) acceptance (by-ply gradient 95.5% in place of doubled-node bar, missed at 62.75%) under Amendments; text in D-007 | pending (2026-11-30) | |
+| G-004 | DESTRUCTIVE | Restore two P1 evidence paths from commit 52d3213 (runs/p1-frame-times.json and the runs/p1-shadows screenshots): a headless re-measure in this session wrote over them; the committed originals are intact; until answered the working copies stay modified and uncommitted | pending (2026-11-30) | |
+| G-005 | OWNER | P2: approve the name (Duskline recommended, Lampfall alternate), the mark (docs/design/mark.svg) and the design plan (docs/design.md); sheet S-004 | pending (2026-11-30) | |
+| G-006 | RIGHTS | Bundle two OFL-1.1 fonts in the product, self-hosted, Latin subset: Fredoka 500/600 (@fontsource/fredoka 5.3.0) and Martian Mono 400 (@fontsource/martian-mono 5.3.0), each listed in THIRD_PARTY.md with its licence; sheet S-004 | pending (2026-11-30) | |
 
 A gated phase is parked, not the session. Record the owner's answer in their own words.
 
@@ -49,6 +52,9 @@ per round (option a), so both players move under the same lamp. Close P0 and go 
   and beyond. Bring me the name, the mark and the design plan when they are ready for my
   decision." Done (D-007). The charter Amendments line for this is pending as G-003 (the
   hook stopped the write; the decision itself does not wait on it).
+
+- Q8 / S-004 (blocking P2, P4 to P8): name, mark and design plan; fonts RIGHTS; also G-003
+  and G-004. Sheet `.mandatum/sheets/S-004-name-mark-plan.md`.
 
 ## Handoff
 

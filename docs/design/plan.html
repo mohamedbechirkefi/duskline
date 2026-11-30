@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>duskline: identity and design plan (proposal)</title>
+<link rel="icon" href="mark.svg">
+<style>
+@font-face { font-family: Fredoka; font-weight: 500; src: url(.fonts/fredoka-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Fredoka; font-weight: 600; src: url(.fonts/fredoka-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Martian Mono'; font-weight: 400; src: url(.fonts/martian-mono-latin-400-normal.woff2) format('woff2'); }
+:root { --night:#141a33; --ink:#232b52; --bone:#e8ebf4; --lime:#a3abcb; --mist:#a3abcb; --pers:#ff6b3d; }
+* { box-sizing: border-box; }
+body { margin:0; background: radial-gradient(120% 80% at 80% 0%, #1d2547 0%, var(--night) 60%); background-color: var(--night); color: var(--bone); font: 500 17px/1.5 Fredoka, system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 80px; }
+.mono { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: .04em; color: var(--mist); }
+header { display:flex; align-items:center; gap:16px; padding: 12px 0 8px; }
+header img { width:56px; height:56px; }
+h1 { font-weight:600; font-size: 44px; line-height:1; margin:0; letter-spacing:-.01em; }
+h2 { font-weight:600; font-size: 26px; margin: 56px 0 12px; }
+p { max-width: 62ch; color: var(--lime); margin: 8px 0; }
+.lede { font-size: 22px; color: var(--bone); margin-top: 20px; }
+.lede b { color: var(--pers); font-weight: 600; }
+figure { margin: 0; }
+.proof img { width: 100%; border-radius: 14px; display:block; }
+.proofs { display:grid; gap:16px; grid-template-columns: 1fr; }
+.phone img { max-width: 300px; margin: 0 auto; }
+.marks { display:flex; align-items:flex-end; gap: 28px; flex-wrap: wrap; }
+.marks figure { text-align:center; }
+.marks figcaption { margin-top: 8px; }
+.swatches { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.sw { border-radius: 12px; padding: 14px; min-height: 92px; display:flex; flex-direction:column; justify-content:space-between; }
+.sw b { font-weight:600; font-size: 18px; }
+.type .big { font-size: 64px; font-weight: 600; line-height: 1; margin: 0; }
+.type .mid { font-size: 30px; margin: 8px 0; }
+ol { padding-left: 1.2em; color: var(--lime); max-width: 62ch; }
+ol li { margin: 6px 0; }
+.contrast { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; margin:12px 0; }
+.contrast li { white-space:nowrap; }
+p.mono { max-width:none; }
+.btn { display:inline-block; background: var(--pers); color: var(--night); font-weight:600; padding: 12px 22px; border-radius: 999px; margin-top: 16px; }
+@media (min-width: 900px) {
+  main { padding: 40px 40px 120px; }
+  h1 { font-size: 64px; }
+  .proofs { grid-template-columns: 3fr 1fr; align-items: start; }
+  .swatches { grid-template-columns: repeat(5, 1fr); }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="mark.svg" alt="">
+  <div><h1>duskline</h1><div class="mono">proposal · 2026-11-30</div></div>
+</header>
+<p class="lede">The lamp moves. <b>Your shadow takes.</b></p>
+<span class="btn">Play</span>
+
+<h2>The name</h2>
+<p><b style="color:var(--bone)">Duskline</b> (recommended): the line where the light ends and the shadow begins, where every capture happens.</p>
+<p><b style="color:var(--bone)">Lampfall</b> (alternate): clear as a game and mark on every search, but "Lamp Fall" is the honorific of Cheikh Ibrahima Fall, founder of the Baye Fall community.</p>
+
+<h2>The world</h2>
+<p>A limestone board on a night table. Baked light is cool and soft; the only warm light is the lamp's, so warmth always means "the lamp is here".</p>
+<div class="proofs">
+  <figure class="proof"><img src="captures/proof-1440-station1.png" alt="Desktop proof: the lamp at north-east, shadows falling to the south-west"><figcaption class="mono">1440 × 900 · lamp NE · baked set art-p2, 160 spp</figcaption></figure>
+  <figure class="proof phone"><img src="captures/proof-390-station6.png" alt="Phone proof: the lamp at west, shadows falling east"><figcaption class="mono">390 × 844 · lamp W · spike layout, not the game layout</figcaption></figure>
+</div>
+
+<h2>The mark</h2>
+<p>The whole rule in one picture: a lamp, a spire, and the shadow it throws away from the light.</p>
+<div class="marks">
+  <figure><img src="mark.svg" width="192" height="192" alt="Mark at 192 px"><figcaption class="mono">192 (512 in captures)</figcaption></figure>
+  <figure><img src="mark.svg" width="64" height="64" alt="Mark at 64 px"><figcaption class="mono">64</figcaption></figure>
+  <figure><img src="mark.svg" width="32" height="32" alt="Mark at 32 px"><figcaption class="mono">32</figcaption></figure>
+  <figure><img src="mark.svg" width="16" height="16" alt="Mark at 16 px"><figcaption class="mono">16</figcaption></figure>
+</div>
+
+<h2>Palette</h2>
+<p>One accent. Persimmon is the lamp, the primary action, focus rings and the capture flash, and nothing else.</p>
+<div class="swatches">
+  <div class="sw" style="background:#141a33;border:1px solid #2d3660"><b>Night</b><span class="mono">#141a33<br>ground</span></div>
+  <div class="sw" style="background:#232b52"><b>Ink</b><span class="mono">#232b52<br>panels</span></div>
+  <div class="sw" style="background:#e8ebf4;color:#141a33"><b>Moon</b><span class="mono" style="color:#3a4170">#e8ebf4<br>text</span></div>
+  <div class="sw" style="background:#a3abcb;color:#141a33"><b>Mist</b><span class="mono" style="color:#2b3260">#a3abcb<br>secondary</span></div>
+  <div class="sw" style="background:#ff6b3d;color:#141a33"><b>Persimmon</b><span class="mono" style="color:#141a33">#ff6b3d<br>accent</span></div>
+</div>
+<ul class="mono contrast"><li>moon / night 14.38</li><li>moon / ink 11.45</li><li>mist / night 7.54</li><li>mist / ink 6.01</li><li>night / persimmon 6.06</li></ul>
+
+<h2>Type</h2>
+<div class="type">
+  <p class="big" style="color:var(--bone)">duskline</p>
+  <p class="mid" style="color:var(--bone)">Fredoka 600 and 500, large sizes only</p>
+  <p>Body and tutorial text in Fredoka 500. Every small annotation is in Martian Mono:</p>
+  <p class="mono">round 12 · lamp NE → E · dusk to move · ai: keeper · undo (u)</p>
+</div>
+
+<h2>Motion</h2>
+<ol>
+  <li>A moved piece lifts, arcs, overshoots and settles on a spring.</li>
+  <li>Each round the lamp slides to its next station and every shadow swings with it.</li>
+  <li>A captured piece sinks and fades with a persimmon flash on its cell.</li>
+  <li>With reduced motion, each of these happens in one frame.</li>
+</ol>
+
+<h2>Landing story</h2>
+<ol>
+  <li>Night; only the lamp glows. Title and one line. Play.</li>
+  <li>Scroll moves the lamp; shadows swing.</li>
+  <li>Tall pieces: long shadows, short steps.</li>
+  <li>The lamp steps, Light moves, and a Dusk Stone in Light's shadow sinks, with the flash.</li>
+  <li>The Spire: catch it to win.</li>
+  <li>A friend on one phone, or the AI at three levels. Play.</li>
+</ol>
+<p class="mono">full plan: docs/design.md</p>
+</main>
+</body>
+</html>

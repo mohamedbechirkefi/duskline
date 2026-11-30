@@ -41,6 +41,7 @@ export const BOARD_BOX = { x0: -4.0, y0: 3.05, w: 8.0, h: 6.2 };
 async function main() {
   const nw = Number(arg('--workers', String(cpus().length)));
   const spp = Number(arg('--spp', '96'));
+  const materials = arg('--materials', 'placeholder') as 'placeholder' | 'p2';
   const t0 = Date.now();
   if (process.argv.includes('--test-spire')) {
     const job: Job = { scene: 'piece', mode: 'color', piece: 3, side: 1, width: 512, height: 512,
@@ -60,15 +61,15 @@ async function main() {
     const ppu = 64 * scale;
     const b = BOARD_BOX;
     outs.push({ name: `board@${scale}x`, exposure: 1.0, job: { scene: 'board', mode: 'color', piece: 0, side: 1,
-      width: Math.round(b.w * ppu), height: Math.round(b.h * ppu), ppu, x0: b.x0, y0: b.y0, spp, seed: 11 } });
+      width: Math.round(b.w * ppu), height: Math.round(b.h * ppu), ppu, x0: b.x0, y0: b.y0, spp, seed: 11, materials } });
     const p = PIECE_BOX;
     for (const piece of [1, 2, 3]) {
       for (const side of [1, -1] as const) {
         outs.push({ name: `piece-${piece}-${side === 1 ? 'light' : 'dusk'}@${scale}x`, exposure: 1.0, job: { scene: 'piece', mode: 'color', piece, side,
-          width: Math.round(p.w * ppu), height: Math.round(p.h * ppu), ppu, x0: p.x0, y0: p.y0, spp, seed: 100 + piece * 2 + (side === 1 ? 0 : 1) } });
+          width: Math.round(p.w * ppu), height: Math.round(p.h * ppu), ppu, x0: p.x0, y0: p.y0, spp, seed: 100 + piece * 2 + (side === 1 ? 0 : 1), materials } });
       }
       outs.push({ name: `contact-${piece}@${scale}x`, exposure: 1.0, job: { scene: 'piece', mode: 'contact', piece, side: 1,
-        width: Math.round(p.w * ppu), height: Math.round(p.h * ppu), ppu, x0: p.x0, y0: p.y0, spp, seed: 200 + piece } });
+        width: Math.round(p.w * ppu), height: Math.round(p.h * ppu), ppu, x0: p.x0, y0: p.y0, spp: spp * 4, seed: 200 + piece, materials } });
     }
   }
   const files: Record<string, { bytes: number; sha256: string; width: number; height: number }> = {};
@@ -86,6 +87,7 @@ async function main() {
     pieceBox: PIECE_BOX,
     boardBox: BOARD_BOX,
     spp,
+    materials,
     files,
     totalBytes: total,
   };

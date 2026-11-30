@@ -27,6 +27,12 @@ const port = (server.address() as { port: number }).port;
 const base = `http://127.0.0.1:${port}/`;
 
 const headless = process.argv.includes('--headless');
+// Each run writes under its own label and never overwrites an earlier result (field rule 31).
+const li = process.argv.indexOf('--label');
+const LABEL = li >= 0 ? process.argv[li + 1] : '';
+if (!LABEL) { console.error('usage: node tools/spike/measure.ts --label <name> [--headless]'); process.exit(2); }
+const RESULT = `runs/spike-${LABEL}.json`, SHOTS = `runs/spike-${LABEL}-shadows`;
+if (existsSync(RESULT) || existsSync(SHOTS)) { console.error(`refusing to overwrite ${RESULT} or ${SHOTS}`); process.exit(2); }
 const browser = await chromium.launch({ channel: 'chrome', headless });
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
 const page = await context.newPage();
@@ -43,7 +49,7 @@ const r = mulberry32(2026);
 for (let i = 0; i < 14; i++) { const ms = legalMoves(s); applyMove(s, ms[Math.floor(r() * ms.length)]); }
 const board = Array.from(s.board);
 const DARK = 40; // alpha out of 255 at a cell centre that counts as darkened
-mkdirSync('runs/p1-shadows', { recursive: true });
+mkdirSync(SHOTS, { recursive: true });
 const shadowResults: { station: string; mismatches: number[]; litMaxAlpha: number; darkMinAlpha: number }[] = [];
 for (let st = 0; st < 8; st++) {
   const alpha: number[] = await page.evaluate(([b, k]) => (window as any).__spike.shadowCells(b, k), [board, st] as const);
@@ -59,7 +65,7 @@ for (let st = 0; st < 8; st++) {
   shadowResults.push({ station: STATIONS[st], mismatches: mism, litMaxAlpha: litMax, darkMinAlpha: darkMin });
   await page.evaluate(([b, k]) => (window as any).__spike.setPosition(b, k), [board, st] as const);
   await page.waitForTimeout(150);
-  await page.screenshot({ path: `runs/p1-shadows/station-${STATIONS[st]}.png` });
+  await page.screenshot({ path: `${SHOTS}/station-${STATIONS[st]}.png` });
 }
 
 // ---- task 4/5: frame times, 4x CPU throttling ----
@@ -85,6 +91,6 @@ const out = {
   reducedMotion: { moves: 5, frames: rmFrames.length },
   transfer: { firstLoadBytes, files: firstLoad, offOriginRequests: offOrigin },
 };
-writeFileSync('runs/p1-frame-times.json', JSON.stringify(out, null, 2) + '\n');
+writeFileSync(RESULT,JSON.stringify(out, null, 2) + '\n');
 console.log(JSON.stringify({ shadowsPass: out.shadows.pass, ...out.frames, reducedMotionFrames: rmFrames.length, firstLoadBytes, offOrigin: offOrigin.length }));
 process.exit(out.shadows.pass ? 0 : 1);

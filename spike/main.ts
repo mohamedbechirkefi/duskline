@@ -16,6 +16,13 @@ const STATION_VEC = [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0]
 const canvas = document.getElementById('c') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const params = new URLSearchParams(location.search);
+const ART = params.get('set') === 'art-p2' ? 'art-p2' : 'art';
+const P2 = params.get('theme') === 'p2';
+// P2 proposal (docs/design.md): night ground, persimmon lamp, indigo shadows.
+const THEME = P2
+  ? { ground: '#141a33', ground2: '#1d2547', shadow: '12,14,40', lamp: '255,107,61', wash: 'rgba(255,176,112,0.55)' }
+  : { ground: '#d9d2c7', ground2: '#d9d2c7', shadow: '18,16,30', lamp: '255,214,140', wash: '' };
 
 let state: State = newGame(DEFAULT_RULES);
 let station = lampAt(state, 0);
@@ -63,8 +70,8 @@ function makeShadowSprites() {
     const g = c.getContext('2d')!;
     g.filter = `blur(${0.07 * SPU}px)`;
     const grad = g.createLinearGradient(pad * SPU, 0, (pad + len) * SPU, 0);
-    grad.addColorStop(0, 'rgba(18,16,30,0.62)');
-    grad.addColorStop(1, 'rgba(18,16,30,0.30)');
+    grad.addColorStop(0, `rgba(${THEME.shadow},0.62)`);
+    grad.addColorStop(1, `rgba(${THEME.shadow},0.30)`);
     g.fillStyle = grad;
     const y0 = c.height / 2;
     g.beginPath();
@@ -121,7 +128,9 @@ let lastT = 0;
 function draw() {
   const t0 = performance.now();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#d9d2c7';
+  const bg = ctx.createRadialGradient(cx, cy - unit, 0, cx, cy - unit, Math.max(cssW, cssH) * 0.8);
+  bg.addColorStop(0, THEME.ground2); bg.addColorStop(1, THEME.ground);
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, cssW, cssH);
   const px = par.x, py = par.y;
   // board (parallax depth 0.4)
@@ -130,9 +139,20 @@ function draw() {
   // lamp marker
   const [sx, sz] = STATION_VEC[station];
   const [lx, ly] = scr(sx * 4.25, 0.2, sz * 4.25);
-  const glow = ctx.createRadialGradient(lx, ly, 0, lx, ly, unit * 0.9);
-  glow.addColorStop(0, 'rgba(255,214,140,0.95)'); glow.addColorStop(1, 'rgba(255,214,140,0)');
-  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, ly, unit * 0.9, 0, Math.PI * 2); ctx.fill();
+  if (THEME.wash) {
+    // warm light falling across the board from the lamp's side
+    const w = ctx.createRadialGradient(lx, ly, 0, lx, ly, unit * 11);
+    w.addColorStop(0, THEME.wash); w.addColorStop(0.55, 'rgba(255,176,112,0.18)'); w.addColorStop(1, 'rgba(255,176,112,0)');
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = w; ctx.fillRect(0, 0, cssW, cssH);
+    // the far side of the board falls off into the night
+    const f = ctx.createRadialGradient(lx, ly, unit * 4, lx, ly, unit * 13);
+    f.addColorStop(0, 'rgba(10,12,30,0)'); f.addColorStop(1, 'rgba(10,12,30,0.35)');
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = f; ctx.fillRect(0, 0, cssW, cssH); ctx.restore();
+  }
+  const glow = ctx.createRadialGradient(lx, ly, 0, lx, ly, unit * 1.1);
+  glow.addColorStop(0, `rgba(${THEME.lamp},0.9)`); glow.addColorStop(0.25, `rgba(${THEME.lamp},0.45)`); glow.addColorStop(1, `rgba(${THEME.lamp},0)`);
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, ly, unit * 1.1, 0, Math.PI * 2); ctx.fill();
+  if (P2) { ctx.fillStyle = '#fff1e6'; ctx.beginPath(); ctx.arc(lx, ly, unit * 0.13, 0, Math.PI * 2); ctx.fill(); }
   // shadow layer, cached until the position or lamp changes
   if (!shadowLayer) { shadowLayer = document.createElement('canvas'); shadowLayer.width = canvas.width; shadowLayer.height = canvas.height; }
   if (shadowDirty) { drawShadowLayer(state, station, shadowLayer); shadowDirty = false; }
@@ -239,13 +259,13 @@ const api = {
 
 async function load(name: string, scale: number) {
   const im = new Image();
-  im.src = `art/${name}@${scale}x.png`;
+  im.src = `${ART}/${name}@${scale}x.png`;
   await im.decode();
   img[name] = im;
 }
 
 async function init() {
-  manifest = await (await fetch('art/manifest.json')).json();
+  manifest = await (await fetch(`${ART}/manifest.json`)).json();
   const scale = Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth > 700 ? 1.6 : 1) > 1.2 ? 2 : 1;
   const names = ['board'];
   for (const p of [1, 2, 3]) names.push(`piece-${p}-light`, `piece-${p}-dusk`, `contact-${p}`);

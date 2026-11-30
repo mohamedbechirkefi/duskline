@@ -15,3 +15,9 @@ block, correctly, stopped a one-word wording fix to the approved charter.
 Noticed: hook message. Cost: two retries' worth of time; the charter fix was dropped, not
 retried. Rule: write STATUS.md ledger rows with the Edit tool; never edit the approved
 charter, raise an amendment instead.
+
+## 2026-11-30: P1 evidence overwritten by a re-measure (P2 session)
+
+- **What happened:** To confirm that rebaking the committed placeholder set (contact sprites now at 4x samples) kept the shadow check green, I reran `tools/spike/measure.ts` headless. The script wrote to fixed paths, so it replaced `runs/p1-frame-times.json` and `runs/p1-shadows/*.png`, which journal `2026-11-30-p1-art-pipeline-spike` cites, with a headless 60 Hz run (shadows pass, median 16.7 ms, first load 881,533 bytes).
+- **Damage:** working copies only. The committed originals in 52d3213 are intact. A `git restore` was stopped by the DESTRUCTIVE hook and is pending as G-004; the two paths stay modified and are excluded from every commit until the owner answers.
+- **Fix:** `tools/spike/measure.ts` now requires `--label`, writes `runs/spike-<label>.json` and refuses to write over an existing result.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mark: a lamp, a spire and its shadow">
+  <rect width="64" height="64" rx="15" fill="#232b52"/>
+  <!-- the shadow falls away from the lamp -->
+  <path d="M41 50 L60 57.5 Q61.5 58.6 59.6 59.6 L30 54 Z" fill="#0b0f24"/>
+  <!-- the spire: lit side toward the lamp, shaded side away -->
+  <path d="M33 9.5 Q34 8 35 9.5 L45.5 49 Q46 52 43 52 L25 52 Q22 52 22.5 49 Z" fill="#e8ebf4"/>
+  <path d="M34 8.8 Q34.6 8.8 35 9.5 L45.5 49 Q46 52 43 52 L34 52 Z" fill="#b4bad0"/>
+  <!-- the lamp -->
+  <circle cx="14.5" cy="15" r="11.5" fill="#ff6b3d" opacity="0.25"/>
+  <circle cx="14.5" cy="15" r="7.5" fill="#ff6b3d"/>
+  <circle cx="12.6" cy="13" r="2.4" fill="#ffd9c7"/>
+</svg>

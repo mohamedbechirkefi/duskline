@@ -18,6 +18,7 @@ export interface Job {
   y0: number; // screen-space coordinate of the top edge
   spp: number;
   seed: number;
+  materials?: 'placeholder' | 'p2';
 }
 
 // Camera: orthographic, looking north and down at ELEV degrees (south edge nearest).
@@ -168,8 +169,28 @@ function normal(px: number, py: number, pz: number): void {
 
 // ---------- lighting ----------
 // Key: a disc light above the board, a little toward the viewer (south), facing down.
-const LX = -3.6, LY = 7.5, LZ = -3.2, LR = 1.6, LRAD = [21.0, 19.6, 17.6];
+const LX = -3.6, LY = 7.5, LZ = -3.2, LR = 1.6;
+const LRAD = [21.0, 19.6, 17.6];
 const SKY_UP = [0.17, 0.19, 0.23], SKY_HORIZON = [0.12, 0.11, 0.10];
+
+// Material sets. 'p2' is the design-plan proposal (docs/design.md): bone porcelain, indigo
+// glaze, honed limestone, ink lacquer frame, under a cool key (the warm lamp is runtime).
+const SETS = {
+  placeholder: {
+    alb: ALB.map((a) => a.slice()), rough: ROUGH.slice(), key: [21.0, 19.6, 17.6],
+    up: [0.17, 0.19, 0.23], hor: [0.12, 0.11, 0.10],
+  },
+  p2: {
+    alb: [[0.10, 0.10, 0.12], [0.77, 0.77, 0.76], [0.026, 0.027, 0.062], [0.67, 0.61, 0.52], [0.585, 0.535, 0.46], [0.020, 0.021, 0.042], [0.05, 0.05, 0.08]],
+    rough: [0.9, 0.32, 0.2, 0.62, 0.62, 0.24, 0.9], key: [21.5, 19.6, 16.8],
+    up: [0.10, 0.12, 0.19], hor: [0.07, 0.07, 0.09],
+  },
+};
+function useMaterials(name: 'placeholder' | 'p2') {
+  const m = SETS[name];
+  for (let i = 0; i < ALB.length; i++) { ALB[i] = m.alb[i].slice(); ROUGH[i] = m.rough[i]; }
+  for (let k = 0; k < 3; k++) { LRAD[k] = m.key[k]; SKY_UP[k] = m.up[k]; SKY_HORIZON[k] = m.hor[k]; }
+}
 const CLAMP = 3.0; // per-sample radiance clamp against fireflies
 
 function sky(dy: number, out: number[]): void {
@@ -251,6 +272,7 @@ const UX = 0, UY = CE, UZ = SE; // up
  */
 export function renderRows(job: Job, rows: number[]): Float32Array {
   sceneKind = job.scene; pieceKind = job.piece; pieceSide = job.side;
+  useMaterials(job.materials ?? 'placeholder');
   const out = new Float32Array(rows.length * job.width * 4);
   const col = [0, 0, 0], bounce = [0, 0, 0], skyc = [0, 0, 0];
   const vx = -FX, vy = -FY, vz = -FZ;
