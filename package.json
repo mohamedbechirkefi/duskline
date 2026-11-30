@@ -12,8 +12,10 @@
     "selfplay": "node tools/selfplay.ts",
     "bake": "node tools/bake/bake.ts",
     "dev": "vite",
-    "build": "vite build",
-    "spike:measure": "node tools/spike/measure.ts"
+    "build": "vite build && vite build -c vite.site.config.ts",
+    "spike:measure": "node tools/spike/measure.ts",
+    "build:site": "vite build -c vite.site.config.ts",
+    "dev:site": "vite -c vite.site.config.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -1,0 +1,230 @@
+// End-to-end tests of the game page (P4): charter lines 3 (game page), 7, 10, 11 (game half),
+// and save/restore. Runs against the built site (npm run build:site) in installed Chrome.
+// Usage: node tools/e2e/game.ts [--only keyboard,touch,longtasks,reduced,storage] [--headless]
+import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { extname, join, normalize, resolve } from 'node:path';
+
+const ROOT = resolve('dist/site');
+if (!existsSync(join(ROOT, 'play/index.html'))) throw new Error('build the site first: npm run build:site');
+const TYPES: Record<string, string> = {
+  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp',
+  '.jpg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain',
+};
+const server = createServer((req, res) => {
+  let p = normalize(join(ROOT, decodeURIComponent((req.url ?? '/').split('?')[0])));
+  if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
+  if (!p.startsWith(ROOT) || !existsSync(p)) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' });
+  res.end(readFileSync(p));
+});
+await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+const ORIGIN = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+const URL_PLAY = `${ORIGIN}/play/`;
+
+const argv = process.argv.slice(2);
+const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1].split(',') : null;
+const headless = argv.includes('--headless');
+const results: { name: string; pass: boolean; detail: string }[] = [];
+const foreign: string[] = [];
+
+async function open(browser: Browser, opts: Parameters<Browser['newContext']>[0] = {}): Promise<{ ctx: BrowserContext; page: Page }> {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
+  const page = await ctx.newPage();
+  page.on('request', (r) => { const u = new URL(r.url()); if (!['data:', 'blob:'].includes(u.protocol) && u.origin !== ORIGIN) foreign.push(r.url()); });
+  page.on('pageerror', (e) => { throw e; });
+  return { ctx, page };
+}
+const S = (page: Page) => page.evaluate(() => (window as any).__duskline.state());
+const settle = (page: Page) => page.waitForFunction(() => { const s = (window as any).__duskline.state(); return !s.busy && !s.thinking; }, null, { timeout: 60000 });
+
+/** Picks a move for the scripted player: a capturing or Spire-winning move if one exists, else random. */
+async function chooseScripted(page: Page, rand: () => number): Promise<number> {
+  return page.evaluate((r) => {
+    const d = (window as any).__duskline;
+    const ms: number[] = d.legal();
+    return ms[Math.floor(r * ms.length)];
+  }, rand());
+}
+function rng(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+async function keyTo(page: Page, cell: number) {
+  const s = await S(page);
+  let fx = s.focus % 7, fy = Math.floor(s.focus / 7);
+  const tx = cell % 7, ty = Math.floor(cell / 7);
+  while (fx < tx) { await page.keyboard.press('ArrowRight'); fx++; }
+  while (fx > tx) { await page.keyboard.press('ArrowLeft'); fx--; }
+  while (fy < ty) { await page.keyboard.press('ArrowUp'); fy++; }
+  while (fy > ty) { await page.keyboard.press('ArrowDown'); fy--; }
+}
+
+// ---------- line 10: a full game by keyboard alone ----------
+async function keyboardGame(browser: Browser) {
+  const { ctx, page } = await open(browser);
+  await page.goto(URL_PLAY);
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  // the new-game sheet is open: choose "A friend, on this device" and Start, keys only
+  const pick = async (label: string) => {
+    for (let i = 0; i < 12; i++) {
+      const t = await page.evaluate(() => (document.activeElement as HTMLElement)?.closest('label')?.textContent ?? (document.activeElement as HTMLButtonElement)?.textContent ?? '');
+      if (t.includes(label)) return;
+      await page.keyboard.press(label.startsWith('A friend') ? 'ArrowDown' : 'Tab');
+    }
+    throw new Error(`could not reach ${label}`);
+  };
+  // showModal puts the focus on the sheet's first control, the "The computer" radio
+  await pick('A friend');
+  await pick('Start');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  const focused = await page.evaluate(() => document.activeElement?.id);
+  if (focused !== 'board') throw new Error(`board not focused after start: ${focused}`);
+  const r = rng(10);
+  let moves = 0;
+  let focusAlwaysVisible = true;
+  for (;;) {
+    const s = await S(page);
+    if (s.over) break;
+    const m = await chooseScripted(page, r);
+    await keyTo(page, m >> 8);
+    await page.keyboard.press('Enter');
+    await keyTo(page, m & 255);
+    const vis = await page.evaluate(() => (window as any).__duskline.state().focus >= 0 && document.activeElement?.id === 'board');
+    focusAlwaysVisible &&= vis;
+    await page.keyboard.press('Enter');
+    await settle(page);
+    const after = await S(page);
+    if (after.moves[after.moves.length - 1] !== m) throw new Error(`move ${m} not played by keyboard (ply ${after.ply})`);
+    moves++;
+  }
+  await page.waitForSelector('#end[open]');
+  const title = await page.textContent('#end-title');
+  results.push({ name: 'line 10 keyboard game', pass: moves > 0 && focusAlwaysVisible, detail: `${moves} moves by keyboard, ended: "${title}", focus visible throughout: ${focusAlwaysVisible}` });
+  await ctx.close();
+}
+
+// ---------- line 10: a full game by touch alone ----------
+async function touchGame(browser: Browser) {
+  const { ctx, page } = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true });
+  await page.goto(URL_PLAY);
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  const tapEl = async (sel: string) => { const b = (await page.locator(sel).boundingBox())!; await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); };
+  await tapEl('#newgame label:has(input[value=local])');
+  await tapEl('#newgame button[value=start]');
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  const r = rng(20);
+  let moves = 0;
+  for (;;) {
+    const s = await S(page);
+    if (s.over) break;
+    const m = await chooseScripted(page, r);
+    for (const c of [m >> 8, m & 255]) {
+      const [x, y] = await page.evaluate((cc) => (window as any).__duskline.cellCenter(cc), c);
+      await page.touchscreen.tap(x, y);
+    }
+    await settle(page);
+    const after = await S(page);
+    if (after.moves[after.moves.length - 1] !== m) throw new Error(`move ${m} not played by touch (ply ${after.ply})`);
+    moves++;
+  }
+  await page.waitForSelector('#end[open]');
+  results.push({ name: 'line 10 touch game', pass: moves > 0, detail: `${moves} moves by touch, ended: "${await page.textContent('#end-title')}"` });
+  await ctx.close();
+}
+
+// ---------- line 7: no main-thread long task over 100 ms while the AI searches (phone profile) ----------
+async function longTasks(browser: Browser) {
+  const { ctx, page } = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true });
+  await page.addInitScript(() => {
+    (window as any).__long = [];
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) (window as any).__long.push({ start: e.startTime, dur: e.duration }); }).observe({ type: 'longtask', buffered: true });
+    localStorage.setItem('duskline.game', JSON.stringify({ mode: 'ai', level: 'Beacon', human: 1, moves: [], seed: 7 }));
+  });
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.goto(URL_PLAY);
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  const r = rng(30);
+  const windows: { posted: number; reply: number; worst: number }[] = [];
+  for (let i = 0; i < 6; i++) {
+    await settle(page);
+    const s = await S(page);
+    if (s.over) break;
+    const m = await chooseScripted(page, r);
+    await page.evaluate((mm) => { const d = (window as any).__duskline; const [x1, y1] = d.cellCenter(mm >> 8); const c = document.getElementById('board')!; c.dispatchEvent(new PointerEvent('pointerdown', { clientX: x1, clientY: y1, bubbles: true })); const [x2, y2] = d.cellCenter(mm & 255); c.dispatchEvent(new PointerEvent('pointerdown', { clientX: x2, clientY: y2, bubbles: true })); }, m);
+    await page.waitForFunction(() => (window as any).__duskline.lastSearchReply > (window as any).__duskline.lastSearchPosted, null, { timeout: 120000 });
+    const w = await page.evaluate(() => { const d = (window as any).__duskline; const L = (window as any).__long as { start: number; dur: number }[]; const inWin = L.filter((e) => e.start + e.dur > d.lastSearchPosted && e.start < d.lastSearchReply); return { posted: d.lastSearchPosted, reply: d.lastSearchReply, worst: inWin.reduce((a, e) => Math.max(a, e.dur), 0) }; });
+    windows.push(w);
+  }
+  const worst = Math.max(...windows.map((w) => w.worst));
+  const searchMs = windows.map((w) => Math.round(w.reply - w.posted));
+  results.push({ name: 'line 7 long tasks (phone profile, Beacon)', pass: windows.length >= 5 && worst <= 100, detail: `${windows.length} searches, worst long task in a search window ${worst.toFixed(1)} ms, search round trips ${searchMs.join(', ')} ms` });
+  await ctx.close();
+}
+
+// ---------- line 11, game half: reduced motion puts a moved piece at its target on the next frame ----------
+async function reducedMotion(browser: Browser) {
+  const { ctx, page } = await open(browser, { reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('duskline.game', JSON.stringify({ mode: 'local', level: 'Candle', human: 1, moves: [], seed: 3 })));
+  await page.goto(URL_PLAY);
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  const checks: boolean[] = [];
+  const r = rng(40);
+  for (let i = 0; i < 6; i++) {
+    const m = await chooseScripted(page, r);
+    const ok = await page.evaluate((mm) => new Promise<boolean>((res) => {
+      const d = (window as any).__duskline;
+      const c = document.getElementById('board')!;
+      const tap = (cell: number) => { const [x, y] = d.cellCenter(cell); c.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: y, bubbles: true })); };
+      tap(mm >> 8); tap(mm & 255);
+      // the frame after the move: the view must have no animation in flight and the piece on its target
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const s = d.state();
+        res(d.view().busy === false && s.board[mm & 255] !== 0 && s.board[mm >> 8] === 0);
+      }));
+    }), m);
+    checks.push(ok);
+    await settle(page);
+  }
+  results.push({ name: 'line 11 reduced motion (game)', pass: checks.every(Boolean), detail: `${checks.filter(Boolean).length}/${checks.length} moves at target on the next frame` });
+  await ctx.close();
+}
+
+// ---------- save and restore; storage and cookies (line 3) ----------
+async function storage(browser: Browser) {
+  const { ctx, page } = await open(browser);
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('duskline.game', JSON.stringify({ mode: 'local', level: 'Candle', human: 1, moves: [], seed: 5 })); } });
+  await page.goto(URL_PLAY);
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  const r = rng(50);
+  for (let i = 0; i < 5; i++) {
+    const m = await chooseScripted(page, r);
+    await page.evaluate((mm) => { const d = (window as any).__duskline; const c = document.getElementById('board')!; for (const cell of [mm >> 8, mm & 255]) { const [x, y] = d.cellCenter(cell); c.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: y, bubbles: true })); } }, m);
+    await settle(page);
+  }
+  const before = await S(page);
+  await page.reload();
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  const after = await S(page);
+  const keys = await page.evaluate(() => Object.keys(localStorage).sort());
+  const cookies = await ctx.cookies();
+  const same = JSON.stringify(before.board) === JSON.stringify(after.board) && before.moves.join() === after.moves.join();
+  const keysOk = keys.every((k) => k === 'duskline.game' || k === 'duskline.settings');
+  results.push({ name: 'save and restore; storage keys; no cookies', pass: same && keysOk && cookies.length === 0, detail: `restored ${after.moves.length} moves: ${same}; keys ${keys.join(', ')}; cookies ${cookies.length}` });
+  await ctx.close();
+}
+
+const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage };
+const browser = await chromium.launch({ channel: 'chrome', headless });
+for (const [name, fn] of Object.entries(tests)) {
+  if (only && !only.includes(name)) continue;
+  try { await fn(browser); } catch (e) { results.push({ name, pass: false, detail: String(e) }); }
+}
+await browser.close();
+server.close();
+results.push({ name: 'line 3 no request to another origin', pass: foreign.length === 0, detail: foreign.length ? foreign.slice(0, 5).join(' ') : 'none' });
+for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${r.name}: ${r.detail}`);
+const ok = results.every((r) => r.pass);
+console.log(ok ? 'E2E PASS' : 'E2E FAIL');
+process.exit(ok ? 0 : 1);

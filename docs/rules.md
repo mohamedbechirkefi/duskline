@@ -1,7 +1,7 @@
-# Rules (P0 final; tunables may change in P3)
+# Rules (final, D-007)
 
-Working title: Lamp. The final name comes in P2. Values marked *tunable* are set by the
-P0 measurements and listed in section 8.
+The rules of Duskline (name chosen by the owner, D-009). Values marked *tunable* were set
+by the P0 measurements and are listed in section 8; they are final since D-007.
 
 ## 1. Board and lamp
 

@@ -18,7 +18,9 @@ export interface Job {
   y0: number; // screen-space coordinate of the top edge
   spp: number;
   seed: number;
-  materials?: 'placeholder' | 'p2';
+  materials?: 'placeholder' | 'p2' | 'p4';
+  /** Board scene only: render the table surface into the image (P4, D-009 item 1). */
+  table?: 'ash' | 'felt';
 }
 
 // Camera: orthographic, looking north and down at ELEV degrees (south edge nearest).
@@ -43,6 +45,63 @@ const ALB = [
   [0.30, 0.28, 0.26],
 ];
 const ROUGH = [0.9, 0.28, 0.32, 0.55, 0.55, 0.45, 0.9];
+
+// ---------- procedural albedo (P4): value noise, deterministic, no textures ----------
+function h2(i: number, j: number, k: number): number {
+  let h = Math.imul(i, 374761393) ^ Math.imul(j, 668265263) ^ Math.imul(k + 1, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function vnoise(x: number, y: number, k: number): number {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const fx = x - xi, fy = y - yi;
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  const a = h2(xi, yi, k), b = h2(xi + 1, yi, k), c = h2(xi, yi + 1, k), d = h2(xi + 1, yi + 1, k);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+function fbm(x: number, y: number, oct: number, k: number): number {
+  let v = 0, amp = 0.5, f = 1;
+  for (let o = 0; o < oct; o++) { v += amp * vnoise(x * f, y * f, k + o); f *= 2.03; amp *= 0.5; }
+  return v;
+}
+const smooth = (e0: number, e1: number, x: number) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+let tableKind: 'ash' | 'felt' | undefined;
+const ALBX = [0, 0, 0];
+/** Albedo at a surface point: the material's constant, or the table's grain. */
+function albedoAt(mat: number, px: number, pz: number): number[] {
+  if (mat !== M_TABLE || !tableKind) return ALB[mat];
+  if (tableKind === 'ash') {
+    // Limed ash planks running east-west, 1.7 units wide: open grain, darker latewood
+    // bands, pores filled with white liming wax, a fine dark seam between planks.
+    const W = 1.7;
+    const plank = Math.floor(pz / W);
+    const v = pz / W - plank;
+    const tone = 0.93 + 0.14 * h2(plank, 7, 3);
+    // cathedral figure: rings arch along the plank, warped at two scales
+    const warp = fbm(px * 0.16 + plank * 13.1, pz * 0.7, 4, 11) * 4.5 + 0.9 * Math.sin(px * 0.33 + plank * 2.1);
+    const ring = pz * 2.4 + warp + plank * 3.7;
+    const t = ring - Math.floor(ring);
+    const late = smooth(0.55, 0.88, t) * (1 - smooth(0.9, 1.0, t));
+    const fine = fbm(px * 0.9, pz * 18, 3, 23);
+    const pore = smooth(0.62, 0.78, vnoise(px * 2.2 + plank * 5, pz * 95, 31)) * (0.4 + 0.6 * late);
+    const seam = 1 - 0.55 * (1 - smooth(0.0, 0.012, v)) - 0.35 * smooth(0.988, 1.0, v);
+    const base = [0.36, 0.33, 0.285], dark = [0.215, 0.19, 0.158], lime = [0.56, 0.55, 0.525];
+    for (let k = 0; k < 3; k++) {
+      let a = base[k] + (dark[k] - base[k]) * (late * 0.9 + (fine - 0.5) * 0.18);
+      a = a * tone;
+      a = a + (lime[k] - a) * pore * 0.55;
+      ALBX[k] = a * seam;
+    }
+    return ALBX;
+  }
+  // Charcoal wool felt: short fibres in every direction, a faint mottle, no pattern.
+  const fib = fbm(px * 22, pz * 22, 3, 41) * 0.5 + vnoise(px * 70, pz * 14, 43) * 0.25 + vnoise(px * 14, pz * 70, 47) * 0.25;
+  const mott = fbm(px * 1.1, pz * 1.1, 4, 53);
+  const base = [0.11, 0.108, 0.098];
+  for (let k = 0; k < 3; k++) ALBX[k] = base[k] * (0.62 + 0.76 * fib) * (0.72 + 0.56 * mott);
+  return ALBX;
+}
 
 // ---------- SDF ----------
 let hitMat = 0;
@@ -88,8 +147,34 @@ function sdRoundBox(px: number, py: number, pz: number, bx: number, by: number, 
   return Math.sqrt(ox * ox + oy * oy + oz * oz) + Math.min(Math.max(qx, Math.max(qy, qz)), 0) - r;
 }
 
+let detailed = false;
+/** Final piece shapes (P4): the same silhouettes, with carved detail. */
+function sdPieceFinal(px: number, py: number, pz: number, kind: number): number {
+  if (kind === 1) {
+    // Stone: a fuller dome with an engraved ring on its crown.
+    const body = sdRoundCyl(px, py, pz, 0.35, 0, 0.31, 0.14);
+    const ring = Math.hypot(Math.hypot(px, pz) - 0.16, py - 0.315) - 0.016;
+    return Math.max(body, -ring);
+  }
+  if (kind === 2) {
+    // Pillar: foot, column with a cut band, and a capital.
+    const foot = sdRoundCyl(px, py, pz, 0.36, 0, 0.13, 0.05);
+    const col = sdRoundCyl(px, py, pz, 0.245, 0.05, 0.66, 0.05);
+    const cap = sdRoundCyl(px, py, pz, 0.3, 0.6, 0.75, 0.05);
+    const band = Math.hypot(Math.hypot(px, pz) - 0.255, py - 0.36) - 0.022;
+    return Math.max(smin(smin(foot, col, 0.07), cap, 0.04), -band);
+  }
+  // Spire: foot, cone, a collar a third of the way up, and a round finial.
+  const foot = sdRoundCyl(px, py, pz, 0.36, 0, 0.14, 0.05);
+  const cone = sdCone(px, py, pz, 0.08, 0.27, 1.15, 0.05, 0.03);
+  const collar = sdRoundCyl(px, py, pz, 0.235, 0.4, 0.47, 0.03);
+  const fin = Math.hypot(px, py - 1.18, pz) - 0.075;
+  return smin(smin(smin(foot, cone, 0.1), collar, 0.03), fin, 0.04);
+}
+
 /** Placeholder piece shapes; heights 1, 2, 3 in the rules. */
 function sdPiece(px: number, py: number, pz: number, kind: number): number {
+  if (detailed) return sdPieceFinal(px, py, pz, kind);
   if (kind === 1) {
     // Stone: a low domed disc.
     return sdRoundCyl(px, py, pz, 0.34, 0, 0.3, 0.11);
@@ -185,8 +270,15 @@ const SETS = {
     rough: [0.9, 0.32, 0.2, 0.62, 0.62, 0.24, 0.9], key: [21.5, 19.6, 16.8],
     up: [0.10, 0.12, 0.19], hor: [0.07, 0.07, 0.09],
   },
+  // P4: the approved plan with the owner's push (D-009): glossier porcelain and glaze for
+  // a visible highlight, a brighter key so shadows read deeper against lit faces.
+  p4: {
+    alb: [[0.10, 0.10, 0.12], [0.78, 0.78, 0.77], [0.026, 0.027, 0.062], [0.67, 0.61, 0.52], [0.585, 0.535, 0.46], [0.020, 0.021, 0.042], [0.5, 0.5, 0.5]],
+    rough: [0.9, 0.13, 0.13, 0.62, 0.62, 0.22, 0.6], key: [23.5, 21.4, 18.4],
+    up: [0.09, 0.11, 0.17], hor: [0.06, 0.06, 0.08],
+  },
 };
-function useMaterials(name: 'placeholder' | 'p2') {
+function useMaterials(name: 'placeholder' | 'p2' | 'p4') {
   const m = SETS[name];
   for (let i = 0; i < ALB.length; i++) { ALB[i] = m.alb[i].slice(); ROUGH[i] = m.rough[i]; }
   for (let k = 0; k < 3; k++) { LRAD[k] = m.key[k]; SKY_UP[k] = m.up[k]; SKY_HORIZON[k] = m.hor[k]; }
@@ -223,8 +315,11 @@ function keyLight(px: number, py: number, pz: number, nx: number, ny: number, nz
   if (nl <= 0 || cl <= 0) return 0;
   const vis = occl ? clear(px + nx * 0.002, py + ny * 0.002, pz + nz * 0.002, lx, ly, lz, dist) : 1;
   if (vis === 0) return 0;
-  const geo = (nl * cl * Math.PI * LR * LR) / dist2;
-  const alb = ALB[mat], a = ROUGH[mat] * ROUGH[mat];
+  let geo = (nl * cl * Math.PI * LR * LR) / dist2;
+  // The key is a shaded lamp over the board: a pool of light that falls off across the
+  // table, so the surface sinks into the night at the image edges (P4).
+  if (tableKind) { const rr = Math.hypot(px, pz * 1.15); geo *= 1 - 0.93 * smooth(4.2, 8.0, rr); }
+  const alb = albedoAt(mat, px, pz), a = ROUGH[mat] * ROUGH[mat];
   let hx = lx + vx, hy = ly + vy, hz = lz + vz;
   const hl = Math.hypot(hx, hy, hz); hx /= hl; hy /= hl; hz /= hl;
   const nh = Math.max(0, nx * hx + ny * hy + nz * hz);
@@ -273,6 +368,10 @@ const UX = 0, UY = CE, UZ = SE; // up
 export function renderRows(job: Job, rows: number[]): Float32Array {
   sceneKind = job.scene; pieceKind = job.piece; pieceSide = job.side;
   useMaterials(job.materials ?? 'placeholder');
+  tableKind = job.table;
+  detailed = job.materials === 'p4';
+  if (job.table === 'felt') ROUGH[M_TABLE] = 1.0;
+  else if (job.table === 'ash') ROUGH[M_TABLE] = 0.55;
   const out = new Float32Array(rows.length * job.width * 4);
   const col = [0, 0, 0], bounce = [0, 0, 0], skyc = [0, 0, 0];
   const vx = -FX, vy = -FY, vz = -FZ;
@@ -292,7 +391,9 @@ export function renderRows(job: Job, rows: number[]): Float32Array {
           // ambient occlusion only: the lamp's cast shadow is drawn at runtime
           // fade to zero before the sprite edge so no box outline shows on the board
           const rr = Math.hypot(px, pz);
-          const f = rr < 0.42 ? 1 : rr > 0.6 ? 0 : 1 - ((rr - 0.42) / 0.18) ** 2 * (3 - 2 * ((rr - 0.42) / 0.18));
+          const [f0, f1] = detailed ? [0.36, 0.63] : [0.42, 0.6]; // P4: a wider, softer skirt
+          const fw = f1 - f0;
+          const f = rr < f0 ? 1 : rr > f1 ? 0 : 1 - ((rr - f0) / fw) ** 2 * (3 - 2 * ((rr - f0) / fw));
           cosineDir(0, 1, 0, rand);
           eWith += 1 - f * (1 - clear(px, 0.002, pz, DIR[0], DIR[1], DIR[2], 6));
           eWithout += 1;
@@ -303,12 +404,12 @@ export function renderRows(job: Job, rows: number[]): Float32Array {
         if (t < 0) continue;
         const px = ox + FX * t, py = oy + FY * t, pz = oz + FZ * t;
         const mat = hitMat;
-        if (mat === M_GROUND || mat === M_TABLE) continue; // not part of the sprite
+        if (mat === M_GROUND || (mat === M_TABLE && !tableKind)) continue; // not part of the sprite
         normal(px, py, pz);
         const nx = N[0], ny = N[1], nz = N[2];
         col[0] = col[1] = col[2] = 0;
         keyLight(px, py, pz, nx, ny, nz, vx, vy, vz, mat, rand, col, true);
-        const alb = ALB[mat];
+        const alb = albedoAt(mat, px, pz).slice();
         // sky and one diffuse bounce, cosine-sampled
         cosineDir(nx, ny, nz, rand);
         const dx = DIR[0], dy = DIR[1], dz = DIR[2];
@@ -324,7 +425,7 @@ export function renderRows(job: Job, rows: number[]): Float32Array {
           const n2x = N[0], n2y = N[1], n2z = N[2];
           bounce[0] = bounce[1] = bounce[2] = 0;
           keyLight(qx, qy, qz, n2x, n2y, n2z, -dx, -dy, -dz, m2, rand, bounce, true);
-          const a2 = ALB[m2];
+          const a2 = albedoAt(m2, qx, qz);
           sky(1, skyc);
           for (let k = 0; k < 3; k++) col[k] += alb[k] * (bounce[k] + a2[k] * skyc[k] * 0.5);
         }
@@ -343,7 +444,8 @@ export function renderRows(job: Job, rows: number[]): Float32Array {
       }
       const o = (ri * job.width + i) * 4;
       if (job.mode === 'contact') {
-        const a = eWithout > 0 ? 1 - eWith / eWithout : 0;
+        let a = eWithout > 0 ? 1 - eWith / eWithout : 0;
+        if (detailed) a = Math.min(1, 1.45 * Math.pow(Math.max(0, a), 0.8)); // P4: deeper
         out[o + 3] = a < 0 ? 0 : a > 1 ? 1 : a;
       } else if (cov > 0) {
         out[o] = cr / cov; out[o + 1] = cg / cov; out[o + 2] = cb / cov; out[o + 3] = cov / job.spp;

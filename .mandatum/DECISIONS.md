@@ -85,3 +85,12 @@ take the same id.
 - **Consequences:** P2 closes once the halo fix and fonts are done. P4 and P6 build to the amended plan; the table surface and the mark variant come to the owner with the look-and-feel verdict (P7, or earlier as captures).
 - **Gate and authority:** owner, OWNER gate G-005 and RIGHTS gate G-006, sheet S-004.
 - **Links:** .mandatum/sheets/S-004-name-mark-plan.md; docs/design.md; docs/design/mark.svg.
+
+## D-010: AI levels Candle, Lantern, Beacon and the formal P3 runs, fixed before running (2026-11-30)
+
+- **Context:** P3 search (transposition table, killer and history ordering, null-window root with exact noise band) scores 81% against the frozen P0 search at 8000 nodes (runs/p3-noregress-p3v-p0-8000-s301.json, 200 games). Pilots of 40 games: 24k v 600k nodes, 600k scores 92.5% (s311); depth-2 noise-1.0 v 24k, 24k scores 100% (s312). Speed at about 1M nodes/s in Node on this Mac.
+- **Decision:** Levels in `LEVELS`: Candle {nodes 8000, maxDepth 2, noise 1.0}; Lantern {nodes 24000, noise 0.3}; Beacon {nodes 600000, noise 0.3}. Formal runs, seeds fixed now: ladder Candle v Lantern 200 games seed 321; ladder Lantern v Beacon 200 games seed 322; balance Beacon v Beacon 400 games seed 323. Bars (charter 6 and 8): stronger level at least 65% with draws as half and at least 150 decisive; balance Light 42-58% of decisive, draws at most 15%, median 20-80 plies. Speed: Beacon time per move over at least 200 positions from the balance run, p95 at most 2.0 s desktop and 5.0 s on the phone profile. A miss is reported as a miss; any change of level values is a new decision before a new run.
+- **Why (alternatives rejected):** Names follow the light theme (a level is how much light you play with). Beacon's 600k nodes leaves room under the phone bar (about 0.6 s desktop, x4 throttled about 2.4 s) rather than spending it all. A fourth, weaker level was not added: the charter asks for three, and Candle already loses every pilot game to Lantern; whether Candle is gentle enough for a first game is a play-feel question for P5 and the owner.
+- **Consequences:** Ladder and balance logs go to runs/p3-*.json; journal p3-ladder-balance.
+- **Gate and authority:** none.
+- **Links:** phases/P3-engine-ai.md tasks 4 to 7; runs/p3-pilot-*.json.

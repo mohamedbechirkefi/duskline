@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mark variant: a hanging lamp, a spire, and a small stone caught in its shadow">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0.42" stop-color="#ffc8a2" stop-opacity="0.9"/>
+      <stop offset="0.72" stop-color="#ffa883" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ffa883" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#0b0f24" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#0b0f24" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#232b52"/>
+  <!-- lamp: a lantern hung from the top edge -->
+  <path d="M14 0 V6.5" stroke="#a3abcb" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="14" cy="15.5" r="15" fill="url(#glow)"/>
+  <rect x="10.6" y="5.6" width="6.8" height="3" rx="1.5" fill="#a3abcb"/>
+  <circle cx="14" cy="15.5" r="7" fill="#ff6b3d"/>
+  <circle cx="12.2" cy="13.6" r="2.2" fill="#ffe3d3"/>
+  <!-- shadow, falling away from the lamp, soft at its tip -->
+  <path d="M27 50.5 C40 51 52 55 61 60.5 C55 62 44 61.5 30 56 Z" fill="url(#shade)"/>
+  <!-- the spire, one silhouette: finial, cone, collar, domed foot; lit side faces the lamp -->
+  <path d="M36 15 L31.2 31 Q29 31 29 33.2 Q29 35.4 31 35.6 L30.2 40.5 Q24.5 42 24.5 47 Q24.5 52.5 36 52.5 Q47.5 52.5 47.5 47 Q47.5 42 41.8 40.5 L41 35.6 Q43 35.4 43 33.2 Q43 31 40.8 31 Z" fill="#e8ebf4"/>
+  <path d="M36 15 L40.8 31 Q43 31 43 33.2 Q43 35.4 41 35.6 L41.8 40.5 Q47.5 42 47.5 47 Q47.5 52.5 36 52.5 Z" fill="#b4bad0"/>
+  <circle cx="36" cy="12.4" r="3.6" fill="#e8ebf4"/>
+  <path d="M36 8.8 A3.6 3.6 0 0 1 36 16 Z" fill="#b4bad0"/>
+  <!-- a Dusk stone standing in the shadow: about to be taken -->
+  <ellipse cx="54" cy="57.2" rx="5.6" ry="3.4" fill="#10142c"/>
+  <ellipse cx="54" cy="55.8" rx="5.6" ry="3.1" fill="#3b4682"/>
+  <ellipse cx="52" cy="54.9" rx="1.8" ry="0.8" fill="#8f97c4"/>
+</svg>

@@ -1,7 +1,8 @@
 // Bake the placeholder 2.5D art set (P1). Usage:
 //   node tools/bake/bake.ts                 bake the set into public/art/
 //   node tools/bake/bake.ts --test-spire    512x512 Spire test render into runs/
-//   options: --spp N  --out DIR  --workers N
+//   options: --spp N  --out DIR  --workers N  --materials placeholder|p2|p4
+//            --table ash|felt (board image includes the table, TABLE_BOX)  --only board
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { cpus } from 'node:os';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -37,11 +38,15 @@ async function render(job: Job, nw: number): Promise<Float32Array> {
 // Sprite boxes in screen units (see tracer.ts project()): piece base centre at (0, 0).
 export const PIECE_BOX = { x0: -0.65, y0: 0.95, w: 1.3, h: 1.5 };
 export const BOARD_BOX = { x0: -4.0, y0: 3.05, w: 8.0, h: 6.2 };
+/** Board plus table surface (P4): wider and taller so the grain reaches the page edges. */
+export const TABLE_BOX = { x0: -6.0, y0: 4.25, w: 12.0, h: 8.6 };
 
 async function main() {
   const nw = Number(arg('--workers', String(cpus().length)));
   const spp = Number(arg('--spp', '96'));
-  const materials = arg('--materials', 'placeholder') as 'placeholder' | 'p2';
+  const materials = arg('--materials', 'placeholder') as 'placeholder' | 'p2' | 'p4';
+  const table = arg('--table', '') as '' | 'ash' | 'felt';
+  const only = arg('--only', '');
   const t0 = Date.now();
   if (process.argv.includes('--test-spire')) {
     const job: Job = { scene: 'piece', mode: 'color', piece: 3, side: 1, width: 512, height: 512,
@@ -59,9 +64,10 @@ async function main() {
   const outs: Out[] = [];
   for (const scale of [1, 2]) {
     const ppu = 64 * scale;
-    const b = BOARD_BOX;
+    const b = table ? TABLE_BOX : BOARD_BOX;
     outs.push({ name: `board@${scale}x`, exposure: 1.0, job: { scene: 'board', mode: 'color', piece: 0, side: 1,
-      width: Math.round(b.w * ppu), height: Math.round(b.h * ppu), ppu, x0: b.x0, y0: b.y0, spp, seed: 11, materials } });
+      width: Math.round(b.w * ppu), height: Math.round(b.h * ppu), ppu, x0: b.x0, y0: b.y0, spp, seed: 11, materials, table: table || undefined } });
+    if (only === 'board') continue;
     const p = PIECE_BOX;
     for (const piece of [1, 2, 3]) {
       for (const side of [1, -1] as const) {
@@ -85,7 +91,8 @@ async function main() {
     elevationDeg: (ELEV * 180) / Math.PI,
     unitPx1x: 64,
     pieceBox: PIECE_BOX,
-    boardBox: BOARD_BOX,
+    boardBox: table ? TABLE_BOX : BOARD_BOX,
+    table: table || null,
     spp,
     materials,
     files,
