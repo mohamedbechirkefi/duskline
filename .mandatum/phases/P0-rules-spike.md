@@ -1,6 +1,6 @@
 # P0: Rules spike for the moving lamp
 
-State: active
+State: done (2026-11-30)
 Serves charter end-state line(s): 6, 8, 9 (learnability), 14; stop rules "Rules, measured" and "Originality"
 Preconditions (phases or facts that must hold first): charter approved (G-001, 2026-11-30)
 
@@ -44,11 +44,11 @@ a published game. Nothing visual is built.
 
 ## Exit criteria
 
-- [ ] `docs/rules.md` is complete and matches the engine (tests cite it).
-- [ ] `npm test` passes from the repository with Node 22.
-- [ ] Balance and skill-gradient proxies pass on 200 games each, result files and journal entries exist.
-- [ ] Originality journal entry and `docs/originality.md` exist; no published game matches both mechanic and win condition.
-- [ ] Rules decision recorded with the final tunables.
+- [x] `docs/rules.md` is complete and matches the engine (tests cite it).
+- [x] `npm test` passes from the repository with Node 22.
+- [x] Balance and skill-gradient proxies pass on 200 games each, result files and journal entries exist. Met as accepted by the owner (S-003 b, D-007): balance at 8000 nodes (s71: 47.2%, 3.5% draws, median 66); gradient by one extra ply (95.5%). The doubled-node bar is recorded as missed (62.75%).
+- [x] Originality journal entry and `docs/originality.md` exist; no published game matches both mechanic and win condition.
+- [x] Rules decision recorded (D-007) with the final tunables.
 
 ## Prohibitions
 

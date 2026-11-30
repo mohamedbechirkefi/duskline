@@ -58,3 +58,12 @@ take the same id.
 - **Gate and authority:** owner, sheet S-002, answer (a).
 - **Links:** .mandatum/sheets/S-002-rules-stop-rule.md; D-004; D-005; journal 2026-11-30-p0-final-round-mode-proxies.
 - **Outcome (recorded after the runs):** FAIL. Medians 86 and 88 (bar 80); gradient 64.5% and 66.0% (s93 under 65). Engine default stays range 3. Journal 2026-11-30-p0-final-iteration-stone-range4; options b and c to the owner on sheet S-003.
+
+## D-007: Adopt the moving-lamp rules at base 8000 nodes; by-ply gradient accepted in place of doubled-node bar (owner answer to S-003) (2026-11-30)
+
+- **Context:** The last tuning round (D-006) failed. Owner's words: "My answer to S-003: option b. Keep the current rules at the 8000-node base and accept the one-extra-ply gradient (95.5%) in place of the doubled-node bar, which stays recorded as missed at 62.75%. Close P0 and continue into P1 and beyond. Bring me the name, the mark and the design plan when they are ready for my decision."
+- **Decision:** Final P0 rules are the engine defaults at commit 17d7d31: 7x7, 4 Stone / 2 Pillar / 1 Spire, range 4 - height (Stone 3), shadows combine by sum, lamp steps once per round starting W, 120-ply limit with height tiebreak. Base proxy budget 8000 nodes. The skill-gradient proxy is met by one extra ply (depth 3 vs depth 2: 95.5%). The doubled-node bar stays recorded as missed (16000 vs 8000: 62.75% pooled, s72/s73).
+- **Why (alternatives rejected):** (c) drop the lamp: rejected by the owner. More tuning: the owner closed it after D-006.
+- **Consequences:** P0 done. P1 and P3 start. The charter's line-6 ladder bar (adjacent levels at least 65%) is untouched by this decision: P3 must still meet it, and levels can differ by depth, which is where the gradient was measured. Charter amendment A-1 records the acceptance on the stop-rule proxy line.
+- **Gate and authority:** owner, sheet S-003, answer (b).
+- **Links:** .mandatum/sheets/S-003-rules-adopt-or-drop.md; D-004 to D-006; journal 2026-11-30-p0-final-round-mode-proxies, 2026-11-30-p0-proxies-iterations-1-2.

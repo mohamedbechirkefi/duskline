@@ -7,10 +7,10 @@ and the repository must be able to continue. Last updated: 2026-11-30
 
 | Id | Phase | State | Exit criteria met | Doc |
 | --- | --- | --- | --- | --- |
-| P0 | Rules spike: exact moving-lamp rules, engine, self-play proxies, originality search | blocked(owner answer to S-003: last tuning round failed; adopt or drop) | rules.md matches engine (round, W); tests pass; originality checked; balance passes at 8000 and depth 3; doubled-budget gradient fails at 8000 (62.75%); no base passes all; S-002 (a) round with Stone range 4 failed (medians 86/88, gradient 64.5/66.0) | phases/P0-rules-spike.md |
-| P1 | 2.5D art pipeline spike: baked lighting, canvas compositor, phone profile | planned (held by P0 stop rule) | none | phases/P1-art-pipeline-spike.md |
+| P0 | Rules spike: exact moving-lamp rules, engine, self-play proxies, originality search | done (2026-11-30) | all five; gradient met by one extra ply (95.5%) as accepted by the owner (S-003 b, D-007); doubled-node bar recorded as missed (62.75%) | phases/P0-rules-spike.md |
+| P1 | 2.5D art pipeline spike: baked lighting, canvas compositor, phone profile | active | none | phases/P1-art-pipeline-spike.md |
 | P2 | Identity and design plan | planned | none | |
-| P3 | Engine and AI to release quality | planned | none | |
+| P3 | Engine and AI to release quality | planned (unblocked by P0; after P1/P2) | none | |
 | P4 | Game client | planned | none | |
 | P5 | Tutorial and rules reference | planned | none | |
 | P6 | Landing site | planned | none | |
@@ -26,6 +26,7 @@ A phase is `done` only when every exit criterion in its doc holds and was checke
 | --- | --- | --- | --- | --- |
 | G-001 | OWNER | Approve the charter | approved (2026-11-30) on condition of revision; revised and marked approved the same day | "G-001: I approve the charter on condition that you revise it to exactly these answers first. Record my words, revise it, mark it approved, and start building." Answers: "1. Scope: medium, not large. One ruleset, chosen now, no three prototypes. Render the table in premium 2.5D (baked lighting, real depth, physical motion), not real-time 3D, so there is no phone GPU spike. Keep the AI with difficulty levels, the tutorial and the scroll-story landing site, at the same polish bar. 2. Rules: build on the moving lamp (a light travels around the board one step each turn, pieces cast shadows away from it, enemy pieces left in your shadow are captured). Check it is original before you commit to it, and make it deep enough to replay. 3. Commits: keep kefimohamedbechir@gmail.com, the same as my other public repositories. LICENSE copyright: Mohamed Bechir Kefi. 4. No hexagons, so the game is clearly distinct from Hivzz. 5. Tutorial test: I will run the timed tutorial myself. Record that it is the weaker test." Also: "The name, the mark and the design plan, the look-and-feel verdict, and every step of publishing stay with me." |
 | G-002 | OWNER | Write .mandatum/config.json: add RIGHTS=ask, freeze .mandatum/REQUEST.md, release branch main, release identity name mohamedbechirkefi (email after Q1) | done by the owner (2026-11-30); config checked and matches | "G-002: I applied the config.json settings myself (RIGHTS=ask, .mandatum/REQUEST.md frozen, release branch main, release identity mohamedbechirkefi with kefimohamedbechir@gmail.com)." |
+| G-003 | OWNER | Charter amendment A-1: record S-003 (b) acceptance (by-ply gradient 95.5% in place of doubled-node bar, missed at 62.75%) under Amendments; text in D-007 | pending (2026-11-30) | |
 
 A gated phase is parked, not the session. Record the owner's answer in their own words.
 
@@ -42,10 +43,12 @@ per round (option a), so both players move under the same lamp. Close P0 and go 
   the 4000 budget, with the change fixed in writing before any run and only aimed at
   shortening games. If it passes on two runs, close P0 and continue into P1. If it does
   not, stop and bring me options b and c again." Done (D-006): Stone range 4 failed.
-- Q7 (blocking P0 and, under the stop rule, everything after it), sheet
-  `.mandatum/sheets/S-003-rules-adopt-or-drop.md`: (b, recommended) adopt the current
-  rules at base 8000 and accept the by-ply gradient; (c) drop the moving lamp. Data in
-  journal `2026-11-30-p0-final-iteration-stone-range4`.
+- Q7 / S-003 answered 2026-11-30: "My answer to S-003: option b. Keep the current rules at
+  the 8000-node base and accept the one-extra-ply gradient (95.5%) in place of the
+  doubled-node bar, which stays recorded as missed at 62.75%. Close P0 and continue into P1
+  and beyond. Bring me the name, the mark and the design plan when they are ready for my
+  decision." Done (D-007). The charter Amendments line for this is pending as G-003 (the
+  hook stopped the write; the decision itself does not wait on it).
 
 ## Handoff
 

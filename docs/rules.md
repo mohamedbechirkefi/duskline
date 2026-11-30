@@ -77,3 +77,4 @@ are easy to swallow.
 | lamp cadence | once per round, before Light moves | owner, sheet S-001 answer (a), 2026-11-30 |
 | lamp start | W | P0 iteration 2 |
 | move limit | 120 plies, height tiebreak | draft |
+| proxy base budget | 8000 nodes; gradient measured by one extra ply | owner, sheet S-003 answer (b), 2026-11-30 |
