@@ -34,6 +34,17 @@
     </div>
     <p class="mono hint">Keys: arrows, Enter, Esc, U undo, N new game</p>
   </aside>
+  <section class="learn" id="learn" hidden aria-labelledby="learn-title">
+    <div class="learn-head"><h2 id="learn-title"></h2><span class="mono" id="learn-step"></span></div>
+    <div id="learn-lines" aria-live="polite"></div>
+    <p class="learn-hint" id="learn-hint" aria-live="assertive"></p>
+    <div class="learn-row">
+      <span class="mono" id="learn-timer" aria-label="Time">0:00</span>
+      <button id="learn-exit">Exit</button>
+      <button id="learn-skip">Skip</button>
+      <button id="learn-next" class="primary">Next</button>
+    </div>
+  </section>
   <p class="sr-only" id="live" aria-live="polite"></p>
 </main>
 
@@ -56,7 +67,7 @@
       <label><input type="radio" name="side" value="1" checked> Light <span class="mono">moves first</span></label>
       <label><input type="radio" name="side" value="-1"> Dusk</label>
     </fieldset>
-    <div class="row"><button value="cancel" formnovalidate>Cancel</button><button value="start" class="primary">Start</button></div>
+    <div class="row"><button value="learn" class="learn-link">Learn to play</button><button value="cancel" formnovalidate>Cancel</button><button value="start" class="primary">Start</button></div>
   </form>
 </dialog>
 
@@ -74,6 +85,7 @@
     <h2 id="menu-title">Menu</h2>
     <div class="col">
       <button value="new" class="primary">New game</button>
+      <button value="learn">Learn to play</button>
       <button value="rules">How to play</button>
       <button value="close">Back to the game</button>
     </div>
@@ -86,9 +98,9 @@
     <p><b>The lamp moves, you move, and anything of theirs inside your shadow is gone.</b></p>
     <p>Each round the lamp steps one place clockwise around the board. Then Light moves, then Dusk.</p>
     <p>Move one piece in a straight line, in any of eight directions, onto an empty square. Stones go up to 3 squares, Pillars 2, the Spire 1. You cannot jump.</p>
-    <p>Every piece throws a shadow away from the lamp, as long as the piece is tall: a Stone darkens 1 square, a Pillar 2, a Spire 3, deepest next to the piece. Where your shadows overlap, they add up.</p>
+    <p>Every piece casts a shadow away from the lamp: a Stone 1 square long, a Pillar 2, the Spire 3, deepest next to the piece. Where your shadows overlap, they add up.</p>
     <p>After your move, any enemy piece standing in your shadow at least as deep as it is tall is captured.</p>
-    <p>Capture the enemy Spire to win. A player who cannot move loses. After 120 moves, the greater total height left wins.</p>
+    <p>Capture the enemy Spire to win. A player who cannot move loses. After 120 turns in all (60 each), the greater total height left wins.</p>
     <div class="row"><button value="close" class="primary">Play</button></div>
   </form>
 </dialog>

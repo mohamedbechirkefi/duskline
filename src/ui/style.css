@@ -72,6 +72,26 @@ button:disabled { opacity: 0.4; cursor: default; transform: none; }
   .hint { margin: 0; }
 }
 
+/* tutorial card (P5): over the top strip on the phone, in the side column on desktop */
+.learn { grid-row: 1; grid-column: 1; align-self: start; position: relative; z-index: 1; margin: 8px 12px 0; background: var(--ink); border-radius: 20px; padding: 14px 16px 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+.learn[hidden] { display: none; }
+.learn-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.learn h2 { font: 600 22px/1.1 var(--display); margin: 0 0 6px; }
+#learn-lines p { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+.learn-hint { margin: 0 0 6px; color: var(--persimmon); font-size: 15px; }
+.learn-hint:empty { display: none; }
+.learn-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.learn-row #learn-timer { margin-right: auto; }
+.learn-row button[hidden] { display: none; }
+.learn-row button { white-space: nowrap; padding: 0 14px; }
+.learn.done #learn-timer { visibility: hidden; } /* the time is in the card's text */
+body.learning #strip-top, body.learning #strip-bottom, body.learning #undo-btn { visibility: hidden; }
+.learn-link { margin-right: auto; }
+@media (min-width: 900px) {
+  .learn { grid-column: 2; grid-row: 1; align-self: center; margin: 0 24px 0 4px; }
+  body.learning .side { display: none; }
+}
+
 /* sheets */
 dialog { border: none; padding: 0; background: transparent; color: var(--moon); max-width: min(440px, calc(100vw - 24px)); width: 100%; }
 dialog::backdrop { background: rgba(10, 12, 28, 0.66); }

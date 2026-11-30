@@ -30,6 +30,10 @@ const STATION_VEC: ReadonlyArray<readonly [number, number]> = [
   [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1],
 ];
 const DIRS: ReadonlyArray<readonly [number, number]> = STATION_VEC;
+/** The eight directions a piece may move in (rules 3). */
+export const DIRECTIONS = DIRS;
+/** Number of cells a piece of height h darkens (rules 4). */
+export const shadowLength = (h: number) => h;
 
 /** Shadow direction for a lamp station: directly away from the lamp (rules 4). */
 export function shadowDir(station: number): readonly [number, number] {
@@ -125,7 +129,8 @@ export function shadowMap(s: State, side: Side, station: number, out?: Int8Array
     if (h <= 0) continue;
     let x = c % n;
     let y = (c / n) | 0;
-    for (let k = 1; k <= h; k++) {
+    const len = shadowLength(h);
+    for (let k = 1; k <= len; k++) {
       x += dx;
       y += dy;
       if (x < 0 || y < 0 || x >= n || y >= n) break;

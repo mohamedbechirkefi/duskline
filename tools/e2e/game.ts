@@ -5,6 +5,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from 'playwrig
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
+import { STEPS, actionsOf } from '../../src/ui/tutorial-steps.ts';
 
 const ROOT = resolve('dist/site');
 if (!existsSync(join(ROOT, 'play/index.html'))) throw new Error('build the site first: npm run build:site');
@@ -78,6 +79,9 @@ async function keyboardGame(browser: Browser) {
   await pick('Start');
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  // the dialog's close event (which focuses the board) is queued after the dialog closes:
+  // give it up to 2 s, then fail if the board still has no focus (flaky under load, P5 journal)
+  await page.waitForFunction(() => document.activeElement?.id === 'board', null, { timeout: 2000 }).catch(() => {});
   const focused = await page.evaluate(() => document.activeElement?.id);
   if (focused !== 'board') throw new Error(`board not focused after start: ${focused}`);
   const r = rng(10);
@@ -215,7 +219,66 @@ async function storage(browser: Browser) {
   await ctx.close();
 }
 
-const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage };
+// ---------- P5: the tutorial by touch (390) and by keyboard (1440); charter line 9, invariant 1 ----------
+async function tutorialRun(browser: Browser, how: 'touch' | 'keyboard') {
+  const opts = how === 'touch'
+    ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true }
+    : { viewport: { width: 1440, height: 900 } };
+  const { ctx, page } = await open(browser, opts);
+  await page.goto(URL_PLAY + '?learn');
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true && (window as any).__duskline.learn() !== null);
+  const L = () => page.evaluate(() => (window as any).__duskline.learn());
+  const tapCell = async (c: number) => {
+    if (how === 'touch') { const [x, y] = await page.evaluate((cc) => (window as any).__duskline.cellCenter(cc), c); await page.touchscreen.tap(x, y); }
+    else { await page.focus('#board'); await keyTo(page, c); await page.keyboard.press('Enter'); }
+  };
+  const pressNext = async () => {
+    if (how === 'touch') { const b = (await page.locator('#learn-next').boundingBox())!; await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); }
+    else { await page.focus('#learn-next'); await page.keyboard.press('Enter'); }
+  };
+  let actions = 0;
+  const problems: string[] = [];
+  for (let i = 0; i < STEPS.length; i++) {
+    const step = STEPS[i];
+    await page.waitForFunction((k) => { const l = (window as any).__duskline.learn(); return l && l.i === k && !(window as any).__duskline.state().busy; }, i);
+    const l = await L();
+    if (l.title !== step.title || JSON.stringify(l.lines) !== JSON.stringify(step.lines)) problems.push(`step ${step.id}: card text differs from the script`);
+    if (step.kind === 'check' && l.skip) problems.push('Skip offered on the check');
+    if (step.action === 'next') { await pressNext(); actions++; continue; }
+    const legal: number[] = await page.evaluate(() => (window as any).__duskline.legal());
+    if (step.kind === 'check') {
+      // off the scripted path: one wrong move, which must be refused with the board unchanged
+      const right = (step.complete as [number, number][]).map(([f, t]) => (f << 8) | t);
+      const board0: number[] = (await S(page)).board;
+      // a plausible wrong move: a Pillar move that is not the answer
+      const wrong = legal.find((x) => !right.includes(x) && board0[x >> 8] === 2) ?? legal.find((x) => !right.includes(x))!;
+      const before = board0.join();
+      const refusedBefore = l.refused;
+      await tapCell(wrong >> 8); await tapCell(wrong & 255);
+      const after = await S(page);
+      const l2 = await L();
+      if (after.board.join() !== before || l2.refused !== refusedBefore + 1) problems.push('wrong move in the check was not refused');
+    }
+    const m = step.complete === 'any' ? legal[0] : (step.complete[0][0] << 8) | step.complete[0][1];
+    await tapCell(m >> 8); actions++;
+    const shown: number[] = await page.evaluate(() => (window as any).__duskline.targets());
+    const want = legal.filter((x) => x >> 8 === m >> 8).map((x) => x & 255);
+    if (shown.slice().sort().join() !== want.slice().sort().join()) problems.push(`step ${step.id}: highlighted targets differ from legalMoves`);
+    await tapCell(m & 255); actions++;
+  }
+  await page.waitForFunction(() => (window as any).__duskline.learn()?.done === true);
+  const done = await L();
+  if (actions !== actionsOf(STEPS)) problems.push(`inputs on the scripted path ${actions}, script counts ${actionsOf(STEPS)}`);
+  await pressNext(); // "Play a game": leaves the tutorial and opens the new-game sheet
+  await page.waitForSelector('#newgame[open]');
+  const left = await page.evaluate(() => (window as any).__duskline.learn() === null);
+  if (!left) problems.push('did not leave the tutorial');
+  results.push({ name: `P5 tutorial by ${how}`, pass: problems.length === 0, detail: problems.length ? problems.join('; ') : `${STEPS.length} steps, ${actions} inputs (script ${actionsOf(STEPS)}), wrong check move refused, targets from the engine, ${done.seconds.toFixed(1)} s by the tutorial timer` });
+  await ctx.close();
+}
+async function tutorial(browser: Browser) { await tutorialRun(browser, 'touch'); await tutorialRun(browser, 'keyboard'); }
+
+const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial };
 const browser = await chromium.launch({ channel: 'chrome', headless });
 for (const [name, fn] of Object.entries(tests)) {
   if (only && !only.includes(name)) continue;

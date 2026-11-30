@@ -7,6 +7,7 @@ import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { DEFAULT_RULES, applyMove, legalMoves, newGame, result } from '../../src/engine/game.ts';
 import { LEVELS, chooseMove, mulberry32 } from '../../src/engine/ai.ts';
+import { STEPS } from '../../src/ui/tutorial-steps.ts';
 
 const ROOT = resolve('dist/site');
 if (!existsSync(join(ROOT, 'play/index.html'))) throw new Error('build the site first: npm run build:site');
@@ -82,6 +83,47 @@ for (const size of sizes) {
     await ctx.close();
   }
 }
+// P5 task 5: every tutorial step, the check's hint after a wrong move, and the success card
+for (const size of sizes) {
+  const ctx = await browser.newContext(size);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => { throw e; });
+  await page.goto(URL_PLAY + '?learn');
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true && (window as any).__duskline.learn() !== null);
+  await page.evaluate(() => document.fonts.ready);
+  const shot = async (name: string) => {
+    await page.waitForFunction(() => !(window as any).__duskline.view().busy, null, { timeout: 10000 });
+    await page.waitForTimeout(400);
+    const file = `${OUT}/tutorial-${name}-${size.name}.png`;
+    await page.screenshot({ path: file }); written.push(file);
+  };
+  const tap = (cells: number[]) => page.evaluate((cs) => {
+    const d = (window as any).__duskline; const c = document.getElementById('board')!;
+    for (const cell of cs) { const [x, y] = d.cellCenter(cell); c.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: y, bubbles: true })); }
+  }, cells);
+  for (let i = 0; i < STEPS.length; i++) {
+    const step = STEPS[i];
+    await page.waitForFunction((k) => (window as any).__duskline.learn()?.i === k && !(window as any).__duskline.state().busy, i);
+    await shot(`${i + 1}-${step.id}`);
+    if (step.action === 'next') { await page.click('#learn-next'); continue; }
+    const legal: number[] = await page.evaluate(() => (window as any).__duskline.legal());
+    const m = step.complete === 'any' ? legal[0] : (step.complete[0][0] << 8) | step.complete[0][1];
+    if (step.kind === 'check') {
+      const right = (step.complete as [number, number][]).map(([f, t]) => (f << 8) | t);
+      const board: number[] = await page.evaluate(() => (window as any).__duskline.state().board);
+      const wrong = legal.find((x) => !right.includes(x) && board[x >> 8] === 2)!;
+      await tap([wrong >> 8, wrong & 255]);
+      await shot(`${i + 1}-${step.id}-hint`);
+    }
+    await tap([m >> 8]);
+    await shot(`${i + 1}-${step.id}-picked`);
+    await tap([m & 255]);
+  }
+  await page.waitForFunction(() => (window as any).__duskline.learn()?.done === true);
+  await shot('done');
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 console.log(`mid-game seed ${ms}, ${mid.length} plies; end game seed ${es}, ${end.length} plies`);

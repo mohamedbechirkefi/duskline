@@ -8,6 +8,7 @@ import { LEVELS } from '../engine/ai.ts';
 import { BoardView, type Manifest } from './board.ts';
 import * as sound from './sound.ts';
 import type { SearchReply, SearchRequest } from './ai-worker.ts';
+import { DONE_LINES, STEPS } from './tutorial-steps.ts';
 
 // ---------- persisted settings and game (the only two localStorage keys, charter line 3) ----------
 const K_SETTINGS = 'duskline.settings';
@@ -27,6 +28,9 @@ let thinking = false;
 let busy = false;
 let searchId = 0;
 let ended = false;
+// tutorial mode (P5): the step shown, its timer, and refused moves (test hook)
+let learn: { i: number; t0: number; t1: number; timer: number; done: boolean; refused: number } | null = null;
+let shownTargets: number[] = [];
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>('board');
@@ -39,7 +43,7 @@ const worker = new Worker(new URL('./ai-worker.ts', import.meta.url), { type: 'm
 const NAMES = ['', 'Stone', 'Pillar', 'Spire'];
 const sideName = (s: Side) => (s === 1 ? 'Light' : 'Dusk');
 const cellName = (c: number) => 'abcdefg'[c % 7] + (Math.floor(c / 7) + 1);
-const isAiTurn = () => settings.mode === 'ai' && state.side !== settings.human && !ended;
+const isAiTurn = () => !learn && settings.mode === 'ai' && state.side !== settings.human && !ended;
 
 // ---------- art ----------
 async function loadArt(): Promise<{ m: Manifest; img: Record<string, HTMLImageElement> }> {
@@ -92,6 +96,7 @@ function renderChrome() {
 
 function marks() {
   const targets = selected >= 0 ? legalMoves(state).filter((m) => moveFrom(m) === selected).map(moveTo) : [];
+  shownTargets = targets;
   const lastM = moves.length ? moves[moves.length - 1] : -1;
   view.setMarks({ selected, targets, focus: document.activeElement === canvas ? focus : -1, last: lastM >= 0 ? [moveFrom(lastM), moveTo(lastM)] : [] });
 }
@@ -100,6 +105,7 @@ function announce(text: string) { $('live').textContent = text; }
 
 // ---------- game flow ----------
 function persist() {
+  if (learn) return; // the tutorial never overwrites the saved game
   save(K_SETTINGS, settings);
   save(K_GAME, { mode: settings.mode, level: settings.level, human: settings.human, moves, seed } satisfies Saved);
 }
@@ -149,6 +155,7 @@ async function play(m: number) {
   if (caps.length) sound.playCapture();
   if (state.side === 1) sound.playLamp(); // a new round: the lamp steps
   busy = false;
+  if (learn) { learnAfterMove(); return; }
   afterMove(false);
 }
 
@@ -183,7 +190,7 @@ worker.onmessage = (e: MessageEvent<SearchReply>) => {
 
 /** Number of moves to take back, or -1 if undo is not possible now. */
 function undoTarget(): number {
-  if (!moves.length) return -1;
+  if (learn || !moves.length) return -1;
   if (settings.mode === 'local') return 1;
   // against the AI: back to the human's last turn
   let n = 0;
@@ -222,7 +229,10 @@ function tapCell(c: number) {
   }
   if (selected >= 0) {
     const m = makeMove(selected, c);
-    if (legalMoves(state).includes(m)) { void play(m); return; }
+    if (legalMoves(state).includes(m)) {
+      if (learn && !learnAllows(m)) { learnRefuse(); return; }
+      void play(m); return;
+    }
   }
   selected = -1; marks();
 }
@@ -280,6 +290,7 @@ function openNewGame() {
 dNew.addEventListener('change', syncNewGameForm);
 dNew.addEventListener('close', () => {
   sound.unlock();
+  if (dNew.returnValue === 'learn') { startLearn(); return; }
   if (dNew.returnValue !== 'start') { canvas.focus(); return; }
   const f = dNew.querySelector('form')!;
   settings.mode = (f.elements.namedItem('mode') as RadioNodeList).value as Settings['mode'];
@@ -325,6 +336,7 @@ dEnd.addEventListener('close', () => {
 $('menu-btn').addEventListener('click', () => dMenu.showModal());
 dMenu.addEventListener('close', () => {
   if (dMenu.returnValue === 'new') openNewGame();
+  else if (dMenu.returnValue === 'learn') startLearn();
   else if (dMenu.returnValue === 'rules') dRules.showModal();
   else canvas.focus();
 });
@@ -337,14 +349,114 @@ $('sound-btn').addEventListener('click', () => {
   persist(); renderChrome();
 });
 
+// ---------- tutorial (P5): steps from tutorial-steps.ts, legality from the engine ----------
+const fmt = (ms: number) => { const t = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+function learnTick() { if (learn) $('learn-timer').textContent = fmt((learn.done ? learn.t1 : performance.now()) - learn.t0); }
+function setLines(lines: string[]) {
+  const box = $('learn-lines');
+  box.replaceChildren(...lines.map((l) => { const p = document.createElement('p'); p.textContent = l; return p; }));
+}
+function startLearn() {
+  if (learn) clearInterval(learn.timer);
+  for (const d of [dNew, dEnd, dMenu, dRules]) if (d.open) d.close();
+  searchId++; thinking = false;
+  learn = { i: 0, t0: performance.now(), t1: 0, timer: window.setInterval(learnTick, 250), done: false, refused: 0 };
+  document.body.classList.add('learning');
+  $('learn').hidden = false;
+  $('learn').classList.remove('done');
+  showStep();
+}
+function showStep() {
+  if (!learn) return;
+  const st = STEPS[learn.i];
+  state = st.position(); moves = []; selected = -1; ended = false; busy = false;
+  // the lamp step shows the lamp where it stands; Next makes it step
+  const lamp = st.kind === 'lamp' ? state.lamp : lampAt(state, 0);
+  view.setState(state, lamp); view.placeLamp(lamp);
+  $('learn-title').textContent = st.title;
+  $('learn-step').textContent = `${learn.i + 1} of ${STEPS.length}`;
+  setLines(st.lines);
+  $('learn-hint').textContent = '';
+  $('learn-next').textContent = 'Next';
+  $('learn-next').hidden = st.action !== 'next';
+  $('learn-skip').hidden = st.kind === 'check'; // the check must be passed (charter line 9)
+  $('learn-exit').hidden = false;
+  focus = firstOwnCell();
+  renderChrome(); marks(); layout(); learnTick();
+  if (st.action === 'next') $('learn-next').focus(); else canvas.focus();
+  announce(`${st.title}. ${st.lines.join(' ')}`);
+}
+function learnAllows(m: number): boolean {
+  if (!learn || learn.done) return false;
+  const st = STEPS[learn.i];
+  return st.action === 'move' && (st.complete === 'any' || st.complete.some(([f, t]) => makeMove(f, t) === m));
+}
+function learnRefuse() {
+  if (!learn) return;
+  const st = STEPS[learn.i];
+  learn.refused++;
+  selected = -1; marks();
+  const hint = st.action === 'next' ? 'Press Next to watch the lamp step.' : st.hint ?? 'Not that one: look where your shadow will fall.';
+  $('learn-hint').textContent = hint;
+  announce(hint);
+  layout();
+}
+function learnAdvance(delay: number) {
+  if (!learn) return;
+  busy = true;
+  const at = learn;
+  setTimeout(() => {
+    if (learn !== at) return;
+    busy = false;
+    learn.i++;
+    if (learn.i < STEPS.length) showStep(); else learnFinish();
+  }, reduced() ? 0 : delay);
+}
+function learnAfterMove() { renderChrome(); marks(); learnAdvance(900); }
+function learnFinish() {
+  if (!learn) return;
+  learn.done = true; learn.t1 = performance.now(); clearInterval(learn.timer); learnTick();
+  $('learn').classList.add('done');
+  $('learn-title').textContent = 'Well played';
+  $('learn-step').textContent = '';
+  setLines([...DONE_LINES, `Your time: ${fmt(learn.t1 - learn.t0)}.`]);
+  $('learn-hint').textContent = '';
+  $('learn-next').textContent = 'Play a game'; $('learn-next').hidden = false;
+  $('learn-skip').hidden = true;
+  layout(); $('learn-next').focus();
+  announce(`Well played. Your time: ${fmt(learn.t1 - learn.t0)}.`);
+}
+function exitLearn() {
+  if (!learn) return;
+  clearInterval(learn.timer);
+  learn = null;
+  document.body.classList.remove('learning');
+  $('learn').hidden = true;
+  const saved = load<Saved>(K_GAME);
+  startGame(saved && Array.isArray(saved.moves) ? saved : undefined);
+  layout(); canvas.focus();
+}
+$('learn-next').addEventListener('click', () => {
+  if (!learn || busy) return;
+  sound.unlock();
+  if (learn.done) { exitLearn(); openNewGame(); return; }
+  const st = STEPS[learn.i];
+  if (st.action !== 'next') return;
+  view.setState(state, lampAt(state, 0)); // the lamp steps
+  sound.playLamp();
+  learnAdvance(700);
+});
+$('learn-skip').addEventListener('click', () => { if (learn && !learn.done && STEPS[learn.i].kind !== 'check' && !busy) learnAdvance(0); });
+$('learn-exit').addEventListener('click', () => exitLearn());
+
 // ---------- layout ----------
 function layout() {
   const r = stage.getBoundingClientRect();
   // desktop: the table runs under the side column, the board centres in the space left of it
   const wide = innerWidth >= 900;
   // phone: the table runs behind the player strips; the board centres between them
-  const top = wide ? 0 : $('strip-top').getBoundingClientRect().height;
-  const bottom = wide ? 0 : $('strip-bottom').getBoundingClientRect().height;
+  const top = wide ? 0 : learn ? $('learn').getBoundingClientRect().height + 8 : $('strip-top').getBoundingClientRect().height;
+  const bottom = wide || learn ? 0 : $('strip-bottom').getBoundingClientRect().height;
   view.layout(r.width, r.height, top, bottom, wide ? 300 : 0);
 }
 
@@ -356,6 +468,8 @@ interface Api {
   legal: () => number[];
   view: () => BoardView;
   play: (m: number) => Promise<void>;
+  targets: () => number[];
+  learn: () => null | { i: number; id: string; done: boolean; title: string; lines: string[]; skip: boolean; next: boolean; refused: number; seconds: number };
 }
 const api: Api = {
   ready: false, lastSearchPosted: 0, lastSearchReply: 0,
@@ -364,6 +478,13 @@ const api: Api = {
   legal: () => legalMoves(state).slice(),
   view: () => view,
   play: (m) => play(m),
+  targets: () => shownTargets.slice(),
+  learn: () => learn && {
+    i: learn.i, id: learn.done ? 'done' : STEPS[learn.i].id, done: learn.done, title: $('learn-title').textContent ?? '',
+    lines: Array.from($('learn-lines').querySelectorAll('p')).map((p) => p.textContent ?? ''),
+    skip: !$('learn-skip').hidden, next: !$('learn-next').hidden, refused: learn.refused,
+    seconds: ((learn.done ? learn.t1 : performance.now()) - learn.t0) / 1000,
+  },
 };
 (window as unknown as { __duskline: Api }).__duskline = api;
 
@@ -379,8 +500,9 @@ async function init() {
     startGame(saved);
   } else {
     startGame();
-    openNewGame();
+    if (!new URLSearchParams(location.search).has('learn')) openNewGame();
   }
+  if (new URLSearchParams(location.search).has('learn')) startLearn();
   api.ready = true;
 }
 void init();

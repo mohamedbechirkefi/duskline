@@ -66,6 +66,12 @@ The whole game in three sentences: the lamp moves, you move, anything of theirs 
 your shadow is gone. Tall pieces throw long shadows but walk slowly; short pieces run but
 are easy to swallow.
 
+Shipped tutorial (P5, `src/ui/tutorial-steps.ts`, opened from "Learn to play" or `/play/?learn`):
+five steps on the real board: the lamp (where it starts and how it steps), a first move, a
+shadow capture (lamp S), shadows adding up to take a Pillar (lamp W), and the check: find
+the one move that takes the Spire (lamp N). The check cannot be skipped; a wrong move is
+refused with a hint. Scripted time by the charter's formula: 66.6 s (journal p5-tutorial-timing).
+
 ## 8. Tunables and their current values
 
 | Tunable | Value | Set by |
