@@ -45,3 +45,25 @@ Line 13 holds at f4c92cf: 46 files from the final build, with a defect table tha
 ## Follow-ups
 
 S-008: phone empty space and the 32 px mark.
+
+## Round 3 (build b015f26, after the owner's S-008 answers)
+
+Retaken with `node tools/e2e/screens.ts` on the b015f26 build: `runs/p7-screens-log-3.txt`, ending in "SCREENS DONE 46".
+Compared pixel by pixel with round 2, counting only the area below the header: every 1440 file and every landing file is unchanged (0.00%, except tutorial-3-capture-picked-1440 at 0.14% and tutorial-5-check-picked-1440 at 0.10%, the pick ring's breath). The phone game and tutorial files changed by 0.9 to 16.7%. That is the intended change.
+
+Empty night on the phone, measured as rows between the header and the controls whose mean colour is within 6 levels of #141a33 (script in the session scratchpad, rule as stated):
+
+| File | Round 2 | Round 3 trial at 0.75/1.0 | Round 3 final |
+| --- | --- | --- | --- |
+| game-opening-390 | 254 px | 155 px | 101 px |
+| game-midgame-390 | 365 px | 192 px | 133 px |
+| game-end-390 | 23 px | n/a | 55 px (more of the dimmed backdrop now reads as night; the Light strip now shows above the sheet) |
+
+| # | File(s) | Pass | Defect | Status |
+| --- | --- | --- | --- | --- |
+| 9 | game-*-390, tutorial-*-390 | 1, 2 | P4 defect 6: empty space above and below the phone board | Fixed (owner S-008 A2): the table's wood continues to the stage edges, darkening away from the board, and the strips sit against the board's fit box. A first try that only moved the strips just moved the empty bands outside them, and the top strip's backing cut a hard edge through the glow. Rejected; both fixed in the final version |
+| 10 | every file, header | 1, 2 | P4 defect 7: header mark unreadable at 32 px | Fixed (owner S-008 A2): both headers use the crisp mark (favicon.svg) |
+| 13 | game-*-1440 (side column) | 2 | The keys hint wraps between "U" and "undo" | Open, minor. Already present in round 2 (the 1440 files are unchanged). Not fixed, because the owner asked for one re-measure; a non-breaking space would mean another full round |
+| 14 | all other files | 1, 2 | none seen | none |
+
+Line 13 holds at b015f26.

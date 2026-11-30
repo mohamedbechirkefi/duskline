@@ -14,8 +14,8 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P4 | Game client | done (2026-11-30) | all four: lines 7, 10, 11 (game) pass (tools/e2e/game.ts); 12c median 8.3 ms, p95 9.9 ms, shadows 0 mismatches (runs/p4-frames-final-headed.json); game screenshots and journal; owner chose mark and table (D-012) | phases/P4-game-client.md |
 | P5 | Tutorial and rules reference | done (2026-11-30) | criteria 1-4 pass (scripted 66.6 s; tutorial e2e touch and keyboard; rules sheet; screenshots journaled); 5: no human run, owner recorded an automated check instead (G-007): line 9's two-minute bar NOT verified on a person, open for a newcomer test after release | phases/P5-tutorial.md |
 | P6 | Landing site | done (2026-11-30) | all measurable criteria: beats tests 5 pass; landing e2e (beats, live lamp, shadows 0, links, line 3) and line 11 landing pass; Lighthouse mobile 91/100/100, 100/100/100 ×2; 229 KiB total; screenshots and journal p6-landing. Look and feel goes to P7 | phases/P6-landing.md |
-| P7 | Quality pass and owner verdict | active (owner verdict yes; fixes and round 3, D-018) | final build f4c92cf: 12a 100/100/100 on all six runs; 12b landing 233,939 B, play 240,360 B; 12c 8.3/9.8 ms, shadows 0; line 3 and full e2e (12 results) pass; line 13: 46 screenshots + journal p7-screenshots; line 14 final; site refuter: 15 findings, 12 fixed, 1 open minor, 1 on G-009, 1 on S-008; line 15 waits on the owner | phases/P7-quality-pass.md |
-| P8 | Release | planned | none | |
+| P7 | Quality pass and owner verdict | done (2026-11-30) | all; line 15 owner yes with both visual points fixed (D-018); round 3 on b015f26: 12a runs 7-9 pass (landing perf 93, 100, 100; rest 100), 12b 233,245 / 239,763 B, 12c 8.3/9.8 ms shadows 0, e2e PASS, 46 screenshots; G-009 applied (dist 420 KB); open minor: desktop keys hint wraps at "U undo" | phases/P7-quality-pass.md |
+| P8 | Release | active | none | phases/P8-release.md |
 
 States: `planned`, `active`, `gated(<GATE>)`, `blocked(<reason>)`, `done`.
 A phase is `done` only when every exit criterion in its doc holds and was checked.

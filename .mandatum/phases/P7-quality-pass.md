@@ -1,6 +1,6 @@
 # P7: Quality pass and owner verdict
 
-State: active (owner: verdict yes, fix two visual points and G-009, re-measure once; D-018)
+State: done (2026-11-30): owner verdict yes (S-008, D-018); round 3 on b015f26
 Serves charter end-state line(s): 3, 12 (a, b, c), 13, 14, 15
 Preconditions (phases or facts that must hold first): P4 done, P6 done, P5 done (line 9 on a
 person NOT verified, owner G-007). P3 is blocked on line 8 only (S-007). Its outcome changes
@@ -104,7 +104,7 @@ owner has the screenshots and the open defects in front of them for the line-15 
 - [x] Line 13: full screenshot set retaken from the final build (runs/p7-screens-log-2.txt), journal p7-screenshots covers every file
 - [x] Line 14: originality.md final, five games, first of nothing (claims grep read by hand)
 - [x] Refuter findings each fixed or listed open with a reason (journal p7-quality, round 2 table)
-- [ ] Line 15: the owner's written verdict (expect to loop)
+- [x] Line 15: the owner's written verdict: "S-008 A1: yes, the look and feel meets the bar. Ship it." with both visual points fixed (D-018). Round 3 on b015f26: Lighthouse runs 7-9 pass (landing 93/100/100 perf), 233,245 / 239,763 B, frames 8.3/9.8 ms, e2e PASS, 46 screenshots (runs/p7-screens-log-3.txt)
 
 ## Prohibitions
 

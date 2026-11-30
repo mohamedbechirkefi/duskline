@@ -1,6 +1,7 @@
 // End-to-end tests of the game page (P4): charter lines 3 (game page), 7, 10, 11 (game half),
 // and save/restore. Runs against the built site (npm run build:site) in installed Chrome.
-// Usage: node tools/e2e/game.ts [--only keyboard,touch,longtasks,reduced,storage] [--headless]
+// Usage: node tools/e2e/game.ts [--only keyboard,touch,longtasks,reduced,storage,smoke] [--headless]
+//        [--base https://host/path/]   (P8, line 2: run against a deployed site, no local server)
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -9,8 +10,10 @@ import { STEPS, actionsOf } from '../../src/ui/tutorial-steps.ts';
 import { BEATS } from '../../src/site/beats.ts';
 import { shadowMap } from '../../src/engine/game.ts';
 
+const ARGV = process.argv.slice(2);
+const BASE = ARGV.includes('--base') ? new URL(ARGV[ARGV.indexOf('--base') + 1]) : null;
 const ROOT = resolve('dist/site');
-if (!existsSync(join(ROOT, 'play/index.html'))) throw new Error('build the site first: npm run build:site');
+if (!BASE && !existsSync(join(ROOT, 'play/index.html'))) throw new Error('build the site first: npm run build:site');
 const TYPES: Record<string, string> = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp',
   '.jpg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain',
@@ -22,12 +25,13 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' });
   res.end(readFileSync(p));
 });
-await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
-const ORIGIN = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
-const URL_PLAY = `${ORIGIN}/play/`;
-const URL_HOME = `${ORIGIN}/`;
+if (!BASE) await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+const ORIGIN = BASE ? BASE.origin : `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+const HOME_PATH = BASE ? BASE.pathname.replace(/\/?$/, '/') : '/';
+const URL_PLAY = `${ORIGIN}${HOME_PATH}play/`;
+const URL_HOME = `${ORIGIN}${HOME_PATH}`;
 
-const argv = process.argv.slice(2);
+const argv = ARGV;
 const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1].split(',') : null;
 const headless = argv.includes('--headless');
 const results: { name: string; pass: boolean; detail: string }[] = [];
@@ -395,14 +399,39 @@ async function p7Review(browser: Browser) {
   results.push({ name: 'P7 review: tutorial then new game; share PNG; ?rules focus', pass: problems.length === 0, detail: problems.length ? problems.join('; ') : 'tutorial ends on Start, AI moves, game saved; share gives one image/png with the link; rules alone, then new-game sheet focused' });
 }
 
-const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial, landing, landingReduced, p7: p7Review };
+
+// ---------- P8, line 2: one-move smoke test (also run against the live URLs with --base) ----------
+async function smoke(browser: Browser) {
+  const { ctx, page } = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true });
+  const landing = await page.goto(URL_HOME);
+  await page.waitForFunction(() => (window as any).__landing?.ready === true);
+  const playLink = await page.getAttribute('a[href="play/"]', 'href');
+  await page.goto(URL_PLAY);
+  await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  await page.tap('#newgame label:has(input[value="local"])');
+  await page.tap('#newgame button[value="start"]');
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  await settle(page);
+  const m = await chooseScripted(page, rng(7));
+  for (const c of [m >> 8, m & 255]) {
+    const [x, y] = await page.evaluate((cc) => (window as any).__duskline.cellCenter(cc), c);
+    await page.touchscreen.tap(x, y);
+  }
+  await settle(page);
+  const s = await S(page);
+  const pass = landing?.status() === 200 && playLink === 'play/' && s.moves.length >= 1 && s.moves[0] === m;
+  results.push({ name: 'smoke: landing loads, game loads, one move played', pass, detail: `${URL_HOME} status ${landing?.status()}, play link ${playLink}, moves ${s.moves.join(',')}` });
+  await ctx.close();
+}
+
+const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial, landing, landingReduced, p7: p7Review, smoke };
 const browser = await chromium.launch({ channel: 'chrome', headless });
 for (const [name, fn] of Object.entries(tests)) {
   if (only && !only.includes(name)) continue;
   try { await fn(browser); } catch (e) { results.push({ name, pass: false, detail: String(e) }); }
 }
 await browser.close();
-server.close();
+if (!BASE) server.close();
 results.push({ name: 'line 3 no request to another origin', pass: foreign.length === 0, detail: foreign.length ? foreign.slice(0, 5).join(' ') : 'none' });
 for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${r.name}: ${r.detail}`);
 const ok = results.every((r) => r.pass);
