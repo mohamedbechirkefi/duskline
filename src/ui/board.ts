@@ -118,7 +118,7 @@ export class BoardView {
   cellCenter(cell: number): [number, number] { return this.scr(wx(cell), 0, wz(cell)); }
   get cellSize() { return this.unit; }
 
-  layout(w: number, h: number, topPad = 0, bottomPad = 0, rightPad = 0) {
+  layout(w: number, h: number, topPad = 0, bottomPad = 0, rightPad = 0, leftPad = 0) {
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.cssW = w; this.cssH = h;
     this.canvas.width = Math.round(w * this.dpr); this.canvas.height = Math.round(h * this.dpr);
@@ -127,8 +127,8 @@ export class BoardView {
     // the phone and ran into the side column on desktop)
     const b = BOARD_ONLY;
     const availH = h - topPad - bottomPad;
-    this.unit = Math.min((w - rightPad - 8) / (2 * FIT.half), availH / (FIT.bottom - FIT.top));
-    this.cx = (w - rightPad) / 2 - (b.x0 + b.w / 2) * this.unit;
+    this.unit = Math.min((w - rightPad - leftPad - 8) / (2 * FIT.half), availH / (FIT.bottom - FIT.top));
+    this.cx = leftPad + (w - rightPad - leftPad) / 2 - (b.x0 + b.w / 2) * this.unit;
     this.cy = topPad + availH / 2 - ((FIT.top + FIT.bottom) / 2) * this.unit;
     this.table = null; this.shadowLayer = null; this.shadowKey = '';
     this.invalidate();

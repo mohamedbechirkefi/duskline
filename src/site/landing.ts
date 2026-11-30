@@ -106,7 +106,9 @@ function onScroll() {
 
 function layout() {
   const r = stage.getBoundingClientRect();
-  view.layout(r.width, r.height, 8, 8, innerWidth >= 900 ? 32 : 0); // keep the lamp off the window edge
+  // keep the lamp off the window edge, and clear of the canvas's 160 px left fade (landing.css), so the
+  // lamp at SW, W and NW is not dimmed (P7 review finding 7)
+  view.layout(r.width, r.height, 8, 8, innerWidth >= 900 ? 32 : 0, innerWidth >= 900 ? 160 : 0);
   placeNight();
 }
 

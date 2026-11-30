@@ -18,8 +18,10 @@ function check(text: string, rules: Rules, dirs: number, len: (h: number) => num
   if (sh && [1, 2, 3].some((h, i) => Number(sh[i + 1]) !== len(h))) out.push('shadow lengths differ');
   const d = need(/in any of (\w+) directions/, 'directions');
   if (d && WORDS[d[1]] !== dirs) out.push('directions differ');
-  const lim = need(/After (\d+) turns in all \((\d+) each\)/, 'move limit');
+  const lim = need(/After (\d+) moves in all \((\d+) each\)/, 'move limit');
   if (lim && (Number(lim[1]) !== rules.plyLimit || Number(lim[2]) * 2 !== rules.plyLimit)) out.push('move limit differs');
+  need(/one less on each square after/, 'shadow fall-off');
+  need(/equal totals draw/, 'draw at the move limit');
   if (/they add up/.test(text) !== (rules.combine === 'sum')) out.push('shadow combination differs');
   if (/Each round the lamp steps/.test(text) !== (rules.lampStep === 'round')) out.push('lamp cadence differs');
   return out;

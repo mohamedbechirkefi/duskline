@@ -349,7 +349,53 @@ async function landingReduced(browser: Browser) {
   results.push({ name: 'line 11 reduced motion (landing)', pass, detail: `reduced: ${r.frames} frames, lamp ${r.lamps} values, piece in flight ${r.pieces - 1} values, parallax ${r.par}, transform ${r.tf}; control (motion on): lamp ${c.lamps} values, piece ${c.pieces - 1}` });
 }
 
-const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial, landing, landingReduced };
+// ---------- P7 review findings 1, 2 and 11 ----------
+async function p7Review(browser: Browser) {
+  const problems: string[] = [];
+  // 1: a new game started from inside the tutorial ends the tutorial; the AI then plays and the game is saved
+  {
+    const { ctx, page } = await open(browser);
+    await page.goto(URL_PLAY + '?learn');
+    await page.waitForFunction(() => (window as any).__duskline?.ready === true && (window as any).__duskline.learn());
+    await page.locator('#board').focus();
+    await page.keyboard.press('n');
+    await page.waitForSelector('#newgame[open]');
+    await page.check('#newgame input[name=mode][value=ai]');
+    await page.check('#newgame input[name=level][value=Candle]');
+    await page.check('#newgame input[name=side][value="-1"]'); // the AI is Light and moves first
+    await page.click('#newgame button[value=start]');
+    await page.waitForFunction(() => (window as any).__duskline.state().ply >= 1, null, { timeout: 30000 }).catch(() => problems.push('AI did not move after a new game from the tutorial'));
+    const st = await page.evaluate(() => ({ learn: (window as any).__duskline.learn(), cls: document.body.classList.contains('learning'), saved: localStorage.getItem('duskline.game') }));
+    if (st.learn) problems.push('tutorial still running');
+    if (st.cls) problems.push('body.learning still set');
+    if (!st.saved || JSON.parse(st.saved).mode !== 'ai') problems.push('new game not saved');
+    // 2: the share action hands over a PNG of the board made in the browser
+    await page.evaluate(() => {
+      (navigator as any).canShare = () => true;
+      (navigator as any).share = async (d: any) => { (window as any).__shared = { n: d.files?.length ?? 0, type: d.files?.[0]?.type, size: d.files?.[0]?.size ?? 0, text: d.text }; };
+      document.getElementById('share-btn')!.click();
+    });
+    const shared = await page.waitForFunction(() => (window as any).__shared, null, { timeout: 10000 }).then((h) => h.jsonValue()).catch(() => null) as any;
+    if (!shared || shared.n !== 1 || shared.type !== 'image/png' || shared.size < 10000 || !/\/$/.test(String(shared.text).split(' ').pop()!)) problems.push(`share: ${JSON.stringify(shared)}`);
+    await ctx.close();
+  }
+  // 11: ?rules opens only the rules; closing them opens the new-game sheet with focus inside it
+  {
+    const { ctx, page } = await open(browser);
+    await page.goto(URL_PLAY + '?rules');
+    await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+    const open1 = await page.evaluate(() => [...document.querySelectorAll('dialog[open]')].map((d) => d.id).join());
+    if (open1 !== 'rules') problems.push(`?rules opened: ${open1}`);
+    await page.click('#rules button[value=close]');
+    await page.waitForSelector('#newgame[open]');
+    const inside = await page.evaluate(() => document.getElementById('newgame')!.contains(document.activeElement));
+    if (!inside) problems.push('focus not inside the new-game sheet after the rules');
+    await ctx.close();
+  }
+  results.push({ name: 'P7 review: tutorial then new game; share PNG; ?rules focus', pass: problems.length === 0, detail: problems.length ? problems.join('; ') : 'tutorial ends on Start, AI moves, game saved; share gives one image/png with the link; rules alone, then new-game sheet focused' });
+}
+
+const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial, landing, landingReduced, p7: p7Review };
 const browser = await chromium.launch({ channel: 'chrome', headless });
 for (const [name, fn] of Object.entries(tests)) {
   if (only && !only.includes(name)) continue;

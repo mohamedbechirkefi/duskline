@@ -15,11 +15,11 @@
   <button class="icon-btn" id="menu-btn" aria-haspopup="dialog" aria-controls="menu">Menu</button>
 </header>
 <main class="game">
-  <section class="strip" id="strip-top" aria-label="Opponent"></section>
+  <section class="strip" id="strip-top" aria-label="Top player"></section>
   <div class="stage" id="stage">
     <canvas id="board" tabindex="0" role="application" aria-roledescription="game board" aria-label="Board. Arrow keys move the focus, Enter picks a piece and moves it, Escape cancels, U undoes."></canvas>
   </div>
-  <section class="strip" id="strip-bottom" aria-label="You"></section>
+  <section class="strip" id="strip-bottom" aria-label="Bottom player"></section>
   <nav class="controls" aria-label="Game controls">
     <button id="undo-btn">Undo</button>
     <span class="mono" id="lamp-label" aria-live="off"></span>
@@ -98,9 +98,9 @@
     <p><b>The lamp moves, you move, and anything of theirs inside your shadow is gone.</b></p>
     <p>Each round the lamp steps one place clockwise around the board. Then Light moves, then Dusk.</p>
     <p>Move one piece in a straight line, in any of eight directions, onto an empty square. Stones go up to 3 squares, Pillars 2, the Spire 1. You cannot jump.</p>
-    <p>Every piece casts a shadow away from the lamp: a Stone 1 square long, a Pillar 2, the Spire 3, deepest next to the piece. Where your shadows overlap, they add up.</p>
+    <p>Every piece casts a shadow away from the lamp: a Stone 1 square long, a Pillar 2, the Spire 3. A shadow is deepest next to the piece and one less on each square after: the Spire's is 3, then 2, then 1 deep. Where your shadows overlap, they add up.</p>
     <p>After your move, any enemy piece standing in your shadow at least as deep as it is tall is captured.</p>
-    <p>Capture the enemy Spire to win. A player who cannot move loses. After 120 turns in all (60 each), the greater total height left wins.</p>
+    <p>Capture the enemy Spire to win. A player who cannot move loses. After 120 moves in all (60 each), the greater total height left wins; equal totals draw.</p>
     <div class="row"><button value="close" class="primary">Play</button></div>
   </form>
 </dialog>

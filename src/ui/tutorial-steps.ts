@@ -49,7 +49,7 @@ export const STEPS: Step[] = [
   {
     id: 'move', kind: 'move', title: 'Move',
     lines: [
-      'Tap one of your pieces, then a lit square. Pieces move in a straight line in any direction.',
+      'Tap one of your pieces, then a marked square. Pieces move in a straight line in any direction.',
       'A Stone goes up to 3 squares, a Pillar 2, the Spire 1.',
     ],
     position: opening, action: 'move', complete: 'any',
@@ -57,7 +57,7 @@ export const STEPS: Step[] = [
   {
     id: 'capture', kind: 'capture', title: 'Shadows capture',
     lines: [
-      'Every piece casts a shadow away from the lamp: a Stone 1 square, a Pillar 2, the Spire 3.',
+      'Every piece casts a shadow away from the lamp: a Stone 1 square, a Pillar 2, the Spire 3. It is deepest next to the piece, one less on each square after.',
       'The lamp is at S. Move your Pillar so their Stone ends in your shadow.',
     ],
     position: () => setPosition([[0, 0, 3], [3, 2, 2], [6, 6, -3], [3, 5, -1]], S),

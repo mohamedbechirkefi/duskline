@@ -64,13 +64,15 @@ function renderChrome() {
     return { turn, html: `<span class="who"><span class="dot ${side === 1 ? 'light' : 'dusk'}"></span>${playerLabel(side)}</span><span class="mono">${pieceCount(side)} pieces</span>${extra}` };
   };
   const t = strip(top), b = strip(bottom);
+  $('strip-top').setAttribute('aria-label', playerLabel(top)); $('strip-bottom').setAttribute('aria-label', playerLabel(bottom));
   $('strip-top').innerHTML = t.html; $('strip-top').classList.toggle('turn', t.turn);
   $('strip-bottom').innerHTML = b.html; $('strip-bottom').classList.toggle('turn', b.turn);
   $('side-players').innerHTML = [top, bottom].map((s) => {
     const turn = state.side === s && !ended;
     return `<div class="p${turn ? ' turn' : ''}"><span class="dot ${s === 1 ? 'light' : 'dusk'}"></span>${playerLabel(s)}${turn && thinking ? ' <span class="thinking"></span>' : ''}<span class="mono">${pieceCount(s)}</span></div>`;
   }).join('');
-  const lamp = STATIONS[lampAt(state, 0)];
+  // the tutorial's lamp step shows the lamp where it stands until Next (P7 review finding 8)
+  const lamp = STATIONS[learn && !learn.done && STEPS[learn.i].kind === 'lamp' ? state.lamp : lampAt(state, 0)];
   $('lamp-label').textContent = `lamp ${lamp} · move ${state.ply + 1}`;
   $('side-status').textContent = ended ? `game over · ${state.ply} moves` : `lamp ${lamp} · move ${state.ply + 1} of ${DEFAULT_RULES.plyLimit}`;
   const canUndo = undoTarget() >= 0 && !busy;
@@ -282,7 +284,8 @@ dNew.addEventListener('close', () => {
   settings.mode = (f.elements.namedItem('mode') as RadioNodeList).value as Settings['mode'];
   settings.level = (f.elements.namedItem('level') as RadioNodeList).value;
   settings.human = Number((f.elements.namedItem('side') as RadioNodeList).value) as Side;
-  startGame();
+  leaveLearn(); // a new game started from inside the tutorial ends the tutorial (P7 review finding 1)
+  startGame(); layout();
   canvas.focus();
 });
 function showEnd(winner: Side | 0, reason: string) {
@@ -308,11 +311,24 @@ function shareText(): string {
 $('share-btn').addEventListener('click', async (e) => {
   e.preventDefault();
   const text = shareText();
+  // Charter scope: a link and an image of the final board, made in the browser (no server).
+  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
+  const file = blob ? new File([blob], 'duskline.png', { type: 'image/png' }) : null;
   try {
+    if (file && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
     if (navigator.share) { await navigator.share({ text }); return; }
     await navigator.clipboard.writeText(text);
-    $('share-note').textContent = 'copied to the clipboard';
-  } catch { $('share-note').textContent = text; }
+    $('share-note').textContent = file ? 'link copied; board image saved' : 'copied to the clipboard';
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') return; // the player closed the share sheet
+    $('share-note').textContent = text;
+  }
+  if (file) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
 });
 dEnd.addEventListener('close', () => {
   if (dEnd.returnValue === 'rematch') startGame();
@@ -326,7 +342,8 @@ dMenu.addEventListener('close', () => {
   else if (dMenu.returnValue === 'rules') dRules.showModal();
   else canvas.focus();
 });
-dRules.addEventListener('close', () => canvas.focus());
+let newAfterRules = false;
+dRules.addEventListener('close', () => { if (newAfterRules) { newAfterRules = false; openNewGame(); } else canvas.focus(); });
 for (const id of ['undo-btn', 'undo-btn-2']) $(id).addEventListener('click', () => undo());
 $('new-btn-2').addEventListener('click', () => openNewGame());
 $('sound-btn').addEventListener('click', () => {
@@ -370,7 +387,7 @@ function showStep() {
   focus = firstOwnCell();
   renderChrome(); marks(); layout(); learnTick();
   if (st.action === 'next') $('learn-next').focus(); else canvas.focus();
-  announce(`${st.title}. ${st.lines.join(' ')}`);
+  // #learn-lines is a live region: no second announcement (P7 review finding 13)
 }
 function learnAllows(m: number): boolean {
   if (!learn || learn.done) return false;
@@ -383,8 +400,7 @@ function learnRefuse() {
   learn.refused++;
   selected = -1; marks();
   const hint = st.action === 'next' ? 'Press Next to watch the lamp step.' : st.hint ?? 'Not that one: look where your shadow will fall.';
-  $('learn-hint').textContent = hint;
-  announce(hint);
+  $('learn-hint').textContent = hint; // #learn-hint is a live region
   layout();
 }
 function learnAdvance(delay: number) {
@@ -410,14 +426,18 @@ function learnFinish() {
   $('learn-next').textContent = 'Play a game'; $('learn-next').hidden = false;
   $('learn-skip').hidden = true;
   layout(); $('learn-next').focus();
-  announce(`Well played. Your time: ${fmt(learn.t1 - learn.t0)}.`);
 }
-function exitLearn() {
+function leaveLearn() {
   if (!learn) return;
   clearInterval(learn.timer);
   learn = null;
+  busy = false;
   document.body.classList.remove('learning');
   $('learn').hidden = true;
+}
+function exitLearn() {
+  if (!learn) return;
+  leaveLearn();
   const saved = load<Saved>(K_GAME);
   startGame(saved && Array.isArray(saved.moves) ? saved : undefined);
   layout(); canvas.focus();
@@ -486,7 +506,9 @@ async function init() {
     startGame(saved);
   } else {
     startGame();
-    if (!new URLSearchParams(location.search).has('learn')) openNewGame();
+    const q = new URLSearchParams(location.search);
+    if (q.has('rules') && !q.has('learn')) newAfterRules = true; // P7 review finding 11: one dialog at a time
+    else if (!q.has('learn')) openNewGame();
   }
   if (new URLSearchParams(location.search).has('learn')) startLearn();
   else if (new URLSearchParams(location.search).has('rules')) dRules.showModal();
