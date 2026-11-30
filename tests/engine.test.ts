@@ -5,7 +5,7 @@ import {
   DEFAULT_RULES, applyMove, key, legalMoves, makeMove, newGame, result, shadowDir,
   shadowMap, undoMove, type State,
 } from '../src/engine/game.ts';
-import { chooseMove, mulberry32 } from '../src/engine/ai.ts';
+import { LEVELS, __hash, chooseMove, mulberry32 } from '../src/engine/ai.ts';
 
 const N = 7;
 const cell = (x: number, y: number) => y * N + x;
@@ -176,7 +176,7 @@ describe('random games (charter 4c)', () => {
 });
 
 describe('AI (charter 4d)', () => {
-  it('every move it picks is legal', () => {
+  it('every move it picks is legal (small budget, many positions)', () => {
     const rand = mulberry32(7);
     for (let g = 0; g < 4; g++) {
       const s = newGame();
@@ -188,6 +188,43 @@ describe('AI (charter 4d)', () => {
       }
     }
   }, 60000);
+  it('three or more named levels', () => {
+    expect(LEVELS.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(LEVELS.map((l) => l.name)).size).toBe(LEVELS.length);
+  });
+  for (const lv of LEVELS) {
+    it(`${lv.name}: every move legal against a random opponent, and the same seed gives the same move`, () => {
+      const rand = mulberry32(17);
+      const s = newGame();
+      while (!result(s).over && s.ply < 16) {
+        const legal = legalMoves(s).slice();
+        if (s.side === 1) {
+          const c = chooseMove(s, lv, mulberry32(s.ply));
+          expect(legal).toContain(c.move);
+          if (s.ply === 4) expect(chooseMove(s, lv, mulberry32(s.ply)).move).toBe(c.move);
+          applyMove(s, c.move);
+        } else applyMove(s, legal[Math.floor(rand() * legal.length)]);
+      }
+    }, 60000);
+  }
+});
+
+describe('AI search: position hash', () => {
+  it('the incremental hash equals the full hash over 200 random games', () => {
+    const rand = mulberry32(11);
+    for (let g = 0; g < 200; g++) {
+      const s = newGame();
+      let [a, b] = __hash.hashOf(s);
+      while (!result(s).over) {
+        const ms = legalMoves(s).slice();
+        const u = applyMove(s, ms[Math.floor(rand() * ms.length)]);
+        const [da, db] = __hash.delta(s, u);
+        a ^= da; b ^= db;
+        const [fa, fb] = __hash.hashOf(s);
+        if (a !== fa || b !== fb) throw new Error(`game ${g} ply ${s.ply}: hash drift`);
+      }
+    }
+  });
 });
 
 describe('charter 5: engine boundary', () => {
