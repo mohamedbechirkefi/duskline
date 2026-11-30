@@ -67,3 +67,12 @@ take the same id.
 - **Consequences:** P0 done. P1 and P3 start. The charter's line-6 ladder bar (adjacent levels at least 65%) is untouched by this decision: P3 must still meet it, and levels can differ by depth, which is where the gradient was measured. Charter amendment A-1 records the acceptance on the stop-rule proxy line.
 - **Gate and authority:** owner, sheet S-003, answer (b).
 - **Links:** .mandatum/sheets/S-003-rules-adopt-or-drop.md; D-004 to D-006; journal 2026-11-30-p0-final-round-mode-proxies, 2026-11-30-p0-proxies-iterations-1-2.
+
+## D-008: P1 baking tool: in-project SDF path tracer (candidate a), not Blender (2026-11-30)
+
+- **Context:** P1 task 1. Candidates: (a) a path tracer written here in TypeScript; (b) Blender Cycles (not installed, a download outside npm, GPL program, needs a RIGHTS answer).
+- **Decision:** (a). `tools/bake/tracer.ts`: SDF ray marching over rounded cylinders, cones and boxes; one soft disc key light, a sky term, one diffuse bounce, GGX specular, a per-sample clamp; per-pixel seeded RNG so output does not depend on worker count. Test render `runs/p1-test-spire.png`: 512x512, 256 samples per pixel, 9.98 s on 10 workers, 91,529 bytes. Contact shadows are baked as ambient occlusion only; the lamp's cast shadow is drawn at runtime.
+- **Why (alternatives rejected):** (b) costs a RIGHTS gate and a large outside download for shapes this simple; (a) renders a soft-lit, bounce-lit piece in seconds with no third-party code. Its limits: no textures, no subsurface, no caustics; materials are albedo plus roughness. If P2's material plan needs more, the tracer is extended or (b) goes to the owner as RIGHTS.
+- **Consequences:** No RIGHTS request for Blender (never asked, not needed). `npm run bake` regenerates the set.
+- **Gate and authority:** none.
+- **Links:** runs/p1-test-spire.png; tools/bake/; phases/P1-art-pipeline-spike.md task 1.

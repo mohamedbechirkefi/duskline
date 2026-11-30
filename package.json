@@ -9,11 +9,18 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "selfplay": "node tools/selfplay.ts"
+    "selfplay": "node tools/selfplay.ts",
+    "bake": "node tools/bake/bake.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "spike:measure": "node tools/spike/measure.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "lighthouse": "13.6.0",
+    "playwright-core": "1.65.1",
     "typescript": "^7.0.2",
+    "vite": "8.3.8",
     "vitest": "^5.1.2"
   }
 }

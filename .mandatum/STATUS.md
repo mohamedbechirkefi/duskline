@@ -8,8 +8,8 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | Id | Phase | State | Exit criteria met | Doc |
 | --- | --- | --- | --- | --- |
 | P0 | Rules spike: exact moving-lamp rules, engine, self-play proxies, originality search | done (2026-11-30) | all five; gradient met by one extra ply (95.5%) as accepted by the owner (S-003 b, D-007); doubled-node bar recorded as missed (62.75%) | phases/P0-rules-spike.md |
-| P1 | 2.5D art pipeline spike: baked lighting, canvas compositor, phone profile | active | none | phases/P1-art-pipeline-spike.md |
-| P2 | Identity and design plan | planned | none | |
+| P1 | 2.5D art pipeline spike: baked lighting, canvas compositor, phone profile | done (2026-11-30) | all five: tracer D-008; bake byte-identical; shadows 0 mismatches at 8 stations; median 8.3 ms, p95 9.8 ms; tests pass | phases/P1-art-pipeline-spike.md |
+| P2 | Identity and design plan | active | none | phases/P2-identity.md |
 | P3 | Engine and AI to release quality | planned (unblocked by P0; after P1/P2) | none | |
 | P4 | Game client | planned | none | |
 | P5 | Tutorial and rules reference | planned | none | |

@@ -1,6 +1,6 @@
 # P1: 2.5D art pipeline spike
 
-State: planned
+State: done (2026-11-30)
 Serves charter end-state line(s): Definitions "Premium 2.5D" and "Phone profile"; 12c (frame time); Constraints (baking tool chosen in P1, build time only, output committed; every asset made in the project or licensed for an MIT repository)
 Preconditions (phases or facts that must hold first): P0 done (piece set fixed: Stone h1, Pillar h2, Spire h3 on a 7x7 square board; lamp at 8 stations)
 
@@ -42,11 +42,11 @@ move, measured on the phone profile. Nothing here is final art or identity (that
 
 ## Exit criteria
 
-- [ ] Baking tool chosen and recorded as a decision; any third-party tool has a RIGHTS answer in the gate ledger.
-- [ ] `npm run bake` reproduces the placeholder set.
-- [ ] Runtime shadows match the engine's shadow map at all 8 stations (script exit 0).
-- [ ] Frame-time measurement on the phone profile meets 12c, or the miss is recorded with the fallback (WebGL sprite renderer, D-003) costed.
-- [ ] `npm test` and `npx tsc --noEmit` pass.
+- [x] Baking tool chosen and recorded as a decision (D-008, in-project tracer); no third-party tool, so no RIGHTS request.
+- [x] `npm run bake` reproduces the placeholder set (20 of 20 images byte-identical across worker counts).
+- [x] Runtime shadows match the engine's shadow map at all 8 stations (`tools/spike/measure.ts` exit 0).
+- [x] Frame-time measurement on the phone profile meets 12c (median 8.3 ms, p95 9.8 ms; journal 2026-11-30-p1-art-pipeline-spike). Lighthouse on the spike page also passes 12a (100 / 97 / 96).
+- [x] `npm test` and `npx tsc --noEmit` pass.
 
 ## Prohibitions
 

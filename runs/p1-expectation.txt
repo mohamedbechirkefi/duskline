@@ -1,0 +1,4 @@
+Written 2026-11-30 before the first run of tools/spike/measure.ts.
+Shadows: all 8 stations match the engine's shadow map cell by cell (dark = alpha >= 40/255 at the cell centre). Pass only with zero mismatches.
+Frames (phone profile, 4x throttle, renderer DPR cap 2, 20 random moves): median frame interval <= 20 ms, p95 <= 33 ms (charter 12c). Expected: median about 16.7 ms (vsync), p95 under 33 ms; draw work per frame under 8 ms.
+Transfer: the 2x set (chosen at DPR 3) about 0.93 MB of PNG, under the 1.5 MB first-load budget of 12b, with no off-origin requests.

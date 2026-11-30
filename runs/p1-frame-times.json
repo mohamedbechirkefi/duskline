@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-30T17:03:45.962Z",
+  "profile": {
+    "viewport": "390x844",
+    "deviceScaleFactor": 3,
+    "cpuThrottling": 4,
+    "browser": "Google Chrome (installed), headed: true",
+    "rendererDprCap": 2
+  },
+  "shadows": {
+    "position": "newGame + 14 random plies, mulberry32(2026)",
+    "darkThresholdAlpha": 40,
+    "results": [
+      {
+        "station": "N",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 95
+      },
+      {
+        "station": "NE",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 93
+      },
+      {
+        "station": "E",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 96
+      },
+      {
+        "station": "SE",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 101
+      },
+      {
+        "station": "S",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 95
+      },
+      {
+        "station": "SW",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 93
+      },
+      {
+        "station": "W",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 103
+      },
+      {
+        "station": "NW",
+        "mismatches": [],
+        "litMaxAlpha": 0,
+        "darkMinAlpha": 100
+      }
+    ],
+    "pass": true
+  },
+  "frames": {
+    "count": 1700,
+    "medianMs": 8.300000000000182,
+    "p95Ms": 9.800000000001091,
+    "maxMs": 10.400000000001455,
+    "drawWorkMedianMs": 0,
+    "drawWorkP95Ms": 0.20000004768371582
+  },
+  "reducedMotion": {
+    "moves": 5,
+    "frames": 5
+  },
+  "transfer": {
+    "firstLoadBytes": 884684,
+    "files": {
+      "/": 430,
+      "/assets/index-DB278X-U.js": 7313,
+      "/art/manifest.json": 3844,
+      "/art/board@2x.png": 765456,
+      "/art/piece-1-light@2x.png": 10086,
+      "/art/piece-1-dusk@2x.png": 9428,
+      "/art/piece-3-light@2x.png": 13980,
+      "/art/piece-3-dusk@2x.png": 12336,
+      "/art/contact-2@2x.png": 10956,
+      "/art/contact-1@2x.png": 12055,
+      "/art/contact-3@2x.png": 10881,
+      "/art/piece-2-light@2x.png": 14574,
+      "/art/piece-2-dusk@2x.png": 13345
+    },
+    "offOriginRequests": []
+  }
+}
