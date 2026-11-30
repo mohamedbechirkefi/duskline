@@ -1,7 +1,7 @@
 # Status: Original browser strategy game
 
 The single source of truth for where the work stands. A session that has only this file
-and the repository must be able to continue. Last updated: 2026-11-30
+and the repository must be able to continue. Last updated: 2026-12-01
 
 ## Phases
 
@@ -15,7 +15,7 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P5 | Tutorial and rules reference | done (2026-11-30) | criteria 1-4 pass (scripted 66.6 s; tutorial e2e touch and keyboard; rules sheet; screenshots journaled); 5: no human run, owner recorded an automated check instead (G-007): line 9's two-minute bar NOT verified on a person, open for a newcomer test after release | phases/P5-tutorial.md |
 | P6 | Landing site | done (2026-11-30) | all measurable criteria: beats tests 5 pass; landing e2e (beats, live lamp, shadows 0, links, line 3) and line 11 landing pass; Lighthouse mobile 91/100/100, 100/100/100 ×2; 229 KiB total; screenshots and journal p6-landing. Look and feel goes to P7 | phases/P6-landing.md |
 | P7 | Quality pass and owner verdict | done (2026-11-30) | all; line 15 owner yes with both visual points fixed (D-018); round 3 on d55965e: 12a runs 7-9 pass (landing perf 93, 100, 100; rest 100), 12b 233,245 / 239,763 B, 12c 8.3/9.8 ms shadows 0, e2e PASS, 46 screenshots; G-009 applied (dist 420 KB); open minor: desktop keys hint wraps at "U undo" | phases/P7-quality-pass.md |
-| P8 | Release | gated(PUBLIC: G-012 to G-014, S-009) | line 4 from a clean clone: pass (62 tests, exit 0, Node 22.21); README claims C-001 to C-011; lines 1 and 2 wait on the owner | phases/P8-release.md |
+| P8 | Release | gated(FREEZE: G-015; PUBLIC: G-016) | line 1: repository public, main pushed, remote head 3db929d = local; line 2: Pages run 46534498542 failed at npm ci (lockfile rejected by npm 10.9.4), site not live; fix verified in a clean clone, waits on G-015/G-016; line 4 from a clean clone: pass with npm 11 only (journal p8-publish) | phases/P8-release.md |
 
 States: `planned`, `active`, `gated(<GATE>)`, `blocked(<reason>)`, `done`.
 A phase is `done` only when every exit criterion in its doc holds and was checked.
@@ -38,6 +38,8 @@ A phase is `done` only when every exit criterion in its doc holds and was checke
 | G-012 | PUBLIC | P8: create the public repository: gh repo create mohamedbechirkefi/duskline --public --description "A strategy game of a moving lamp and the shadows it throws." --source . --remote origin (no push); sheet S-009 | approved (2026-11-30); standing grant S-001, one use | "G-012, G-013, G-014: approved. I added one-time standing grants for exactly these commands ... Run the release check first; it must pass. Then run them in order, each as its own command, and read back the result as your sheet says." (D-019) |
 | G-013 | PUBLIC | P8: switch Pages to GitHub Actions: gh api -X POST repos/mohamedbechirkefi/duskline/pages -f build_type=workflow; sheet S-009 | approved (2026-11-30); standing grant S-002, one use | see G-012 (D-019) |
 | G-014 | PUBLIC | P8: git push origin main:main (all history, after a passing release check and the S-009 A2 answer); sheet S-009 | approved (2026-11-30); standing grant S-003, three uses | see G-012 (D-019) |
+| G-015 | FREEZE | P8: apply the lockfile fix to package-lock.json (adds the two missing optional entries @emnapi/core and @emnapi/runtime 2.0.0-beta.2; 60-line diff at scratchpad/lockfix.diff, verified in a clean clone with npm 10.9.4: ci, 62 tests, typecheck, build:site all exit 0). The hook flagged git apply plus npm ci as able to overwrite the project root, which holds frozen REQUEST.md; the change touches only package-lock.json and node_modules | pending (2026-12-01) | |
+| G-016 | PUBLIC | P8: commit the lockfile fix and push it with git push origin main:main (third and last use of grant S-003) so the Pages workflow can deploy; then read back remote head, the run, and the live smoke test | pending (2026-12-01) | |
 
 A gated phase is parked, not the session. Record the owner's answer in their own words.
 
@@ -89,5 +91,5 @@ per round (option a), so both players move under the same lamp. Close P0 and go 
 
 ## Handoff
 
-2026-11-30: P3 closed (S-007 a, D-017; charter A-2 is G-011). P7 closed: owner verdict yes, both visual points fixed and G-009 applied (D-018); round 3 on d55965e all bars pass (Lighthouse runs 7-9, 233,245/239,763 B, frames 8.3/9.8 ms, e2e PASS, 46 screenshots). P8 prepared: LICENSE, README (claims C-001 to C-011), Pages workflow, e2e --base live mode plus smoke test (full e2e PASS), clean clone npm test PASS. release-check FAILS on owner e-mail x6 and charter line 145 home path, owner's choice. P8 gated on S-009: A1 name, A2 what goes public, G-011 to G-014. Nothing pushed, no remote. Preview servers on 4181 and 4182 stop themselves (timeout). Check `npx vitest run && npx tsc --noEmit && node tools/design/contrast.ts && node tools/quality/landing-graph.ts`: exit 0, last line "LANDING-GRAPH PASS: no search module in the landing graph".
+2026-12-01: P8: S-009 answers recorded (D-019), cited commit IDs remapped to the scrubbed history (3db929d). Release check PASS. G-012 repo created public; G-013 Pages workflow on; G-014 push (use 2 after an HTTP 408 on use 1) put main at 3db929d on origin, matching local. First Pages run failed at npm ci: lockfile written by npm 11 is rejected by npm 10.9.4. Fix (npm 10 regenerated lockfile, +2 optional entries) verified in a clean clone at scratchpad/ci-3db929d, diff at scratchpad/lockfix.diff; applying was blocked by the FREEZE hook. Waiting on G-015 (apply) and G-016 (push, last S-003 use). Uncommitted: records and grants.json use counts. Check `npm test`: exit 0, last line "Duration  13.27s (tests 99%)".
 
