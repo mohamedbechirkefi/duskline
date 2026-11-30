@@ -6,6 +6,8 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { STEPS, actionsOf } from '../../src/ui/tutorial-steps.ts';
+import { BEATS } from '../../src/site/beats.ts';
+import { shadowMap } from '../../src/engine/game.ts';
 
 const ROOT = resolve('dist/site');
 if (!existsSync(join(ROOT, 'play/index.html'))) throw new Error('build the site first: npm run build:site');
@@ -23,6 +25,7 @@ const server = createServer((req, res) => {
 await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
 const ORIGIN = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
 const URL_PLAY = `${ORIGIN}/play/`;
+const URL_HOME = `${ORIGIN}/`;
 
 const argv = process.argv.slice(2);
 const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1].split(',') : null;
@@ -278,7 +281,75 @@ async function tutorialRun(browser: Browser, how: 'touch' | 'keyboard') {
 }
 async function tutorial(browser: Browser) { await tutorialRun(browser, 'touch'); await tutorialRun(browser, 'keyboard'); }
 
-const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial };
+// ---------- P6: the landing page (lines 3 and 11, beats, shadows, links) ----------
+const L = (page: Page) => page.evaluate(() => (window as any).__landing);
+async function toBeat(page: Page, i: number) {
+  await page.evaluate((id) => document.getElementById(`beat-${id}`)!.scrollIntoView({ block: 'start' }), BEATS[i].id);
+  await page.waitForFunction((k) => (window as any).__landing.shown() === k && !(window as any).__landing.running() && !(window as any).__landing.view().busy, i, { timeout: 15000 });
+}
+async function landing(browser: Browser) {
+  const problems: string[] = [];
+  for (const size of [{ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true }, { viewport: { width: 1440, height: 900 } }]) {
+    const { ctx, page } = await open(browser, size);
+    await page.goto(URL_HOME);
+    await page.waitForFunction(() => (window as any).__landing?.ready === true);
+    for (let i = 0; i < BEATS.length; i++) {
+      await toBeat(page, i);
+      await page.waitForTimeout(600); // the lamp's spring settles
+      const got = await page.evaluate(() => { const v = (window as any).__landing.view(); return { board: v.shownBoard(), lamp: v.probe().lamp }; });
+      if (got.board.join() !== Array.from(BEATS[i].state.board).join()) problems.push(`${size.viewport.width}: beat ${BEATS[i].id} board differs`);
+      const st = Math.round(got.lamp) % 8;
+      if (st !== BEATS[i].station || Math.abs(got.lamp - Math.round(got.lamp)) > 0.01) problems.push(`${size.viewport.width}: beat ${BEATS[i].id} lamp ${got.lamp.toFixed(2)}, want ${BEATS[i].station}`);
+      const alpha: number[] = await page.evaluate((k) => (window as any).__landing.view().shadowAlpha(k), st);
+      const a = shadowMap(BEATS[i].state, 1, st), d = shadowMap(BEATS[i].state, -1, st);
+      const mism = alpha.filter((al, c) => (al >= 40) !== (a[c] > 0 || d[c] > 0)).length;
+      if (mism) problems.push(`${size.viewport.width}: beat ${BEATS[i].id} ${mism} shadow mismatches`);
+    }
+    const keys = await page.evaluate(() => Object.keys(localStorage));
+    if (keys.some((k) => k !== 'duskline.game' && k !== 'duskline.settings')) problems.push(`localStorage keys ${keys.join()}`);
+    if ((await ctx.cookies()).length) problems.push('cookies set');
+    // links: Play, Learn to play, How to play
+    await page.click('#beat-play a.btn.primary'); await page.waitForURL(/\/play\/$/); await page.waitForFunction(() => (window as any).__duskline?.ready === true);
+    await page.goto(URL_HOME); await page.waitForFunction(() => (window as any).__landing?.ready === true);
+    await page.click('#beat-night a[href="play/?learn"]'); await page.waitForFunction(() => (window as any).__duskline?.learn?.() != null);
+    await page.goto(URL_HOME); await page.waitForFunction(() => (window as any).__landing?.ready === true);
+    await toBeat(page, BEATS.length - 1);
+    await page.click('#beat-play a[href="play/?rules"]'); await page.waitForSelector('#rules[open]');
+    await ctx.close();
+  }
+  results.push({ name: 'P6 landing: beats, live lamp, shadows, links, storage', pass: problems.length === 0, detail: problems.length ? problems.join('; ') : `${BEATS.length} beats at 390 and 1440 match the engine; shadows 0 mismatches on the live lamp; Play, Learn to play, How to play open; no cookies, storage keys ok` });
+}
+
+// line 11, landing half: beat 1 to beat 3 (the lamp's step, then a piece's move), sampled every frame
+async function landingMotion(browser: Browser, reduce: boolean) {
+  const { ctx, page } = await open(browser, { viewport: { width: 1440, height: 900 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+  await page.goto(URL_HOME);
+  await page.waitForFunction(() => (window as any).__landing?.ready === true);
+  await toBeat(page, 0);
+  await page.evaluate(() => {
+    const w = window as any; w.__samples = [];
+    const tick = () => { const v = w.__landing.view(); const p = v.probe(); w.__samples.push({ lamp: Math.round(p.lamp * 1000) / 1000, piece: p.piece ? p.piece.map((x: number) => Math.round(x)).join(',') : '-', par: p.par.map((x: number) => Math.round(x * 10)).join(','), tf: getComputedStyle(document.getElementById('board')!).transform }); if (!w.__stop) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  await page.waitForFunction(() => (window as any).__samples.length >= 5); // beat 1 is in the record before scrolling
+  await toBeat(page, 1); await page.waitForTimeout(700);
+  await toBeat(page, 2); await page.waitForTimeout(300);
+  const smp: { lamp: number; piece: string; par: string; tf: string }[] = await page.evaluate(() => { (window as any).__stop = true; return (window as any).__samples; });
+  const distinct = (k: 'lamp' | 'piece' | 'par' | 'tf') => new Set(smp.map((x) => String(x[k]))).size;
+  const lamps = distinct('lamp'), pieces = distinct('piece'), par = distinct('par'), tf = distinct('tf');
+  await ctx.close();
+  return { frames: smp.length, lamps, pieces, par, tf };
+}
+async function landingReduced(browser: Browser) {
+  const r = await landingMotion(browser, true);
+  const c = await landingMotion(browser, false);
+  // reduced: lamp at most two values (its two stations), the piece never in flight, parallax and transform fixed
+  // exactly two lamp values: both beats were sampled, and nothing in between
+  const pass = r.lamps === 2 && r.pieces <= 1 && r.par <= 2 && r.tf <= 2 && c.lamps > 2 && c.pieces > 2;
+  results.push({ name: 'line 11 reduced motion (landing)', pass, detail: `reduced: ${r.frames} frames, lamp ${r.lamps} values, piece in flight ${r.pieces - 1} values, parallax ${r.par}, transform ${r.tf}; control (motion on): lamp ${c.lamps} values, piece ${c.pieces - 1}` });
+}
+
+const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial, landing, landingReduced };
 const browser = await chromium.launch({ channel: 'chrome', headless });
 for (const [name, fn] of Object.entries(tests)) {
   if (only && !only.includes(name)) continue;

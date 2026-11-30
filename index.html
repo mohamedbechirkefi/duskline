@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141a33">
+<meta name="description" content="Duskline: a board game of a moving lamp and the shadows it throws. Play a friend on one device or the computer at three levels.">
+<title>duskline · the lamp moves, your shadow takes</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/site/landing.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" aria-label="duskline home"><img src="/mark.svg" alt="" width="36" height="36"><span>duskline</span></a>
+  <a class="btn primary" href="play/">Play</a>
+</header>
+<main class="story">
+  <div class="stage" id="stage" aria-hidden="true">
+    <canvas id="board"></canvas>
+    <div class="night" id="night"></div>
+  </div>
+  <div class="beats" id="beats"></div>
+</main>
+<script type="module" src="./src/site/landing.ts"></script>
+</body>
+</html>

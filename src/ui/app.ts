@@ -5,7 +5,8 @@ import {
   type Side, type State,
 } from '../engine/game.ts';
 import { LEVELS } from '../engine/ai.ts';
-import { BoardView, type Manifest } from './board.ts';
+import { BoardView } from './board.ts';
+import { loadArt } from './art.ts';
 import * as sound from './sound.ts';
 import type { SearchReply, SearchRequest } from './ai-worker.ts';
 import { DONE_LINES, STEPS } from './tutorial-steps.ts';
@@ -46,22 +47,7 @@ const cellName = (c: number) => 'abcdefg'[c % 7] + (Math.floor(c / 7) + 1);
 const isAiTurn = () => !learn && settings.mode === 'ai' && state.side !== settings.human && !ended;
 
 // ---------- art ----------
-async function loadArt(): Promise<{ m: Manifest; img: Record<string, HTMLImageElement> }> {
-  const base = new URL('../art-p4/', document.baseURI).href;
-  const m = (await (await fetch(base + 'manifest.json')).json()) as Manifest;
-  const scale = Math.min(window.devicePixelRatio || 1, 2) > 1.2 || innerWidth > 700 ? 2 : 1;
-  const names = ['board'];
-  for (const p of [1, 2, 3]) names.push(`piece-${p}-light`, `piece-${p}-dusk`, `contact-${p}`);
-  const img: Record<string, HTMLImageElement> = {};
-  await Promise.all(names.map(async (n) => {
-    const im = new Image();
-    const ext = m.ext?.[n] ?? 'png';
-    im.src = `${base}${n}@${scale}x.${ext}`;
-    await im.decode();
-    img[n] = im;
-  }));
-  return { m, img };
-}
+const loadArtHere = () => loadArt(new URL('../art-p4/', document.baseURI).href);
 
 // ---------- rendering of the page around the board ----------
 function pieceCount(side: Side) { let n = 0; for (const v of state.board) if (v * side > 0) n++; return n; }
@@ -489,7 +475,7 @@ const api: Api = {
 (window as unknown as { __duskline: Api }).__duskline = api;
 
 async function init() {
-  const { m, img } = await loadArt();
+  const { m, img } = await loadArtHere();
   view = new BoardView(canvas, m, img, reduced);
   sound.setMuted(!settings.sound);
   layout();
@@ -503,6 +489,7 @@ async function init() {
     if (!new URLSearchParams(location.search).has('learn')) openNewGame();
   }
   if (new URLSearchParams(location.search).has('learn')) startLearn();
+  else if (new URLSearchParams(location.search).has('rules')) dRules.showModal();
   api.ready = true;
 }
 void init();

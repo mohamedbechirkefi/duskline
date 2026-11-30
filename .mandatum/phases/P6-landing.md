@@ -1,6 +1,6 @@
 # P6: Landing site with the scroll-told story
 
-State: planned
+State: done (2026-11-30)
 Serves charter end-state line(s): 11 (landing half), 12a and 12b (landing page), 13 (landing screenshots at four or more scroll positions), 3 (landing page: no foreign request); D-009 push (tactile table, warm lamp) carried to the landing page; design.md storyboard
 Preconditions (phases or facts that must hold first): P2 plan approved (D-009); P4 renderer (`src/ui/board.ts`) and baked art (`public/art-p4`); owner's mark (D-012); the S-005 outcome final (`DEFAULT_RULES.lampStart`), since beats derive their stations from it (beats.ts is rebuilt if it changes). P4 may still be closing its idle-machine measurements; nothing here depends on them.
 Reviewed: refuter, 2026-11-30; nine findings, all fixed in this revision.

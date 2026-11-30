@@ -1,41 +1,5 @@
-@import './fonts.css';
-
-/* Palette and type: docs/design.md (approved, D-009). Persimmon is the only accent. */
-:root {
-  --night: #141a33;
-  --ink: #232b52;
-  --ink-2: #2c3563;
-  --moon: #e8ebf4;
-  --mist: #a3abcb;
-  --persimmon: #ff6b3d;
-  --display: 'Fredoka', ui-rounded, system-ui, sans-serif;
-  --mono: 'Martian Mono', ui-monospace, monospace;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--night); color: var(--moon); }
-body { font: 500 17px/1.45 var(--display); -webkit-font-smoothing: antialiased; overflow: hidden; }
-.mono { font: 400 12.5px/1.4 var(--mono); letter-spacing: 0.04em; color: var(--mist); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-button {
-  font: 600 16px/1 var(--display); color: var(--moon); background: var(--ink);
-  border: 1.5px solid #3a4478; border-radius: 14px; min-height: 44px; padding: 0 18px; cursor: pointer;
-  transition: transform 120ms ease, background-color 120ms ease;
-}
-button:hover { background: var(--ink-2); }
-button:active { transform: translateY(1px) scale(0.98); }
-button.primary { background: var(--persimmon); color: var(--night); border-color: var(--persimmon); }
-button.primary:hover { background: #ff7d55; }
-button:disabled { opacity: 0.4; cursor: default; transform: none; }
-:focus-visible { outline: 3px solid var(--persimmon); outline-offset: 3px; }
-#board:focus-visible { outline: none; } /* the board draws its own focus ring on the focused cell */
-
-/* top bar */
-.bar { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; position: relative; z-index: 2; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--moon); text-decoration: none; font: 600 22px/1 var(--display); letter-spacing: 0.01em; }
-.brand img { border-radius: 8px; }
-.icon-btn { min-width: 44px; }
+@import './base.css';
+body { overflow: hidden; }
 
 /* game layout: phone first */
 .game { position: relative; height: calc(100% - 56px); display: grid; grid-template-rows: auto 1fr auto auto; }

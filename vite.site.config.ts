@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// The site (P4 onward): the game at /play/; the landing page joins in P6.
+// The site: the landing page at / (P6) and the game at /play/ (P4).
 export default defineConfig({
   root: '.',
   publicDir: 'public',
@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     outDir: 'dist/site',
     emptyOutDir: true,
-    rollupOptions: { input: { play: resolve(import.meta.dirname, 'play/index.html') } },
+    rollupOptions: { input: { index: resolve(import.meta.dirname, 'index.html'), play: resolve(import.meta.dirname, 'play/index.html') } },
   },
   worker: { format: 'es' },
 });

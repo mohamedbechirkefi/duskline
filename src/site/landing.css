@@ -1,0 +1,51 @@
+@import '../ui/base.css';
+
+/* Landing page (P6): scroll-told story beside a sticky board. docs/design.md storyboard. */
+html, body { height: auto; } /* base.css caps them at the viewport, which would end the sticky bar's run */
+html { scroll-behavior: auto; }
+.bar { position: sticky; top: 0; z-index: 3; background: var(--night); }
+a.btn {
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  font: 600 16px/1 var(--display); color: var(--moon); background: var(--ink);
+  border: 1.5px solid #3a4478; border-radius: 14px; min-height: 44px; padding: 0 18px;
+}
+a.btn:hover { background: var(--ink-2); }
+a.btn.primary { background: var(--persimmon); color: var(--night); border-color: var(--persimmon); }
+a.btn.primary:hover { background: #ff7d55; }
+
+/* phone first: the board sticks under the bar, the beats scroll beneath it */
+.story { position: relative; }
+.stage { position: sticky; top: 56px; height: 48vh; z-index: 2; background: var(--night); }
+.stage canvas { position: absolute; inset: 0; display: block; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.night {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 700ms ease;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(20, 26, 51, 0) 0, rgba(20, 26, 51, 0) 34px, rgba(20, 26, 51, 0.9) 120px);
+}
+.night.on { opacity: 1; }
+.beats { position: relative; z-index: 1; }
+.beat { min-height: calc(52vh - 56px); padding: 24px 22px 32px; display: flex; flex-direction: column; justify-content: flex-start; scroll-margin-top: calc(56px + 48vh); }
+.beat .num { font: 400 12px/1 var(--mono); letter-spacing: 0.06em; color: var(--mist); margin: 0 0 12px; }
+.beat h2 { font: 600 30px/1.1 var(--display); margin: 0 0 12px; letter-spacing: 0.005em; }
+.beat p { margin: 0 0 12px; font-size: 18px; color: #d5d9e8; max-width: 34ch; }
+.beat.title h1 { font: 600 64px/0.95 var(--display); margin: 0 0 14px; letter-spacing: -0.01em; }
+.beat.title p { font-size: 21px; color: var(--moon); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; }
+.links a { color: var(--mist); font: 400 13px/1.4 var(--mono); letter-spacing: 0.03em; }
+.links a:hover { color: var(--moon); }
+
+@media (min-width: 900px) {
+  .story { display: grid; grid-template-columns: minmax(380px, 520px) 1fr; }
+  .stage { grid-column: 2; grid-row: 1; height: calc(100vh - 56px); }
+  .stage canvas { -webkit-mask-image: linear-gradient(to right, transparent, #000 160px); mask-image: linear-gradient(to right, transparent, #000 160px); }
+  .beats { grid-column: 1; grid-row: 1; }
+  .beat { min-height: calc(100vh - 56px); justify-content: center; padding: 40px 32px 40px 56px; scroll-margin-top: 56px; }
+  .beat h2 { font-size: 40px; }
+  .beat p { font-size: 19px; }
+  .beat.title h1 { font-size: 104px; }
+  .beat.title p { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

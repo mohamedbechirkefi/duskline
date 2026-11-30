@@ -89,6 +89,19 @@ export class BoardView {
     return new Promise((r) => { this.anim = { from, to, value: before[from], p: 0, v: 0, done: r }; this.invalidate(); });
   }
   get busy() { return this.anim !== null; }
+  /** Test hook: the board the view is showing. */
+  shownBoard(): number[] { return Array.from(this.state.board); }
+  /** Lamp centre in CSS px relative to the canvas (the landing page's night beat). */
+  lampScreen(): [number, number] { const [x, z] = lampXZ(this.lamp.pos); return this.scr(x, 0.35, z); }
+  /** Test hook (P6 reduced-motion check): live lamp position, parallax, moving piece position. */
+  probe(): { lamp: number; par: [number, number]; piece: [number, number] | null } {
+    let piece: [number, number] | null = null;
+    if (this.anim) {
+      const [x0, y0] = this.cellCenter(this.anim.from), [x1, y1] = this.cellCenter(this.anim.to);
+      piece = [x0 + (x1 - x0) * this.anim.p, y0 + (y1 - y0) * this.anim.p];
+    }
+    return { lamp: ((this.lamp.pos % 8) + 8) % 8, par: [this.par.x, this.par.y], piece };
+  }
   /** Settled position of the moving piece in CSS px, for the reduced-motion test. */
   pieceScreen(cell: number): [number, number] { return this.scr(wx(cell), 0, wz(cell)); }
 

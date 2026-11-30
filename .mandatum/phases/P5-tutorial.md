@@ -1,6 +1,6 @@
 # P5: Interactive tutorial and rules reference
 
-State: planned
+State: gated(OWNER: timed run)
 Serves charter end-state line(s): 9 (tutorial, scripted timing and the owner's run), 13 (tutorial screenshots), scope line "an interactive tutorial and an in-game rules reference"; invariant 1 (legality from the engine only)
 Preconditions (phases or facts that must hold first): P4 game page with the test hooks (`__duskline`) and e2e harness (tools/e2e/game.ts) passing; rules final (D-007) plus the D-011 outcome (lamp start E, SE or W). The tutorial derives the opening station from `DEFAULT_RULES.lampStart`, so it does not wait on that outcome.
 Reviewed: refuter, 2026-11-30; ten findings, all fixed in this revision.

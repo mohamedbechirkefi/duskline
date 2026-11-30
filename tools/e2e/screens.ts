@@ -27,6 +27,8 @@ const server = createServer((req, res) => {
 });
 await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
 const URL_PLAY = `http://127.0.0.1:${(server.address() as { port: number }).port}/play/`;
+const URL_HOME = URL_PLAY.replace(/play\/$/, '');
+const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : '';
 
 /** A game between two Lantern players from a seed: the first `plies` moves, or to the end. */
 function game(seed: number, plies: number): number[] {
@@ -64,6 +66,29 @@ const shots: Shot[] = [
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const written: string[] = [];
+
+// P6 task 6: the landing page at every beat (charter line 13 asks for at least four positions)
+async function landingShots() {
+  for (const size of sizes) {
+    const ctx = await browser.newContext(size);
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => { throw e; });
+    await page.goto(URL_HOME);
+    await page.waitForFunction(() => (window as any).__landing?.ready === true);
+    await page.evaluate(() => document.fonts.ready);
+    const ids: string[] = await page.evaluate(() => (window as any).__landing.beats.map((b: any) => b.id));
+    for (let i = 0; i < ids.length; i++) {
+      await page.evaluate((id) => document.getElementById(`beat-${id}`)!.scrollIntoView({ block: 'start' }), ids[i]);
+      await page.waitForFunction((k) => (window as any).__landing.shown() === k && !(window as any).__landing.running(), i, { timeout: 15000 }).catch(async (e) => { console.log('stuck at beat', i, await page.evaluate(() => [(window as any).__landing.shown(), (window as any).__landing.target(), (window as any).__landing.running(), (window as any).__landing.view().busy])); throw e; });
+      await page.waitForTimeout(700);
+      const file = `${OUT}/landing-${i + 1}-${ids[i]}-${size.name}.png`;
+      await page.screenshot({ path: file }); written.push(file);
+    }
+    await ctx.close();
+  }
+}
+if (only === 'landing') { await landingShots(); await browser.close(); server.close(); console.log(written.join('\n')); console.log(`SCREENS DONE ${written.length}`); process.exit(0); }
+await landingShots();
 for (const size of sizes) {
   for (const shot of shots) {
     const ctx = await browser.newContext(size);
