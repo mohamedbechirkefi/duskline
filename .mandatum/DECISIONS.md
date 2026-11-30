@@ -130,3 +130,12 @@ take the same id.
 - **Consequences:** None beyond the test's scroll range.
 - **Gate and authority:** none.
 - **Links:** .mandatum/phases/P6-landing.md tasks 1 and 4; src/site/beats.ts.
+
+## D-015: S-006 A1 (swap rule) not executed: it cannot raise the first player's share; back to the owner (S-007) (2026-11-30)
+
+- **Context:** The owner chose S-006 A1 (a), the swap rule, on my recommendation, which said it was "the standard fix for a first- or second-move edge". That was wrong. The measured edge belongs to the second player: Light (first player) wins 41.2% of decisive Beacon games at W, 39.4% pooled over three starts. Under a swap rule Dusk swaps only when Light's opening is better for Light than Dusk's side is for Dusk. If Dusk is ahead, a rational Dusk never swaps and Light stays at 41%; if Dusk swaps, it gives up the better side. Either way the first player's share can only stay the same or fall. The swap rule caps a first-player edge; it cannot correct a second-player edge.
+- **Decision:** The swap rule is not built and the 400-game run is not made. P3 stays blocked on line 8 only. The question goes back to the owner on sheet S-007 with the error stated and corrected options.
+- **Why (alternatives rejected):** Running it as answered was rejected: the expected result is a fail, about two hours spent to show it. A pass is possible only if Beacon misjudged the swap and handed itself the weaker side, which would count as a pass but would say nothing about balance between good players. The owner asked to be told on a fail; telling them before the run costs them nothing and saves the run. If the owner still wants the run, S-007 (c) does it with the swap rate and colour share reported.
+- **Consequences:** No change to the rules, engine, tutorial or landing. Incident logged (wrong reasoning in a recommendation the owner acted on).
+- **Gate and authority:** owner, S-006 A1, answer withheld from execution pending S-007.
+- **Links:** .mandatum/sheets/S-006-balance-after-lamp-start.md; .mandatum/sheets/S-007-balance-swap-rule-cannot-help.md; D-013.

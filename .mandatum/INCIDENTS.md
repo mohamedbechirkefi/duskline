@@ -21,3 +21,10 @@ charter, raise an amendment instead.
 - **What happened:** To confirm that rebaking the committed placeholder set (contact sprites now at 4x samples) kept the shadow check green, I reran `tools/spike/measure.ts` headless. The script wrote to fixed paths, so it replaced `runs/p1-frame-times.json` and `runs/p1-shadows/*.png`, which journal `2026-11-30-p1-art-pipeline-spike` cites, with a headless 60 Hz run (shadows pass, median 16.7 ms, first load 881,533 bytes).
 - **Damage:** working copies only. The committed originals in 52d3213 are intact. A `git restore` was stopped by the DESTRUCTIVE hook and is pending as G-004; the two paths stay modified and are excluded from every commit until the owner answers.
 - **Fix:** `tools/spike/measure.ts` now requires `--label`, writes `runs/spike-<label>.json` and refuses to write over an existing result.
+
+## 2026-11-30: wrong reasoning in a recommendation the owner acted on (S-006 A1)
+
+- **What happened:** Sheet S-006 recommended a swap rule as "the standard fix for a first- or second-move edge". It only fixes a first-player edge; the measured edge is the second player's (Light 41.2%). The owner chose it.
+- **Noticed:** while working out how the AI should decide the swap, before any code or run.
+- **Cost:** one round trip to the owner; no code, no runs.
+- **Rule:** before recommending a rule change for balance, write down in one line which side it moves value toward and check that against the measured sign of the edge.

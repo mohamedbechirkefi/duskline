@@ -75,7 +75,7 @@ key press that changes state: a move is two (select, target), Next is one.
 - [ ] The full `node tools/e2e/game.ts` (after `npm run build:site`) passes, including the new tutorial test and the existing line-10 keyboard and touch games
 - [ ] The rules sheet test passes against `DEFAULT_RULES` and the engine's exports
 - [ ] Tutorial screenshots, retaken newgame and menu screenshots, and their defect journal entry exist
-- [ ] Owner's timed run: 120 s or less on the tutorial timer and a legal game without help (owner's words recorded); recorded as the weaker test
+- [ ] Owner's timed run: 120 s or less on the tutorial timer and a legal game without help (owner's words recorded); recorded as the weaker test. NOT MET on a person: the owner did not run it and recorded an automated check instead (G-007, 2026-11-30); open for a real newcomer test after release
 
 ## Prohibitions
 
