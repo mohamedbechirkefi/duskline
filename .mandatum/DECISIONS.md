@@ -48,3 +48,12 @@ take the same id.
 - **Consequences:** docs/rules.md sections 1, 3 and 8 updated; "turn" in the seed reads as a round. P0 can close once the doubled-budget gradient is measured in round mode (only depth 3 vs 2 had been measured there).
 - **Gate and authority:** owner, sheet S-001, answer (a).
 - **Links:** .mandatum/sheets/S-001-lamp-cadence.md; D-004; tests/engine.test.ts "lamp cadence"; docs/rules.md.
+
+## D-006: P0 final iteration (S-002 a): Stone range 3 to 4 at fixed 4000-node base, fixed before any run (2026-11-30)
+
+- **Context:** Owner answered S-002 with (a): "One last tuning round at the 4000 budget, with the change fixed in writing before any run and only aimed at shortening games. If it passes on two runs, close P0 and continue into P1. If it does not, stop and bring me options b and c again." At 4000 nodes the median is 88 / 86 plies; 54 / 38 games of 200 reach the 120-ply limit; quartiles 68-88-120 and 63-86-109 (runs s78, s79).
+- **Decision:** The single change is Stone range 3 -> 4 (`range: [0, 4, 2, 1]`). Nothing else changes (sum, 7x7, army, Pillar 2, Spire 1, round cadence, start W, 120-ply height tiebreak, noise 0.3). Base fixed at 4000 nodes. Runs, all with this change and new seeds: balance 4000 v 4000 seeds 91 and 92; gradient 8000 v 4000 seeds 93 and 94; 200 games each. Pass means every one of the four runs meets its bars: balance runs Light 42-58% of decisive, draws at most 15%, median 20-80 plies; gradient runs 8000 scores at least 65%. Any miss in any run is a fail: no reruns, no second change, P0 stays open and S-002 b and c go back to the owner.
+- **Why (alternatives rejected):** A lower move limit (100) was rejected: the median sits at 86-88, below 100, so truncating longer games would barely move it, and a limit at or near 80 would meet the bar by definition rather than by shorter play. Stone range 4 attacks the cause (slow, passive approach with short pieces) and is a detail tunable, not the seed. Requiring each run to pass, not pooled, is the stricter reading of "passes on two runs".
+- **Consequences:** On pass: rules.md sections 2 and 8 and the engine default change to range 4 for Stone, P0 closes, P1 starts. On fail: engine default stays range 3, P0 stays blocked, options b and c to the owner.
+- **Gate and authority:** owner, sheet S-002, answer (a).
+- **Links:** .mandatum/sheets/S-002-rules-stop-rule.md; D-004; D-005; journal 2026-11-30-p0-final-round-mode-proxies.
