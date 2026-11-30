@@ -14,7 +14,7 @@ and the repository must be able to continue. Last updated: 2026-11-30
 | P4 | Game client | done (2026-11-30) | all four: lines 7, 10, 11 (game) pass (tools/e2e/game.ts); 12c median 8.3 ms, p95 9.9 ms, shadows 0 mismatches (runs/p4-frames-final-headed.json); game screenshots and journal; owner chose mark and table (D-012) | phases/P4-game-client.md |
 | P5 | Tutorial and rules reference | done (2026-11-30) | criteria 1-4 pass (scripted 66.6 s; tutorial e2e touch and keyboard; rules sheet; screenshots journaled); 5: no human run, owner recorded an automated check instead (G-007): line 9's two-minute bar NOT verified on a person, open for a newcomer test after release | phases/P5-tutorial.md |
 | P6 | Landing site | done (2026-11-30) | all measurable criteria: beats tests 5 pass; landing e2e (beats, live lamp, shadows 0, links, line 3) and line 11 landing pass; Lighthouse mobile 91/100/100, 100/100/100 ×2; 229 KiB total; screenshots and journal p6-landing. Look and feel goes to P7 | phases/P6-landing.md |
-| P7 | Quality pass and owner verdict | planned | none | |
+| P7 | Quality pass and owner verdict | active | protocol fixed (task 1, refuter-reviewed) | phases/P7-quality-pass.md |
 | P8 | Release | planned | none | |
 
 States: `planned`, `active`, `gated(<GATE>)`, `blocked(<reason>)`, `done`.

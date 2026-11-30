@@ -1,6 +1,7 @@
-# Originality (draft, P0)
+# Originality
 
-This game was designed in the project. It claims to be the first of nothing. These are
+Checked against the final rules (`docs/rules.md`, D-007) at P7. Duskline was designed in
+the project. It claims to be the first of nothing. These are
 the closest existing games found (search of 2026-11-30, journal
 `2026-11-30-originality-moving-lamp`), and what this one does differently.
 
