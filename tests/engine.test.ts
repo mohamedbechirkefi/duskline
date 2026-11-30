@@ -1,0 +1,168 @@
+import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  DEFAULT_RULES, applyMove, key, legalMoves, makeMove, newGame, result, shadowDir,
+  shadowMap, undoMove, type State,
+} from '../src/engine/game.ts';
+import { chooseMove, mulberry32 } from '../src/engine/ai.ts';
+
+const N = 7;
+const cell = (x: number, y: number) => y * N + x;
+
+function empty(lampBefore: number, combine: 'max' | 'sum' = 'max'): State {
+  const s = newGame({ ...DEFAULT_RULES, combine });
+  s.board.fill(0);
+  s.lamp = lampBefore;
+  return s;
+}
+
+describe('rules 4: shadow direction', () => {
+  it('points directly away from each of the eight stations', () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map((i) => shadowDir(i).join(','))).toEqual([
+      '0,-1', '-1,-1', '-1,0', '-1,1', '0,1', '1,1', '1,0', '1,-1',
+    ]);
+  });
+});
+
+describe('rules 4: shadow length and height', () => {
+  it('a Spire with the lamp at N darkens three cells south: 3, 2, 1', () => {
+    const s = empty(0);
+    s.board[cell(3, 5)] = 3;
+    const m = shadowMap(s, 1, 0);
+    expect([m[cell(3, 4)], m[cell(3, 3)], m[cell(3, 2)], m[cell(3, 1)]]).toEqual([3, 2, 1, 0]);
+  });
+  it('diagonal: a Pillar with the lamp at NE darkens two cells to the SW', () => {
+    const s = empty(0);
+    s.board[cell(3, 3)] = 2;
+    const m = shadowMap(s, 1, 1);
+    expect([m[cell(2, 2)], m[cell(1, 1)], m[cell(0, 0)]]).toEqual([2, 1, 0]);
+  });
+  it('shadows run off the board', () => {
+    const s = empty(0);
+    s.board[cell(0, 0)] = 3;
+    const m = shadowMap(s, 1, 2); // lamp E, shadow W, off board at once
+    expect(Array.from(m).every((v) => v === 0)).toBe(true);
+  });
+  it('overlap: max takes the taller, sum adds', () => {
+    for (const [combine, want] of [['max', 1], ['sum', 2]] as const) {
+      const s = empty(0, combine);
+      s.board[cell(3, 3)] = 1; // shadow S onto (3,2) depth 1
+      s.board[cell(3, 4)] = 2; // shadow S onto (3,3) depth 2 and (3,2) depth 1
+      expect(shadowMap(s, 1, 0)[cell(3, 2)]).toBe(want);
+    }
+  });
+});
+
+describe('rules 3 and 5: a turn', () => {
+  it('the lamp steps before shadows are cast, and only fully shadowed enemies fall', () => {
+    const s = empty(7); // lamp at NW; Light's turn steps it to N, shadows point S
+    s.board[cell(0, 6)] = 3; // spires kept far away so the game is not over
+    s.board[cell(6, 0)] = -3;
+    s.board[cell(3, 4)] = 2; // Light Pillar will move to (3,3)
+    s.board[cell(3, 2)] = -2; // Dusk Pillar: shadow 2 here, captured
+    s.board[cell(4, 1)] = -1;
+    s.board[cell(3, 1)] = -2; // Dusk Pillar: shadow 1 here, survives
+    const before = key(s);
+    const u = applyMove(s, makeMove(cell(3, 4), cell(3, 3)));
+    expect(s.lamp).toBe(0);
+    expect(s.board[cell(3, 2)]).toBe(0);
+    expect(s.board[cell(3, 1)]).toBe(-2);
+    expect(s.board[cell(4, 1)]).toBe(-1);
+    expect(u.captured).toEqual([cell(3, 2), -2]);
+    expect(s.side).toBe(-1);
+    undoMove(s, u);
+    expect(key(s)).toBe(before);
+  });
+  it('own shadows never capture own pieces', () => {
+    const s = empty(7);
+    s.board[cell(0, 6)] = 3;
+    s.board[cell(6, 0)] = -3;
+    s.board[cell(3, 4)] = 2;
+    s.board[cell(3, 2)] = 1;
+    applyMove(s, makeMove(cell(3, 4), cell(3, 3)));
+    expect(s.board[cell(3, 2)]).toBe(1);
+  });
+});
+
+describe('rules 3: movement', () => {
+  it('perft(1) from the start is 41 (hand count)', () => {
+    expect(legalMoves(newGame()).length).toBe(41);
+  });
+  it('a piece cannot pass through another', () => {
+    const s = empty(0);
+    s.board[cell(0, 0)] = 1;
+    s.board[cell(0, 2)] = -1;
+    const ups = legalMoves(s).filter((m) => (m >> 8) === cell(0, 0) && (m & 255) % N === 0);
+    expect(ups.map((m) => m & 255)).toEqual([cell(0, 1)]);
+  });
+});
+
+describe('rules 6: end of game', () => {
+  it('capturing the Spire wins', () => {
+    const s = empty(7);
+    s.board[cell(0, 6)] = 3;
+    s.board[cell(3, 4)] = 3;
+    s.board[cell(3, 2)] = -3;
+    applyMove(s, makeMove(cell(3, 4), cell(3, 3)));
+    expect(result(s)).toEqual({ over: true, winner: 1, reason: 'spire' });
+  });
+  it('the move limit decides by height', () => {
+    const s = newGame();
+    s.board[cell(0, 6)] = 0; // Dusk lost a Stone
+    s.ply = DEFAULT_RULES.plyLimit;
+    expect(result(s)).toEqual({ over: true, winner: 1, reason: 'limit' });
+  });
+});
+
+describe('random games (charter 4c, spike size)', () => {
+  it('1,000 games: undo restores exactly, height never grows, games end in the limit', () => {
+    const rand = mulberry32(1);
+    for (let g = 0; g < 1000; g++) {
+      const s = newGame({ ...DEFAULT_RULES, combine: g % 2 ? 'sum' : 'max' });
+      let total = 2 * DEFAULT_RULES.homeRow.reduce((a, b) => a + b, 0);
+      while (!result(s).over) {
+        const ms = legalMoves(s).slice();
+        const before = key(s);
+        const m = ms[Math.floor(rand() * ms.length)];
+        const u = applyMove(s, m);
+        const after = key(s);
+        undoMove(s, u);
+        expect(key(s)).toBe(before);
+        applyMove(s, m);
+        expect(key(s)).toBe(after);
+        const now = Array.from(s.board).reduce((a, v) => a + Math.abs(v), 0);
+        expect(now).toBe(total - u.captured.filter((_, i) => i % 2 === 1).reduce((a, v) => a + Math.abs(v), 0));
+        total = now;
+      }
+      expect(s.ply).toBeLessThanOrEqual(DEFAULT_RULES.plyLimit);
+    }
+  }, 60000);
+});
+
+describe('AI (charter 4d)', () => {
+  it('every move it picks is legal', () => {
+    const rand = mulberry32(7);
+    for (let g = 0; g < 4; g++) {
+      const s = newGame();
+      while (!result(s).over && s.ply < 40) {
+        const legal = new Set(legalMoves(s));
+        const c = chooseMove(s, { nodes: 300, noise: 0.5 }, rand);
+        expect(legal.has(c.move)).toBe(true);
+        applyMove(s, c.move);
+      }
+    }
+  }, 60000);
+});
+
+describe('charter 5: engine boundary', () => {
+  it('src/engine imports only from inside src/engine', () => {
+    const dir = join(import.meta.dirname, '..', 'src', 'engine');
+    for (const f of readdirSync(dir)) {
+      const src = readFileSync(join(dir, f), 'utf8');
+      for (const m of src.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
+        expect(m[1].startsWith('./'), `${f} imports ${m[1]}`).toBe(true);
+      }
+    }
+  });
+});
