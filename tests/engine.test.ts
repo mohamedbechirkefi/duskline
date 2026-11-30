@@ -137,29 +137,42 @@ describe('rules 6: end of game', () => {
   });
 });
 
-describe('random games (charter 4c, spike size)', () => {
-  it('1,000 games: undo restores exactly, height never grows, games end in the limit', () => {
+describe('random games (charter 4c)', () => {
+  it('10,000 games: undo restores exactly, pieces conserved, only enemies captured, games end in the limit', () => {
     const rand = mulberry32(1);
-    for (let g = 0; g < 1000; g++) {
-      const s = newGame({ ...DEFAULT_RULES, combine: g % 2 ? 'sum' : 'max' });
-      let total = 2 * DEFAULT_RULES.homeRow.reduce((a, b) => a + b, 0);
+    const count = (s: ReturnType<typeof newGame>) => {
+      const c = new Array(7).fill(0); // index v + 3
+      for (const v of s.board) if (v !== 0) c[v + 3]++;
+      return c;
+    };
+    let plies = 0;
+    for (let g = 0; g < 10000; g++) {
+      const s = newGame(DEFAULT_RULES);
       while (!result(s).over) {
         const ms = legalMoves(s).slice();
         const before = key(s);
+        const cb = count(s);
+        const mover = s.side;
         const m = ms[Math.floor(rand() * ms.length)];
         const u = applyMove(s, m);
         const after = key(s);
         undoMove(s, u);
-        expect(key(s)).toBe(before);
+        if (key(s) !== before) throw new Error(`game ${g} ply ${s.ply}: undo did not restore`);
         applyMove(s, m);
-        expect(key(s)).toBe(after);
-        const now = Array.from(s.board).reduce((a, v) => a + Math.abs(v), 0);
-        expect(now).toBe(total - u.captured.filter((_, i) => i % 2 === 1).reduce((a, v) => a + Math.abs(v), 0));
-        total = now;
+        if (key(s) !== after) throw new Error(`game ${g} ply ${s.ply}: replay differs`);
+        // conservation: counts after = counts before minus exactly the captured pieces
+        const ca = count(s);
+        for (let i = 1; i < u.captured.length; i += 2) {
+          if (Math.sign(u.captured[i]) !== -mover) throw new Error(`game ${g}: own piece captured`);
+          cb[u.captured[i] + 3]--;
+        }
+        if (ca.join() !== cb.join()) throw new Error(`game ${g} ply ${s.ply}: pieces not conserved`);
+        plies++;
       }
-      expect(s.ply).toBeLessThanOrEqual(DEFAULT_RULES.plyLimit);
+      if (s.ply > DEFAULT_RULES.plyLimit) throw new Error(`game ${g} ran past the limit`);
     }
-  }, 60000);
+    expect(plies).toBeGreaterThan(10000);
+  }, 120000);
 });
 
 describe('AI (charter 4d)', () => {

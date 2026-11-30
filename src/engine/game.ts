@@ -214,6 +214,21 @@ export function result(s: State): Result {
   return { over: false };
 }
 
+/** Leaf count of the move tree to `depth` plies; finished games are not expanded (charter 4a). */
+export function perft(s: State, depth: number): number {
+  if (depth === 0) return 1;
+  if (result(s).over) return 0;
+  const moves = legalMoves(s).slice();
+  if (depth === 1) return moves.length;
+  let n = 0;
+  for (const m of moves) {
+    const u = applyMove(s, m);
+    n += perft(s, depth - 1);
+    undoMove(s, u);
+  }
+  return n;
+}
+
 export function key(s: State): string {
   return `${s.side}|${s.lamp}|${s.ply}|${Array.from(s.board).join(',')}`;
 }
