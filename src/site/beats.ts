@@ -44,7 +44,7 @@ const SPECS: Spec[] = [
     moves: [[c(5, 1), c(4, 2)]], facts: { [String(R[1])]: R[1], [String(R[2])]: R[2], [String(R[3])]: R[3] } },
   { id: 'capture', heading: 'Your shadow takes', copy: ['Anything of theirs left fully in your shadow is gone.'], moves: [[c(0, 4), c(0, 5)], [c(4, 2), c(2, 4)]] },
   { id: 'spire', heading: 'Catch the Spire', copy: ['Take their Spire to win. Where your shadows overlap, they add up.'], moves: [[c(3, 6), c(3, 5)]] },
-  { id: 'play', heading: 'Two ways to play', copy: ['A step too far: Light\'s next move takes the Spire, and Light wins.', `A friend on the same device, or the computer at ${LEVELS.length} levels: ${LEVELS.map((l) => l.name).join(', ')}.`],
+  { id: 'play', heading: 'Two ways to play', copy: ['A step too far: Light\'s move takes the Spire, and Light wins.', `A friend on the same device, or the computer at ${LEVELS.length} levels: ${LEVELS.map((l) => l.name).join(', ')}.`],
     moves: [[c(1, 1), c(1, 3)]], facts: { [String(LEVELS.length)]: LEVELS.length, two: MODES.length } },
 ];
 

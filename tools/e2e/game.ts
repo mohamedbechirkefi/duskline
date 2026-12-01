@@ -8,7 +8,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { STEPS, actionsOf } from '../../src/ui/tutorial-steps.ts';
 import { BEATS } from '../../src/site/beats.ts';
-import { shadowMap } from '../../src/engine/game.ts';
+import { DEFAULT_RULES, applyMove, legalMoves, newGame, result, shadowMap } from '../../src/engine/game.ts';
 
 const ARGV = process.argv.slice(2);
 const BASE = ARGV.includes('--base') ? new URL(ARGV[ARGV.indexOf('--base') + 1]) : null;
@@ -400,6 +400,137 @@ async function p7Review(browser: Browser) {
 }
 
 
+// ---------- P9: fixes from the outside reviews (audit 2026-12-01, review of 081d517) ----------
+/** A finished game played by the engine at random from a fixed seed (the saved-game format). */
+function finishedGame(seedN: number): number[] {
+  const s = newGame(DEFAULT_RULES), r = rng(seedN), out: number[] = [];
+  while (!result(s).over) { const ms = legalMoves(s); const m = ms[Math.floor(r() * ms.length)]; applyMove(s, m); out.push(m); }
+  return out;
+}
+const openDialogs = (page: Page) => page.evaluate(() => [...document.querySelectorAll('dialog[open]')].map((d) => d.id).join());
+async function p9Review(browser: Browser) {
+  const problems: string[] = [];
+  const FIN = JSON.stringify({ mode: 'local', level: 'Candle', human: 1, moves: finishedGame(9), seed: 9 });
+  const ready = (page: Page) => page.waitForFunction(() => (window as any).__duskline?.ready === true);
+  const seeded = async (opts: Parameters<Browser['newContext']>[0], game: string | null, settings: string | null) => {
+    const o = await open(browser, opts);
+    await o.page.addInitScript(([g, s]) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); if (g) localStorage.setItem('duskline.game', g); if (s) localStorage.setItem('duskline.settings', s); } }, [game, settings]);
+    return o;
+  };
+  // audit S1: a stored setting never becomes markup
+  {
+    const { ctx, page } = await seeded({}, null, JSON.stringify({ mode: 'ai', level: '<img src=x onerror="window.__pwn=1">', human: 1, sound: false }));
+    await page.goto(URL_PLAY); await ready(page); await page.waitForTimeout(500);
+    const r = await page.evaluate(() => ({ pwn: (window as any).__pwn ?? 0, imgs: document.querySelectorAll('#strip-top img, #strip-bottom img, #side-players img').length }));
+    if (r.pwn || r.imgs) problems.push(`S1: stored level became markup (script ran ${r.pwn}, img ${r.imgs})`);
+    await ctx.close();
+  }
+  // audit S3: the landing page links to the source
+  {
+    const { ctx, page } = await open(browser);
+    await page.goto(URL_HOME); await page.waitForFunction(() => (window as any).__landing?.ready === true);
+    const href = await page.getAttribute('#beat-play .links a:text-is("Source")', 'href', { timeout: 3000 }).catch(() => null);
+    if (href !== 'https://github.com/mohamedbechirkefi/duskline') problems.push(`S3: Source link ${href}`);
+    await ctx.close();
+  }
+  // review 1: a finished saved game reopens its end sheet on /play/, not over ?learn or ?rules
+  for (const [q, want] of [['', 'end'], ['?learn', ''], ['?rules', 'rules']] as const) {
+    const { ctx, page } = await seeded({}, FIN, null);
+    await page.goto(URL_PLAY + q); await ready(page); await page.waitForTimeout(1200);
+    const got = await openDialogs(page);
+    if (got !== want) problems.push(`review 1: ${q || '/play/'} opened [${got}], expected [${want}]`);
+    if (q === '?rules') { // refuter, P9: closing the rules then shows the finished game's end sheet
+      await page.click('#rules button[value=close]'); await page.waitForTimeout(1200);
+      const next = await openDialogs(page);
+      if (next !== 'end') problems.push(`review 1: after closing ?rules on a finished game, dialogs [${next}], expected [end]`);
+    }
+    await ctx.close();
+  }
+  // review 3 and 6: the first step's title is announced; the lamp label follows the lamp on Next
+  {
+    const { ctx, page } = await open(browser);
+    await page.goto(URL_PLAY + '?learn'); await ready(page);
+    await page.waitForFunction(() => (window as any).__duskline.learn()?.lines.length > 0);
+    const live = await page.textContent('#live');
+    if (!live?.includes(STEPS[0].title)) problems.push(`review 3: #live is "${live}", no step title`);
+    const before = await page.textContent('#lamp-label');
+    const after = await page.evaluate(() => { document.getElementById('learn-next')!.click(); return document.getElementById('lamp-label')!.textContent; });
+    if (before === after) problems.push(`review 6: lamp label still "${after}" after Next`);
+    await ctx.close();
+  }
+  // audit S2: the AI worker fails to load; the game says so and stops "thinking"
+  {
+    const { ctx, page } = await seeded({}, JSON.stringify({ mode: 'ai', level: 'Candle', human: -1, moves: [], seed: 3 }), null);
+    await page.route(/ai-worker[^/]*\.js/, (r) => r.abort());
+    await page.goto(URL_PLAY); await ready(page);
+    const ok = await page.waitForFunction(() => !(window as any).__duskline.state().thinking && /could not/.test(document.getElementById('live')!.textContent ?? ''), null, { timeout: 5000 }).then(() => true).catch(() => false);
+    const dlg = await openDialogs(page);
+    if (!ok || dlg !== 'newgame') problems.push(`S2: worker failure: cleared and announced ${ok}, dialogs [${dlg}]`);
+    await ctx.close();
+  }
+  // review 2 and 5: Share calls navigator.share at once (image made when the sheet opened), cropped to the board
+  {
+    const { ctx, page } = await seeded({}, FIN, null);
+    await page.addInitScript(() => {
+      const tb = HTMLCanvasElement.prototype.toBlob;
+      HTMLCanvasElement.prototype.toBlob = function (cb, ...a) {
+        // refuter, P9: the board must be drawn up to date when it is copied (no stale focus ring)
+        (window as any).__stale ??= (window as any).__duskline.view().dirty;
+        setTimeout(() => tb.call(this, cb, ...a), 1500);
+      };
+      (navigator as any).canShare = () => true;
+      (navigator as any).share = async (d: any) => {
+        const f = d.files?.[0]; const bm = f ? await createImageBitmap(f) : null;
+        (window as any).__shared = { dt: performance.now() - (window as any).__t0, n: d.files?.length ?? 0, w: bm?.width ?? 0, cw: (document.getElementById('board') as HTMLCanvasElement).width };
+      };
+    });
+    await page.goto(URL_PLAY); await ready(page);
+    await page.focus('#board'); // a keyboard player: the canvas has focus when the game ends
+    await page.waitForSelector('#end[open]'); await page.waitForTimeout(2500); // the player reads the sheet
+    const stale = await page.evaluate(() => (window as any).__stale);
+    if (stale !== false) problems.push(`refuter 1: board image copied from a canvas not yet redrawn (dirty ${stale})`);
+    await page.evaluate(() => { (window as any).__t0 = performance.now(); document.getElementById('share-btn')!.click(); });
+    const sh = await page.waitForFunction(() => (window as any).__shared, null, { timeout: 10000 }).then((h) => h.jsonValue()).catch(() => null) as any;
+    if (!sh || sh.dt > 200) problems.push(`review 2: share called after ${sh?.dt?.toFixed(0)} ms`);
+    if (!sh || sh.n !== 1 || !(sh.w > 0 && sh.w < sh.cw * 0.8)) problems.push(`review 5: image ${sh?.w} px wide, stage ${sh?.cw} px`);
+    await ctx.close();
+  }
+  // review 2 and 4: no file sharing → link copied and image downloaded; text-only share → image downloaded too; cancel → nothing
+  for (const kind of ['none', 'text', 'cancel'] as const) {
+    const { ctx, page } = await seeded({ acceptDownloads: true }, FIN, null);
+    await page.addInitScript((k) => {
+      (navigator as any).canShare = k === 'none' ? undefined : () => k === 'cancel';
+      (navigator as any).share = k === 'none' ? undefined : async () => { if (k === 'cancel') throw new DOMException('cancelled', 'AbortError'); };
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} } });
+    }, kind);
+    await page.goto(URL_PLAY); await ready(page); await page.waitForSelector('#end[open]');
+    const dl = page.waitForEvent('download', { timeout: 3000 }).then((d) => d.suggestedFilename()).catch(() => null);
+    await page.click('#share-btn');
+    const name = await dl; const note = await page.textContent('#share-note');
+    const want = kind === 'cancel' ? name === null && !note : name === 'duskline.png';
+    if (!want) problems.push(`review 4 (${kind}): download ${name}, note "${note}"`);
+    await ctx.close();
+  }
+  // audit N1: a new game started while a move animates sends one AI request, not two
+  {
+    const { ctx, page } = await seeded({}, JSON.stringify({ mode: 'local', level: 'Candle', human: 1, moves: [], seed: 4 }), null);
+    await page.goto(URL_PLAY); await ready(page); await settle(page);
+    await page.evaluate(() => {
+      const d = (window as any).__duskline; d.posted = 0;
+      void d.play(d.legal()[0]);
+      dispatchEvent(new KeyboardEvent('keydown', { key: 'n' }));
+      const dn = document.getElementById('newgame') as HTMLDialogElement;
+      for (const [n, v] of [['mode', 'ai'], ['level', 'Candle'], ['side', '-1']]) (dn.querySelector(`input[name=${n}][value="${v}"]`) as HTMLInputElement).checked = true;
+      dn.close('start');
+    });
+    await page.waitForTimeout(1500); await settle(page);
+    const r = await page.evaluate(() => ({ n: (window as any).__duskline.posted, s: (window as any).__duskline.state() }));
+    if (r.n !== 1 || r.s.moves.length !== 1) problems.push(`N1: ${r.n} AI requests, ${r.s.moves.length} moves after a new game during an animation`);
+    await ctx.close();
+  }
+  results.push({ name: 'P9 review fixes', pass: problems.length === 0, detail: problems.length ? problems.join('; ') : 'audit S1, S2, N1 and review findings 1-6: every check passes' });
+}
+
 // ---------- P8, line 2: one-move smoke test (also run against the live URLs with --base) ----------
 async function smoke(browser: Browser) {
   const { ctx, page } = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true });
@@ -424,7 +555,7 @@ async function smoke(browser: Browser) {
   await ctx.close();
 }
 
-const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial, landing, landingReduced, p7: p7Review, smoke };
+const tests: Record<string, (b: Browser) => Promise<void>> = { keyboard: keyboardGame, touch: touchGame, longtasks: longTasks, reduced: reducedMotion, storage, tutorial, landing, landingReduced, p7: p7Review, p9: p9Review, smoke };
 const browser = await chromium.launch({ channel: 'chrome', headless });
 for (const [name, fn] of Object.entries(tests)) {
   if (only && !only.includes(name)) continue;

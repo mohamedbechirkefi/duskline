@@ -19,7 +19,18 @@ interface Saved { mode: 'ai' | 'local'; level: string; human: Side; moves: numbe
 const load = <T>(k: string): T | null => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } };
 const save = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage off: play on */ } };
 
-let settings: Settings = { mode: 'ai', level: 'Candle', human: 1, sound: false, ...(load<Settings>(K_SETTINGS) ?? {}) };
+// Stored values are untrusted: other pages on the same github.io origin share this storage
+// (audit S1, P9). Every setting is checked against its allowed values; saved moves are replayed
+// through legalMoves, and the saved seed must be an integer.
+function cleanSettings(v: Partial<Settings> | null): Settings {
+  return {
+    mode: v?.mode === 'local' ? 'local' : 'ai',
+    level: LEVELS.some((l) => l.name === v?.level) ? (v!.level as string) : 'Candle',
+    human: v?.human === -1 ? -1 : 1,
+    sound: v?.sound === true,
+  };
+}
+let settings: Settings = cleanSettings(load<Partial<Settings>>(K_SETTINGS));
 let state: State = newGame(DEFAULT_RULES);
 let moves: number[] = [];
 let seed = 1;
@@ -27,10 +38,11 @@ let selected = -1;
 let focus = 24; // keyboard focus cell (centre)
 let thinking = false;
 let busy = false;
+let gen = 0; // bumped by each new game: a move still animating from the last one stops there (audit N1, P9)
 let searchId = 0;
 let ended = false;
 // tutorial mode (P5): the step shown, its timer, and refused moves (test hook)
-let learn: { i: number; t0: number; t1: number; timer: number; done: boolean; refused: number } | null = null;
+let learn: { i: number; t0: number; t1: number; timer: number; done: boolean; refused: number; stepped: boolean; shown: boolean } | null = null;
 let shownTargets: number[] = [];
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -39,7 +51,15 @@ const stage = $('stage');
 const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => reducedMq.matches;
 let view!: BoardView;
-const worker = new Worker(new URL('./ai-worker.ts', import.meta.url), { type: 'module' });
+// The AI worker; made again on the next request after it fails (audit S2, P9).
+let worker: Worker | null = makeWorker();
+function makeWorker(): Worker {
+  const w = new Worker(new URL('./ai-worker.ts', import.meta.url), { type: 'module' });
+  w.onmessage = onAiReply;
+  w.onerror = (e) => { e.preventDefault(); aiFailed(); };
+  w.onmessageerror = () => aiFailed();
+  return w;
+}
 
 const NAMES = ['', 'Stone', 'Pillar', 'Spire'];
 const sideName = (s: Side) => (s === 1 ? 'Light' : 'Dusk');
@@ -50,6 +70,8 @@ const isAiTurn = () => !learn && settings.mode === 'ai' && state.side !== settin
 const loadArtHere = () => loadArt(new URL('../art-p4/', document.baseURI).href);
 
 // ---------- rendering of the page around the board ----------
+/** An element with a class and children; strings become text nodes, never markup. */
+function el(tag: string, cls: string, ...kids: (Node | string)[]) { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e; }
 function pieceCount(side: Side) { let n = 0; for (const v of state.board) if (v * side > 0) n++; return n; }
 function playerLabel(side: Side) {
   if (settings.mode === 'local') return sideName(side);
@@ -58,21 +80,21 @@ function playerLabel(side: Side) {
 function renderChrome() {
   const top: Side = settings.mode === 'ai' ? (-settings.human as Side) : -1;
   const bottom = -top as Side;
-  const strip = (side: Side) => {
+  // built from nodes, never from markup strings (audit S1, P9)
+  const dot = (s: Side) => el('span', `dot ${s === 1 ? 'light' : 'dusk'}`);
+  for (const [id, side] of [['strip-top', top], ['strip-bottom', bottom]] as const) {
     const turn = state.side === side && !ended;
-    const extra = turn && thinking ? '<span class="thinking">thinking</span>' : turn ? '<span class="turn-chip">to move</span>' : '';
-    return { turn, html: `<span class="who"><span class="dot ${side === 1 ? 'light' : 'dusk'}"></span>${playerLabel(side)}</span><span class="mono">${pieceCount(side)} pieces</span>${extra}` };
-  };
-  const t = strip(top), b = strip(bottom);
-  $('strip-top').setAttribute('aria-label', playerLabel(top)); $('strip-bottom').setAttribute('aria-label', playerLabel(bottom));
-  $('strip-top').innerHTML = t.html; $('strip-top').classList.toggle('turn', t.turn);
-  $('strip-bottom').innerHTML = b.html; $('strip-bottom').classList.toggle('turn', b.turn);
-  $('side-players').innerHTML = [top, bottom].map((s) => {
+    const extra = turn && thinking ? [el('span', 'thinking', 'thinking')] : turn ? [el('span', 'turn-chip', 'to move')] : [];
+    $(id).setAttribute('aria-label', playerLabel(side));
+    $(id).replaceChildren(el('span', 'who', dot(side), playerLabel(side)), el('span', 'mono', `${pieceCount(side)} pieces`), ...extra);
+    $(id).classList.toggle('turn', turn);
+  }
+  $('side-players').replaceChildren(...[top, bottom].map((s) => {
     const turn = state.side === s && !ended;
-    return `<div class="p${turn ? ' turn' : ''}"><span class="dot ${s === 1 ? 'light' : 'dusk'}"></span>${playerLabel(s)}${turn && thinking ? ' <span class="thinking"></span>' : ''}<span class="mono">${pieceCount(s)}</span></div>`;
-  }).join('');
+    return el('div', turn ? 'p turn' : 'p', dot(s), playerLabel(s), ...(turn && thinking ? [' ', el('span', 'thinking')] : []), el('span', 'mono', String(pieceCount(s))));
+  }));
   // the tutorial's lamp step shows the lamp where it stands until Next (P7 review finding 8)
-  const lamp = STATIONS[learn && !learn.done && STEPS[learn.i].kind === 'lamp' ? state.lamp : lampAt(state, 0)];
+  const lamp = STATIONS[learn && !learn.done && !learn.stepped && STEPS[learn.i].kind === 'lamp' ? state.lamp : lampAt(state, 0)];
   $('lamp-label').textContent = `lamp ${lamp} · move ${state.ply + 1}`;
   $('side-status').textContent = ended ? `game over · ${state.ply} moves` : `lamp ${lamp} · move ${state.ply + 1} of ${DEFAULT_RULES.plyLimit}`;
   const canUndo = undoTarget() >= 0 && !busy;
@@ -98,11 +120,13 @@ function persist() {
   save(K_GAME, { mode: settings.mode, level: settings.level, human: settings.human, moves, seed } satisfies Saved);
 }
 
-function startGame(fromSaved?: Saved) {
+/** `endSheet` false: a restored finished game does not reopen its end sheet (review 1, P9). */
+function startGame(fromSaved?: Saved, endSheet = true) {
   state = newGame(DEFAULT_RULES);
   moves = [];
   ended = false; selected = -1; thinking = false; searchId++;
-  seed = fromSaved?.seed ?? ((Math.random() * 2 ** 31) | 0);
+  gen++; busy = false; view.cancelAnim();
+  seed = Number.isInteger(fromSaved?.seed) ? fromSaved!.seed : ((Math.random() * 2 ** 31) | 0); // stored: checked (refuter, P9)
   if (fromSaved) {
     // replay through the engine: a saved move that is not legal ends the replay there
     for (const m of fromSaved.moves) {
@@ -114,7 +138,7 @@ function startGame(fromSaved?: Saved) {
   view.placeLamp(lampAt(state, 0));
   focus = firstOwnCell();
   persist();
-  afterMove(true);
+  afterMove(true, endSheet);
 }
 
 function firstOwnCell(): number {
@@ -127,6 +151,7 @@ function firstOwnCell(): number {
 async function play(m: number) {
   if (busy || ended) return;
   busy = true;
+  const g = gen;
   const before = state.board.slice();
   const from = moveFrom(m), to = moveTo(m);
   const mover = state.side;
@@ -140,6 +165,7 @@ async function play(m: number) {
   sound.playMove();
   marks();
   await view.animateMove(before, from, to, state, lampAt(state, 0));
+  if (g !== gen) return; // a new game began meanwhile
   if (caps.length) sound.playCapture();
   if (state.side === 1) sound.playLamp(); // a new round: the lamp steps
   busy = false;
@@ -147,12 +173,12 @@ async function play(m: number) {
   afterMove(false);
 }
 
-function afterMove(initial: boolean) {
+function afterMove(initial: boolean, endSheet = true) {
   const r = result(state);
   if (r.over) {
     ended = true;
     renderChrome(); marks();
-    if (!initial || moves.length) showEnd(r.winner, r.reason);
+    if (!initial || (moves.length && endSheet)) showEnd(r.winner, r.reason);
     return;
   }
   renderChrome(); marks();
@@ -165,16 +191,26 @@ function requestAi() {
   const id = ++searchId;
   const q: SearchRequest = { id, board: Array.from(state.board), lamp: state.lamp, side: state.side, ply: state.ply, level: settings.level, seed: (seed + state.ply * 7919) | 0 };
   (window as unknown as { __duskline: Api }).__duskline.lastSearchPosted = performance.now();
-  worker.postMessage(q);
+  (window as unknown as { __duskline: Api }).__duskline.posted++;
+  (worker ??= makeWorker()).postMessage(q);
 }
-worker.onmessage = (e: MessageEvent<SearchReply>) => {
+function onAiReply(e: MessageEvent<SearchReply>) {
   const r = e.data;
   (window as unknown as { __duskline: Api }).__duskline.lastSearchReply = performance.now();
   if (r.id !== searchId || ended) return; // a stale reply after undo or a new game
+  if (!legalMoves(state).includes(r.move)) { aiFailed(); return; } // the engine stays the judge (invariant 1)
   thinking = false;
-  if (!legalMoves(state).includes(r.move)) throw new Error('AI returned an illegal move');
   void play(r.move);
-};
+}
+/** The AI could not answer: stop waiting, say so, and offer a new game (a friend, or a retry). */
+function aiFailed() {
+  worker?.terminate(); worker = null;
+  if (!thinking) return;
+  thinking = false; searchId++;
+  renderChrome();
+  announce('The computer player could not start. Choose a new game: play a friend on this device, or try the computer again.');
+  if (!document.querySelector('dialog[open]')) openNewGame();
+}
 
 /** Number of moves to take back, or -1 if undo is not possible now. */
 function undoTarget(): number {
@@ -298,7 +334,11 @@ function showEnd(winner: Side | 0, reason: string) {
   $('end-detail').textContent = `${state.ply} moves · ${how}.`;
   $('share-note').textContent = '';
   if (settings.mode === 'ai' && winner !== 0) sound.playEnd(winner === settings.human); else sound.playEnd(true);
-  setTimeout(() => { if (!dEnd.open) dEnd.showModal(); }, reduced() ? 0 : 500);
+  setTimeout(() => {
+    // the image is made as the sheet opens, so Share can call navigator.share at once (review 2, P9)
+    if (!dEnd.open) dEnd.showModal();
+    endImage = boardImage(); // after showModal: the canvas has lost focus, so no focus ring (refuter, P9)
+  }, reduced() ? 0 : 500);
 }
 function shareText(): string {
   const r = result(state);
@@ -308,20 +348,31 @@ function shareText(): string {
   const head = settings.mode === 'ai' ? (won ? `I beat ${settings.level} at Duskline` : `${settings.level} beat me at Duskline`) : `${sideName((r.winner || 1) as Side)} won a game of Duskline`;
   return `${head} in ${state.ply} moves. ${url}`;
 }
+let endImage: Promise<File | null> | null = null;
+/** A PNG of the board and the lamp's rim, cropped from the stage canvas (review 5, P9). */
+function boardImage(): Promise<File | null> {
+  view.drawNow(); // the canvas as the marks stand now, not as of the last frame
+  const k = canvas.width / (canvas.clientWidth || canvas.width);
+  const [x, y, w, h] = view.fitRect().map((v) => Math.round(v * k));
+  const sx = Math.max(0, x), sy = Math.max(0, y);
+  const sw = Math.min(canvas.width - sx, w), sh = Math.min(canvas.height - sy, h);
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  c.getContext('2d')!.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+  return new Promise((r) => c.toBlob((b) => r(b ? new File([b], 'duskline.png', { type: 'image/png' }) : null), 'image/png'));
+}
 $('share-btn').addEventListener('click', async (e) => {
   e.preventDefault();
   const text = shareText();
   // Charter scope: a link and an image of the final board, made in the browser (no server).
-  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
-  const file = blob ? new File([blob], 'duskline.png', { type: 'image/png' }) : null;
+  const file = await (endImage ?? boardImage());
+  let note: string;
   try {
     if (file && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-    if (navigator.share) { await navigator.share({ text }); return; }
-    await navigator.clipboard.writeText(text);
-    $('share-note').textContent = file ? 'link copied; board image saved' : 'copied to the clipboard';
+    if (navigator.share) { await navigator.share({ text }); note = file ? 'board image saved' : ''; } // no file sharing: the image is saved below
+    else { await navigator.clipboard.writeText(text); note = file ? 'link copied; board image saved' : 'copied to the clipboard'; }
   } catch (err) {
     if ((err as Error)?.name === 'AbortError') return; // the player closed the share sheet
-    $('share-note').textContent = text;
+    note = text;
   }
   if (file) {
     const a = document.createElement('a');
@@ -329,6 +380,7 @@ $('share-btn').addEventListener('click', async (e) => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
+  $('share-note').textContent = note; // after the download has started
 });
 dEnd.addEventListener('close', () => {
   if (dEnd.returnValue === 'rematch') startGame();
@@ -342,8 +394,8 @@ dMenu.addEventListener('close', () => {
   else if (dMenu.returnValue === 'rules') dRules.showModal();
   else canvas.focus();
 });
-let newAfterRules = false;
-dRules.addEventListener('close', () => { if (newAfterRules) { newAfterRules = false; openNewGame(); } else canvas.focus(); });
+let afterRules: (() => void) | null = null; // what opens when the ?rules sheet closes (one dialog at a time)
+dRules.addEventListener('close', () => { const f = afterRules; afterRules = null; if (f) f(); else canvas.focus(); });
 for (const id of ['undo-btn', 'undo-btn-2']) $(id).addEventListener('click', () => undo());
 $('new-btn-2').addEventListener('click', () => openNewGame());
 $('sound-btn').addEventListener('click', () => {
@@ -362,8 +414,8 @@ function setLines(lines: string[]) {
 function startLearn() {
   if (learn) clearInterval(learn.timer);
   for (const d of [dNew, dEnd, dMenu, dRules]) if (d.open) d.close();
-  searchId++; thinking = false;
-  learn = { i: 0, t0: performance.now(), t1: 0, timer: window.setInterval(learnTick, 250), done: false, refused: 0 };
+  searchId++; thinking = false; gen++; view.cancelAnim();
+  learn = { i: 0, t0: performance.now(), t1: 0, timer: window.setInterval(learnTick, 250), done: false, refused: 0, stepped: false, shown: false };
   document.body.classList.add('learning');
   $('learn').hidden = false;
   $('learn').classList.remove('done');
@@ -372,13 +424,23 @@ function startLearn() {
 function showStep() {
   if (!learn) return;
   const st = STEPS[learn.i];
-  state = st.position(); moves = []; selected = -1; ended = false; busy = false;
+  state = st.position(); moves = []; selected = -1; ended = false; busy = false; learn.stepped = false;
   // the lamp step shows the lamp where it stands; Next makes it step
   const lamp = st.kind === 'lamp' ? state.lamp : lampAt(state, 0);
   view.setState(state, lamp); view.placeLamp(lamp);
   $('learn-title').textContent = st.title;
   $('learn-step').textContent = `${learn.i + 1} of ${STEPS.length}`;
-  setLines(st.lines);
+  // Titles are not in a live region, so #live reads them. The panel was hidden until the first
+  // step, and a live region shown and filled in the same task is often not read out: the first
+  // step's lines go in one frame later, with input held until then (review 3, P9). Each line is
+  // announced once, by #learn-lines (P7 review finding 13).
+  announce(`Step ${learn.i + 1} of ${STEPS.length}: ${st.title}.`);
+  if (learn.shown) setLines(st.lines);
+  else {
+    learn.shown = true; setLines([]); busy = true;
+    const at = learn;
+    requestAnimationFrame(() => { if (learn === at && at.i === 0) { setLines(st.lines); busy = false; } });
+  }
   $('learn-hint').textContent = '';
   $('learn-next').textContent = 'Next';
   $('learn-next').hidden = st.action !== 'next';
@@ -387,7 +449,7 @@ function showStep() {
   focus = firstOwnCell();
   renderChrome(); marks(); layout(); learnTick();
   if (st.action === 'next') $('learn-next').focus(); else canvas.focus();
-  // #learn-lines is a live region: no second announcement (P7 review finding 13)
+  // #learn-lines is a live region: the lines are not announced a second time (P7 review finding 13)
 }
 function learnAllows(m: number): boolean {
   if (!learn || learn.done) return false;
@@ -449,6 +511,7 @@ $('learn-next').addEventListener('click', () => {
   const st = STEPS[learn.i];
   if (st.action !== 'next') return;
   view.setState(state, lampAt(state, 0)); // the lamp steps
+  learn.stepped = true; renderChrome(); // the label follows the lamp at once (review 6, P9)
   sound.playLamp();
   learnAdvance(700);
 });
@@ -482,7 +545,7 @@ function layout() {
 
 // ---------- test hooks (Playwright) ----------
 interface Api {
-  ready: boolean; lastSearchPosted: number; lastSearchReply: number;
+  ready: boolean; lastSearchPosted: number; lastSearchReply: number; posted: number;
   state: () => { board: number[]; side: number; ply: number; over: boolean; moves: number[]; selected: number; focus: number; thinking: boolean; busy: boolean };
   cellCenter: (c: number) => [number, number];
   legal: () => number[];
@@ -492,7 +555,7 @@ interface Api {
   learn: () => null | { i: number; id: string; done: boolean; title: string; lines: string[]; skip: boolean; next: boolean; refused: number; seconds: number };
 }
 const api: Api = {
-  ready: false, lastSearchPosted: 0, lastSearchReply: 0,
+  ready: false, lastSearchPosted: 0, lastSearchReply: 0, posted: 0,
   state: () => ({ board: Array.from(state.board), side: state.side, ply: state.ply, over: result(state).over, moves: moves.slice(), selected, focus, thinking, busy }),
   cellCenter: (c) => { const r = canvas.getBoundingClientRect(); const [x, y] = view.cellCenter(c); return [r.left + x, r.top + y]; },
   legal: () => legalMoves(state).slice(),
@@ -515,17 +578,19 @@ async function init() {
   layout();
   addEventListener('resize', layout);
   const saved = load<Saved>(K_GAME);
+  const q = new URLSearchParams(location.search);
   if (saved && Array.isArray(saved.moves)) {
-    settings = { ...settings, mode: saved.mode, level: LEVELS.some((l) => l.name === saved.level) ? saved.level : 'Candle', human: saved.human === -1 ? -1 : 1 };
-    startGame(saved);
+    settings = { ...cleanSettings(saved), sound: settings.sound };
+    startGame(saved, !q.has('learn') && !q.has('rules')); // one dialog at a time (review 1, P9)
+    const r = result(state); // a finished game opened with ?rules shows its end sheet after the rules (refuter, P9)
+    if (r.over && moves.length && q.has('rules') && !q.has('learn')) afterRules = () => showEnd(r.winner, r.reason);
   } else {
     startGame();
-    const q = new URLSearchParams(location.search);
-    if (q.has('rules') && !q.has('learn')) newAfterRules = true; // P7 review finding 11: one dialog at a time
+    if (q.has('rules') && !q.has('learn')) afterRules = openNewGame; // P7 review finding 11: one dialog at a time
     else if (!q.has('learn')) openNewGame();
   }
-  if (new URLSearchParams(location.search).has('learn')) startLearn();
-  else if (new URLSearchParams(location.search).has('rules')) dRules.showModal();
+  if (q.has('learn')) startLearn();
+  else if (q.has('rules')) dRules.showModal();
   api.ready = true;
 }
 void init();

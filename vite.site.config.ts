@@ -15,12 +15,17 @@ const dropEvidenceArt = (): Plugin => ({
   },
 });
 
+// The landing page's Source link (audit S3, P9): the public repository since P8. Local and CI
+// builds both set it; VITE_REPO_URL in the environment overrides it.
+const REPO_URL = process.env.VITE_REPO_URL ?? 'https://github.com/mohamedbechirkefi/duskline';
+
 // The site: the landing page at / (P6) and the game at /play/ (P4).
 export default defineConfig({
   root: '.',
   publicDir: 'public',
   base: './',
   plugins: [dropEvidenceArt()],
+  define: { 'import.meta.env.VITE_REPO_URL': JSON.stringify(REPO_URL) },
   build: {
     outDir,
     emptyOutDir: true,

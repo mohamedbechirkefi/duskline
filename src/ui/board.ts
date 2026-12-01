@@ -1,11 +1,11 @@
 // Board renderer (P4): baked table, board and pieces composited on a 2D canvas, with the
 // runtime lamp (glow, warm pool, moving shadows), selection marks and motion. Grown from the
 // P1 spike (spike/main.ts). Draws only while something moves or after a change.
-import { STATIONS, shadowDir, type State } from '../engine/game.ts';
+import { shadowDir, type State } from '../engine/game.ts';
 
 export interface Box { x0: number; y0: number; w: number; h: number }
 export interface Manifest { elevationDeg: number; pieceBox: Box; boardBox: Box; table: string | null; ext?: Record<string, string> }
-export interface Marks { selected: number; targets: number[]; focus: number; last: number[]; danger: number[] }
+export interface Marks { selected: number; targets: number[]; focus: number; last: number[] }
 
 const SE = Math.sin((50 * Math.PI) / 180), CE = Math.cos((50 * Math.PI) / 180);
 const VIS_H = [0, 0.31, 0.75, 1.25]; // visual heights of the baked P4 pieces (tracer.ts)
@@ -39,7 +39,7 @@ export class BoardView {
   private img: Record<string, CanvasImageSource>;
   private reduced: () => boolean;
   private state!: State;
-  private marks: Marks = { selected: -1, targets: [], focus: -1, last: [], danger: [] };
+  private marks: Marks = { selected: -1, targets: [], focus: -1, last: [] };
   private dpr = 1; private cssW = 0; private cssH = 0; private unit = 40; private cx = 0; private cy = 0;
   private table: HTMLCanvasElement | null = null;
   private shadowLayer: HTMLCanvasElement | null = null;
@@ -89,6 +89,10 @@ export class BoardView {
     return new Promise((r) => { this.anim = { from, to, value: before[from], p: 0, v: 0, done: r }; this.invalidate(); });
   }
   get busy() { return this.anim !== null; }
+  /** Draws the current state now, so a copy of the canvas is never a frame behind (shared image, P9). */
+  drawNow() { this.draw(); this.dirty = false; }
+  /** Ends a running move animation at once (a new game started during it: audit N1, P9). */
+  cancelAnim() { const a = this.anim; this.anim = null; this.fades = []; a?.done(); this.invalidate(); }
   /** Test hook: the board the view is showing. */
   shownBoard(): number[] { return Array.from(this.state.board); }
   /** Lamp centre in CSS px relative to the canvas (the landing page's night beat). */
@@ -117,6 +121,8 @@ export class BoardView {
   /** Centre of a cell in CSS px relative to the canvas. */
   cellCenter(cell: number): [number, number] { return this.scr(wx(cell), 0, wz(cell)); }
   get cellSize() { return this.unit; }
+  /** The board and the lamp's rim in CSS px, [x, y, width, height]: the shared image (review 5, P9). */
+  fitRect(): [number, number, number, number] { return [this.cx - FIT.half * this.unit, this.cy + FIT.top * this.unit, 2 * FIT.half * this.unit, (FIT.bottom - FIT.top) * this.unit]; }
 
   /** Height in CSS px the board and the lamp's rim take when the width sets the size (phone). */
   static fitHeight(w: number, rightPad = 0, leftPad = 0): number {
@@ -330,8 +336,7 @@ export class BoardView {
     g.fillStyle = pool; g.fillRect(-this.cssW, -this.cssH, this.cssW * 3, this.cssH * 3);
     g.restore();
 
-    // last move and danger marks on the ground
-    g.restore();
+    g.restore(); // ends the parallax translate begun above the lamp pool
 
     // shadows (cached unless the lamp or a piece is moving)
     if (!this.shadowLayer) { this.shadowLayer = document.createElement('canvas'); this.shadowLayer.width = this.canvas.width; this.shadowLayer.height = this.canvas.height; }
@@ -347,7 +352,6 @@ export class BoardView {
       this.ring(this.marks.last[0], 'rgba(232,235,244,0.45)', 1.5, 0.12, [3, 4]);
       this.ring(this.marks.last[1], 'rgba(255,107,61,0.75)', 1.5, 0.08);
     }
-    for (const c of this.marks.danger) this.ring(c, 'rgba(255,107,61,0.9)', 2, 0.1, [4, 4]);
     if (this.marks.selected >= 0) this.ring(this.marks.selected, '#ff6b3d', 3, 0.05);
     const br = this.breathe < 1 ? Math.sin(Math.PI * this.breathe) : 0;
     for (const c of this.marks.targets) {
@@ -417,7 +421,6 @@ export class BoardView {
       this.ring(this.marks.focus, '#ff6b3d', 2.5, 0.02);
       g.restore();
     }
-    void STATIONS;
     return performance.now() - t0;
   }
 
