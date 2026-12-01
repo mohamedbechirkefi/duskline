@@ -1,6 +1,6 @@
 # P9: Fixes from the two outside reviews
 
-State: active
+State: gated(PUBLIC): work done and committed locally (6721ec0); the push is G-017
 Serves charter end-state line(s): 2 (what CI checks before it deploys), 3 (the stored
 data is the game's own), 10 and 9 (the game and tutorial work as built), 11 (motion);
 and the released product as a whole. The phase map in the charter ends at P8: adding P9
@@ -93,12 +93,12 @@ N6 (not a defect).
 
 ## Exit criteria
 
-- [ ] Each fix's check failed before and passes after, with output recorded in the journal.
-- [ ] `npm test`, `npm run typecheck`, `npm run build:site` exit 0; `node tools/e2e/game.ts
+- [x] Each fix's check failed before and passes after, with output recorded in the journal.
+- [x] `npm test`, `npm run typecheck`, `npm run build:site` exit 0; `node tools/e2e/game.ts
       --headless` prints `E2E PASS` (all cases, including the new ones).
-- [ ] Committed locally; `git status` clean; nothing pushed (`git rev-parse origin/main` is
+- [x] Committed locally; `git status` clean; nothing pushed (`git rev-parse origin/main` is
       still 62f8616).
-- [ ] One PUBLIC gate request names the commits and files a push would publish.
+- [x] One PUBLIC gate request names the commits and files a push would publish (G-017).
 
 ## Prohibitions
 
