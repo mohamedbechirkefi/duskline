@@ -248,6 +248,7 @@ built until both pass.
 | P6 | Landing site with the scroll-told story and the scroll-linked board | P2, P4 | Line 11 (landing half) passes, and the screenshot journal entries for the landing page exist |
 | P7 | Quality pass: performance, accessibility, refuter review, owner verdict | P4, P5, P6 | Lines 3, 12, 13 and 14 pass, and the owner gives the line-15 verdict |
 | P8 | Release: repository, licence, Pages, read-back | P7 | Lines 1 and 2 hold when read back from the network |
+| P9 | Fixes from the two outside reviews (audit 2026-12-01, review of 081d517) | P8 | Each should-fix finding verified against the code; each confirmed one fixed with a check that fails before and passes after; full suite green |
 
 P3 can start as soon as P0 closes, in parallel with P1 and P2.
 
@@ -278,6 +279,10 @@ first-player share is recorded as missed: Light wins 41.2% of decisive top-level
 the shipped start W, below the 42% floor (39.4% pooled over starts W, E and SE, interval
 about 36.7 to 42.2). Draws and median length pass. Rules unchanged; a later rules update
 may revisit it.
+
+**A-3 (2026-12-01, approved by the owner, G-018).** Phase P9 is added to the phase map
+after P8, for the fixes from the two outside reviews kept in `.mandatum/reviews/`
+(`phases/P9-review-fixes.md`).
 
 Revised before approval on 2026-11-30 to the owner's answers, at the owner's condition:
 size M; one ruleset (the moving lamp) chosen now, no three prototypes; premium 2.5D
